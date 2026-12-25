@@ -131,7 +131,12 @@ export function MaxIntrospectionDepthRule(
 
   return {
     Field(node) {
-      if (node.name.value === '__schema' || node.name.value === '__type') {
+      if (
+        node.name.value === '__schema' ||
+        node.name.value === '__type' ||
+        node.name.value === '__search' ||
+        node.name.value === '__definitions'
+      ) {
         // For each fragment, the greatest entry depth at which it was visited
         // during this root check, including visits still in progress.
         const visitedFragments: { [key: string]: number } = Object.create(null);

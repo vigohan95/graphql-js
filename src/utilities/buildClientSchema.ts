@@ -29,7 +29,11 @@ import {
   isOutputType,
 } from '../type/definition.ts';
 import { GraphQLDirective } from '../type/directives.ts';
-import { introspectionTypes, TypeKind } from '../type/introspection.ts';
+import {
+  introspectionTypes,
+  semanticIntrospectionTypes,
+  TypeKind,
+} from '../type/introspection.ts';
 import { specifiedScalarTypes } from '../type/scalars.ts';
 import type { GraphQLSchemaValidationOptions } from '../type/schema.ts';
 import { GraphQLSchema } from '../type/schema.ts';
@@ -105,7 +109,11 @@ export function buildClientSchema(
   );
 
   // Include standard types only if they are used.
-  for (const stdType of [...specifiedScalarTypes, ...introspectionTypes]) {
+  for (const stdType of [
+    ...specifiedScalarTypes,
+    ...introspectionTypes,
+    ...semanticIntrospectionTypes,
+  ]) {
     if (typeMap.has(stdType.name)) {
       typeMap.set(stdType.name, stdType);
     }

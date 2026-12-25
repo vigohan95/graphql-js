@@ -293,6 +293,7 @@ export function extendSchemaImpl(
           extensions: config.extensions,
           astNode: schemaDef ?? config.astNode,
           extensionASTNodes: config.extensionASTNodes.concat(schemaExtensions),
+          experimentalSemanticSearch: config.experimentalSemanticSearch,
           assumeValid: options?.assumeValid ?? false,
         };
       },

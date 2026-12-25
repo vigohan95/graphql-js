@@ -113,13 +113,7 @@ export {
   SchemaMetaFieldDef,
   TypeMetaFieldDef,
   TypeNameMetaFieldDef,
-  // GraphQL Types and meta-field definitions for semantic introspection.
-  semanticIntrospectionTypes,
-  __SearchResult,
-  __SchemaDefinition,
-  SearchMetaFieldDef,
-  DefinitionsMetaFieldDef,
-  pathsToRoot,
+  // Default backend for the experimental `__search` meta field.
   lexicalSchemaSearch,
   // Predicates
   isSchema,

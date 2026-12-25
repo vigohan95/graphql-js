@@ -34,13 +34,14 @@ import type { GraphQLDirective } from './directives.ts';
 import { isDirective, specifiedDirectives } from './directives.ts';
 import {
   __Schema,
+  __SearchResult,
   SchemaMetaFieldDef,
+  semanticIntrospectionTypes,
   TypeMetaFieldDef,
   TypeNameMetaFieldDef,
 } from './introspection.ts';
 import type { SchemaSearch } from './semanticIntrospection.ts';
 import {
-  __SearchResult,
   DefinitionsMetaFieldDef,
   SearchMetaFieldDef,
 } from './semanticIntrospection.ts';
@@ -236,7 +237,7 @@ export class GraphQLSchema {
   /** Whether this schema instance skips validation checks. */
   assumeValid: boolean;
   /** Search backend for `__search`; both meta fields are absent without it. */
-  readonly semanticSearch: SchemaSearch | undefined;
+  readonly experimentalSemanticSearch: SchemaSearch | undefined;
   /**
    * Cached schema validation errors, if validation has already run.
    * @private
@@ -399,8 +400,9 @@ export class GraphQLSchema {
       }
     }
     collectReferencedTypes(__Schema, allReferencedTypes);
-    this.semanticSearch = config.semanticSearch ?? undefined;
-    if (this.semanticSearch) {
+    this.experimentalSemanticSearch =
+      config.experimentalSemanticSearch ?? undefined;
+    if (this.experimentalSemanticSearch) {
       collectReferencedTypes(__SearchResult, allReferencedTypes);
     }
 
@@ -858,11 +860,13 @@ export class GraphQLSchema {
       case TypeNameMetaFieldDef.name:
         return TypeNameMetaFieldDef;
       case SearchMetaFieldDef.name:
-        return this.semanticSearch && this.getQueryType() === parentType
+        return this.experimentalSemanticSearch &&
+          this.getQueryType() === parentType
           ? SearchMetaFieldDef
           : undefined;
       case DefinitionsMetaFieldDef.name:
-        return this.semanticSearch && this.getQueryType() === parentType
+        return this.experimentalSemanticSearch &&
+          this.getQueryType() === parentType
           ? DefinitionsMetaFieldDef
           : undefined;
     }
@@ -905,12 +909,15 @@ export class GraphQLSchema {
       query: this.getQueryType(),
       mutation: this.getMutationType(),
       subscription: this.getSubscriptionType(),
-      types: Object.values(this.getTypeMap()),
+      // The constructor adds these back when the config has a backend.
+      types: Object.values(this.getTypeMap()).filter(
+        (type) => !semanticIntrospectionTypes.includes(type),
+      ),
       directives: this.getDirectives(),
       extensions: this.extensions,
       astNode: this.astNode,
       extensionASTNodes: this.extensionASTNodes,
-      semanticSearch: this.semanticSearch,
+      experimentalSemanticSearch: this.experimentalSemanticSearch,
       assumeValid: this.assumeValid,
     };
   }
@@ -953,7 +960,7 @@ export interface GraphQLSchemaConfig extends GraphQLSchemaValidationOptions {
   /** AST extension nodes applied to this schema element. */
   extensionASTNodes?: Maybe<ReadonlyArray<SchemaExtensionNode>>;
   /** Turns on `__search` and `__definitions`, answered by this backend. */
-  semanticSearch?: Maybe<SchemaSearch>;
+  experimentalSemanticSearch?: Maybe<SchemaSearch>;
 }
 
 /** @internal */

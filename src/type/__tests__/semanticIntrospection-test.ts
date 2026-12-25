@@ -1,152 +1,313 @@
-import { strict as assert } from 'node:assert';
 import { describe, it } from 'node:test';
+
+import { expect } from 'chai';
+
+import { expectJSON } from '../../__testUtils__/expectJSON.ts';
 
 import { parse } from '../../language/parser.ts';
 
 import { NoSchemaIntrospectionCustomRule } from '../../validation/rules/custom/NoSchemaIntrospectionCustomRule.ts';
+import { MaxIntrospectionDepthRule } from '../../validation/rules/MaxIntrospectionDepthRule.ts';
 import { validate } from '../../validation/validate.ts';
 
-import { execute } from '../../execution/execute.ts';
+import { execute, executeSync } from '../../execution/execute.ts';
 
-import { buildSchema } from '../../utilities/buildASTSchema.ts';
+import { buildASTSchema, buildSchema } from '../../utilities/buildASTSchema.ts';
+import { buildClientSchema } from '../../utilities/buildClientSchema.ts';
+import { extendSchema } from '../../utilities/extendSchema.ts';
+import { introspectionFromSchema } from '../../utilities/introspectionFromSchema.ts';
+import { lexicographicSortSchema } from '../../utilities/lexicographicSortSchema.ts';
 import { printSchema } from '../../utilities/printSchema.ts';
 
+import { GraphQLObjectType } from '../definition.ts';
+import { __SchemaDefinition, __SearchResult } from '../introspection.ts';
+import { GraphQLString } from '../scalars.ts';
 import { GraphQLSchema } from '../schema.ts';
-import { lexicalSchemaSearch } from '../semanticIntrospection.ts';
+import type { SchemaSearch } from '../semanticIntrospection.ts';
+import { lexicalSchemaSearch, pathsToRoot } from '../semanticIntrospection.ts';
+import { validateSchema } from '../validate.ts';
 
-const sdl = `
+const plain = buildSchema(`
   type Query {
     userByEmail(email: String!): User
     me: User
-    search: SearchHit
+    search(filter: SearchFilter): SearchHit
+    node: Node
+  }
+
+  type Mutation {
+    publish(input: PostInput!): Post
+  }
+
+  type Subscription {
+    published: Post
   }
 
   union SearchHit = User | Post
 
-  type User {
+  interface Node {
+    id: ID
+  }
+
+  type User implements Node {
+    id: ID
     email: String
+    role: Role
     friends: [User]
     posts: [Post]
   }
 
   "A published article"
-  type Post {
+  type Post implements Node {
+    id: ID
     title: String
     author: User
+  }
+
+  input SearchFilter {
+    role: Role
+    range: DateRange
+  }
+
+  input DateRange {
+    newerThan: String
+  }
+
+  input PostInput {
+    title: String
+    categories: [String]
   }
 
   enum Role {
     ADMIN
     GUEST
-  }`;
-const plain = buildSchema(sdl);
-const schema = new GraphQLSchema({
-  ...plain.toConfig(),
-  semanticSearch: lexicalSchemaSearch,
-});
-const run = async (source: string, on = schema) =>
-  JSON.parse(
-    JSON.stringify(await execute({ schema: on, document: parse(source) })),
-  );
+  }
+
+  "Nothing refers to this type"
+  type Orphan {
+    statuses: [String]
+    boxes: [String]
+    pending: String
+  }
+`);
+
+function withSearch(search: SchemaSearch, from = plain): GraphQLSchema {
+  return new GraphQLSchema({
+    ...from.toConfig(),
+    experimentalSemanticSearch: search,
+  });
+}
+
+const schema = withSearch(lexicalSchemaSearch);
+
+function query(source: string, on = schema): any {
+  return executeSync({ schema: on, document: parse(source) });
+}
+
+function coordinates(text: string): Array<string> {
+  return lexicalSchemaSearch(text, schema).map(({ coordinate }) => coordinate);
+}
 
 describe('Semantic introspection', () => {
   it('is absent unless a search backend is given', () => {
-    const errors = validate(plain, parse('{ __search(query: "a") { score } }'));
-    assert.match(errors[0].message, /Cannot query field "__search"/);
-    assert.equal(plain.getType('__SearchResult'), undefined);
+    for (const source of [
+      '{ __search(query: "a") { score } }',
+      '{ __definitions(coordinates: ["User"]) { __typename } }',
+    ]) {
+      const errors = validate(plain, parse(source));
+      expect(errors).to.have.lengthOf(1);
+      expect(errors[0].message).to.match(/Cannot query field "__/);
+    }
+    expect(plain.getType('__SearchResult')).to.equal(undefined);
+    expect(plain.getType('__SchemaDefinition')).to.equal(undefined);
+  });
+
+  it('keeps the reserved names reserved when it is off', () => {
+    const borrowed = new GraphQLSchema({
+      query: new GraphQLObjectType({
+        name: 'Query',
+        fields: {
+          hit: {
+            type: new GraphQLObjectType({
+              name: '__SearchResult',
+              fields: { score: { type: GraphQLString } },
+            }),
+          },
+        },
+      }),
+    });
+    expect(validateSchema(borrowed).map((error) => error.message)).to.include(
+      'Name "__SearchResult" must not begin with "__", which is reserved by GraphQL introspection.',
+    );
+  });
+
+  it('only exists on the query root type', () => {
+    for (const source of [
+      '{ me { __search(query: "a") { score } } }',
+      '{ me { __definitions(coordinates: ["User"]) { __typename } } }',
+      'mutation { __search(query: "a") { score } }',
+    ]) {
+      expect(validate(schema, parse(source))).to.have.lengthOf(1);
+    }
   });
 
   it('leaves the printed schema unchanged', () => {
-    assert.equal(printSchema(schema), printSchema(plain));
+    expect(printSchema(schema)).to.equal(printSchema(plain));
+    expect(validateSchema(schema)).to.deep.equal([]);
   });
 
-  it('finds a field and the ways to reach it', async () => {
-    const source = `{ __search(query: "email of a user", first: 1) {
-      coordinate score pathsToRoot definition { ... on __Field { name type { name } } }
-    } }`;
-    assert.deepEqual(validate(schema, parse(source)), []);
-    const { data, errors } = await run(source);
-    assert.equal(errors, undefined);
-    const [hit] = data.__search;
-    assert.equal(hit.coordinate, 'User.email');
-    assert.deepEqual(hit.pathsToRoot, [
-      ['Query.userByEmail', 'User.email'],
-      ['Query.me', 'User.email'],
-      ['Query.search', 'User.email'],
-    ]);
-    assert.deepEqual(hit.definition, {
-      name: 'email',
-      type: { name: 'String' },
+  it('is dropped again by rebuilding without a backend', () => {
+    const off = new GraphQLSchema({
+      ...schema.toConfig(),
+      experimentalSemanticSearch: undefined,
     });
-    assert.equal(hit.score, 1);
-  });
-
-  it('ranks a field by what its owner type is about', async () => {
-    const { data } = await run(
-      '{ __search(query: "articles", first: 2) { coordinate } }',
+    expect(off.getType('__SearchResult')).to.equal(undefined);
+    expect(off.getType('__SchemaDefinition')).to.equal(undefined);
+    expect(schema.toConfig().experimentalSemanticSearch).to.equal(
+      lexicalSchemaSearch,
     );
-    assert.deepEqual(data.__search, [
-      { coordinate: 'Post' },
-      { coordinate: 'Post.author' },
-    ]);
   });
 
-  it('lists several routes and goes through unions', async () => {
-    const { data } = await run(
-      '{ __search(query: "title", first: 1) { coordinate pathsToRoot } }',
+  it('survives extendSchema and an introspection round trip', () => {
+    const extended = extendSchema(
+      schema,
+      parse('extend type Post { subtitle: String }'),
     );
-    assert.equal(data.__search[0].coordinate, 'Post.title');
-    assert.deepEqual(data.__search[0].pathsToRoot[0], [
-      'Query.search',
-      'Post.title',
-    ]);
-    assert.ok(data.__search[0].pathsToRoot.length > 1);
+    expectJSON(
+      query('{ __search(query: "subtitle") { coordinate } }', extended),
+    ).toDeepEqual({ data: { __search: [{ coordinate: 'Post.subtitle' }] } });
+    expect(lexicographicSortSchema(schema).experimentalSemanticSearch).to.equal(
+      lexicalSchemaSearch,
+    );
+
+    const client = buildClientSchema(introspectionFromSchema(schema));
+    expect(client.getType('__SearchResult')).to.equal(__SearchResult);
+    expect(client.getType('__SchemaDefinition')).to.equal(__SchemaDefinition);
+    expect(validateSchema(client)).to.deep.equal([]);
+    expect(printSchema(client)).to.equal(printSchema(plain));
   });
 
-  it('pages with after and filters with minScore', async () => {
-    const all = (
-      await run('{ __search(query: "user post") { coordinate cursor score } }')
+  it('finds a field and the ways to reach it', () => {
+    const source = `{
+      __search(query: "email of a user", first: 1) {
+        coordinate
+        pathsToRoot
+        definition { ... on __Field { name type { name } } }
+      }
+    }`;
+    expect(validate(schema, parse(source))).to.deep.equal([]);
+    expectJSON(query(source)).toDeepEqual({
+      data: {
+        __search: [
+          {
+            coordinate: 'User.email',
+            pathsToRoot: [
+              ['Query.userByEmail', 'User.email'],
+              ['Query.me', 'User.email'],
+              ['Query.search', 'User.email'],
+            ],
+            definition: { name: 'email', type: { name: 'String' } },
+          },
+        ],
+      },
+    });
+  });
+
+  it('stays synchronous unless the backend is async', async () => {
+    const source = '{ __search(query: "email") { coordinate } }';
+    const expected = query(source);
+    expect(expected.data.__search).to.have.lengthOf.above(0);
+
+    const slow = withSearch((text, on) =>
+      Promise.resolve(lexicalSchemaSearch(text, on)),
+    );
+    const pending = execute({ schema: slow, document: parse(source) });
+    expect(pending).to.be.an.instanceOf(Promise);
+    expectJSON(await pending).toDeepEqual(expected);
+  });
+
+  it('pages with after and filters with minScore', () => {
+    const all = query(
+      '{ __search(query: "user post") { coordinate cursor score } }',
     ).data.__search;
-    assert.ok(all.length > 2);
-    const page = await run(
-      `{ __search(query: "user post", first: 1, after: "${all[0].cursor}") { coordinate } }`,
-    );
-    assert.deepEqual(page.data.__search, [{ coordinate: all[1].coordinate }]);
-    const high = await run(
-      `{ __search(query: "user post", minScore: ${all[0].score}) { score } }`,
-    );
-    const scores: Array<number> = high.data.__search.map(
-      (hit: { score: number }) => hit.score,
-    );
-    assert.deepEqual(scores, [all[0].score]);
-    const bad = await run(
-      '{ __search(query: "user", after: "nope") { score } }',
-    );
-    assert.match(bad.errors[0].message, /not a cursor/);
+    expect(all).to.have.lengthOf.above(2);
+    expectJSON(
+      query(
+        `{ __search(query: "user post", first: 1, after: "${all[0].cursor}") { coordinate } }`,
+      ),
+    ).toDeepEqual({ data: { __search: [{ coordinate: all[1].coordinate }] } });
+
+    const strict = query(
+      `{ __search(query: "user post", minScore: ${all[1].score}) { score } }`,
+    ).data.__search;
+    expect(strict.length).to.be.below(all.length);
+    for (const hit of strict) {
+      expect(hit.score).to.be.at.least(all[1].score);
+    }
+
+    expect(
+      query('{ __search(query: "user", after: "nope") { score } }').errors[0]
+        .message,
+    ).to.equal('Argument "after" is not a cursor from this search.');
+    expect(
+      query('{ __search(query: "user", first: -1) { score } }').errors[0]
+        .message,
+    ).to.equal('Argument "first" must not be negative.');
   });
 
-  it('resolves every kind of coordinate in order', async () => {
-    const { data } = await run(`{ __definitions(coordinates: [
-      "Post", "User.email", "Query.userByEmail(email:)", "Role.ADMIN", "@skip", "@skip(if:)"
-    ]) { __typename } }`);
-    assert.deepEqual(
-      data.__definitions.map((d: { __typename: string }) => d.__typename),
-      [
-        '__Type',
-        '__Field',
-        '__InputValue',
-        '__EnumValue',
-        '__Directive',
-        '__InputValue',
-      ],
-    );
-    const { errors } = await run(
-      '{ __definitions(coordinates: ["Nope.x"]) { __typename } }',
-    );
-    assert.match(
-      errors[0].message,
-      /Unknown schema coordinate|Expected "Nope"/,
-    );
+  it('skips hits the schema cannot resolve', () => {
+    const stale = withSearch(() => [
+      { coordinate: 'Gone.field', score: 1 },
+      { coordinate: 'not a coordinate', score: 0.9 },
+      { coordinate: 'User.email', score: 0.8 },
+    ]);
+    expectJSON(
+      query('{ __search(query: "x") { coordinate score } }', stale),
+    ).toDeepEqual({
+      data: { __search: [{ coordinate: 'User.email', score: 0.8 }] },
+    });
+  });
+
+  it('resolves every kind of coordinate in order', () => {
+    expectJSON(
+      query(`{
+        __definitions(coordinates: [
+          "Post"
+          "User.email"
+          "SearchFilter.role"
+          "Query.userByEmail(email:)"
+          "Role.ADMIN"
+          "@skip"
+          "@skip(if:)"
+        ]) {
+          __typename
+          ... on __Type { name }
+          ... on __Field { name }
+          ... on __InputValue { name }
+          ... on __EnumValue { name }
+          ... on __Directive { name }
+        }
+      }`),
+    ).toDeepEqual({
+      data: {
+        __definitions: [
+          { __typename: '__Type', name: 'Post' },
+          { __typename: '__Field', name: 'email' },
+          { __typename: '__InputValue', name: 'role' },
+          { __typename: '__InputValue', name: 'email' },
+          { __typename: '__EnumValue', name: 'ADMIN' },
+          { __typename: '__Directive', name: 'skip' },
+          { __typename: '__InputValue', name: 'if' },
+        ],
+      },
+    });
+    for (const coordinate of ['Nope.x', 'User.nope', 'not a coordinate']) {
+      expect(
+        query(
+          `{ __definitions(coordinates: ["${coordinate}"]) { __typename } }`,
+        ).errors[0].message,
+      ).to.equal(`Unknown schema coordinate "${coordinate}".`);
+    }
   });
 
   it('is refused by NoSchemaIntrospectionCustomRule', () => {
@@ -157,7 +318,140 @@ describe('Semantic introspection', () => {
       const errors = validate(schema, parse(source), [
         NoSchemaIntrospectionCustomRule,
       ]);
-      assert.ok(errors.length > 0, source);
+      expect(errors).to.have.lengthOf.above(0);
     }
+  });
+
+  it('is covered by MaxIntrospectionDepthRule', () => {
+    const deep =
+      '... on __Type { fields { type { fields { type { fields { type { name } } } } } } }';
+    for (const source of [
+      `{ __search(query: "user") { definition { ${deep} } } }`,
+      `{ __definitions(coordinates: ["User"]) { ${deep} } }`,
+    ]) {
+      const errors = validate(schema, parse(source), [
+        MaxIntrospectionDepthRule,
+      ]);
+      expect(errors.map((error) => error.message)).to.deep.equal([
+        'Maximum introspection depth exceeded',
+      ]);
+    }
+  });
+
+  describe('pathsToRoot', () => {
+    it('ends at the field for fields and arguments', () => {
+      expect(pathsToRoot(schema, 'Query.me')).to.deep.equal([['Query.me']]);
+      expect(pathsToRoot(schema, 'Query.userByEmail(email:)')).to.deep.equal([
+        ['Query.userByEmail'],
+      ]);
+      expect(pathsToRoot(schema, 'Mutation.publish')).to.deep.equal([
+        ['Mutation.publish'],
+      ]);
+    });
+
+    it('lists the fields leading to a type', () => {
+      expect(pathsToRoot(schema, 'Query')).to.deep.equal([]);
+      expect(pathsToRoot(schema, 'Post')).to.deep.equal([
+        ['Mutation.publish'],
+        ['Subscription.published'],
+        ['Query.search'],
+      ]);
+    });
+
+    it('goes through interfaces and unions', () => {
+      expect(pathsToRoot(schema, 'Node.id')).to.deep.equal([
+        ['Query.node', 'Node.id'],
+      ]);
+      expect(pathsToRoot(schema, 'Post.title')).to.deep.include([
+        'Query.search',
+        'Post.title',
+      ]);
+    });
+
+    it('reaches input fields and enum values through arguments', () => {
+      expect(pathsToRoot(schema, 'PostInput.title')).to.deep.equal([
+        ['Mutation.publish', 'PostInput.title'],
+      ]);
+      expect(pathsToRoot(schema, 'DateRange.newerThan')).to.deep.equal([
+        ['Query.search', 'SearchFilter.range', 'DateRange.newerThan'],
+      ]);
+      expect(pathsToRoot(schema, 'Role.ADMIN')).to.deep.equal([
+        ['Query.userByEmail', 'User.role', 'Role.ADMIN'],
+        ['Query.search', 'SearchFilter.role', 'Role.ADMIN'],
+      ]);
+    });
+
+    it('is empty for what cannot be reached or does not exist', () => {
+      for (const coordinate of [
+        'Orphan.pending',
+        'User.nope',
+        'Nope',
+        'not a coordinate',
+        '@skip',
+        '@skip(if:)',
+      ]) {
+        expect(pathsToRoot(schema, coordinate)).to.deep.equal([]);
+      }
+    });
+
+    it('works without a query type', () => {
+      const mutationOnly = buildASTSchema(
+        parse('type Mutation { publish: String }'),
+        { assumeValid: true },
+      );
+      expect(pathsToRoot(mutationOnly, 'Mutation.publish')).to.deep.equal([
+        ['Mutation.publish'],
+      ]);
+    });
+  });
+
+  describe('lexicalSchemaSearch', () => {
+    it('splits names and ignores filler words', () => {
+      expect(coordinates('the user by email')).to.include('Query.userByEmail');
+      expect(coordinates('newer_than')[0]).to.equal('DateRange.newerThan');
+      expect(coordinates('of the a')).to.deep.equal([]);
+      expect(coordinates('zebra')).to.deep.equal([]);
+    });
+
+    it('matches singular and plural forms', () => {
+      expect(coordinates('category')[0]).to.equal('PostInput.categories');
+      expect(coordinates('status')[0]).to.equal('Orphan.statuses');
+      expect(coordinates('box')[0]).to.equal('Orphan.boxes');
+      expect(coordinates('friend')[0]).to.equal('User.friends');
+      expect(coordinates('emails')).to.include('User.email');
+    });
+
+    it('covers types, input fields, enum values and arguments', () => {
+      expect(coordinates('article')).to.deep.equal(['Post']);
+      expect(coordinates('guest')).to.deep.equal(['Role.GUEST']);
+      expect(coordinates('filter')).to.include.members([
+        'SearchFilter',
+        'Query.search',
+      ]);
+    });
+
+    it('lets a member inherit from its owner only when it matched', () => {
+      expect(coordinates('article title')[0]).to.equal('Post.title');
+      expect(coordinates('article')).to.not.include('Post.author');
+    });
+
+    it('scores a partial match below a full one', () => {
+      const [full] = lexicalSchemaSearch('email', schema);
+      const [partial] = lexicalSchemaSearch('email zebra', schema);
+      expect(full.score).to.be.above(partial.score);
+      expect(full.score).to.be.below(1);
+      expect(partial.score).to.be.above(0);
+    });
+
+    it('ranks an unreachable type below a reachable one', () => {
+      const both = buildSchema(`
+        type Query { near: Near }
+        type Near { label: String }
+        type Far { label: String }
+      `);
+      expect(
+        lexicalSchemaSearch('label', both).map(({ coordinate }) => coordinate),
+      ).to.deep.equal(['Near.label', 'Far.label']);
+    });
   });
 });

@@ -1,28 +1,24 @@
 /** @category Introspection */
 
+import { invariant } from '../jsutils/invariant.ts';
+import { isPromiseLike } from '../jsutils/isPromise.ts';
+
 import type { ResolvedSchemaElement } from '../utilities/resolveSchemaCoordinate.ts';
 import { resolveSchemaCoordinate } from '../utilities/resolveSchemaCoordinate.ts';
 
+import type { GraphQLType } from './definition.ts';
 import {
   getNamedType,
   GraphQLField,
   GraphQLList,
   GraphQLNonNull,
-  GraphQLObjectType,
-  GraphQLUnionType,
   isEnumType,
   isInputObjectType,
   isInterfaceType,
   isObjectType,
   isUnionType,
 } from './definition.ts';
-import {
-  __Directive,
-  __EnumValue,
-  __Field,
-  __InputValue,
-  __Type,
-} from './introspection.ts';
+import { __SchemaDefinition, __SearchResult } from './introspection.ts';
 import { GraphQLFloat, GraphQLInt, GraphQLString } from './scalars.ts';
 import type { GraphQLSchema } from './schema.ts';
 
@@ -40,80 +36,75 @@ export type SchemaSearch = (
   schema: GraphQLSchema,
 ) => ReadonlyArray<SchemaSearchHit> | Promise<ReadonlyArray<SchemaSearchHit>>;
 
-const kinds = new WeakMap<object, string>();
-
-function lookup(schema: GraphQLSchema, coordinate: string): object | undefined {
-  const element = resolveSchemaCoordinate(schema, coordinate);
-  if (element === undefined) {
+function resolve(
+  schema: GraphQLSchema,
+  coordinate: string,
+): ResolvedSchemaElement | undefined {
+  try {
+    return resolveSchemaCoordinate(schema, coordinate);
+  } catch {
+    // A backend may hand back a coordinate the schema no longer has.
     return undefined;
   }
-  const [definition, typeName] = describe(element);
-  kinds.set(definition, typeName);
-  return definition;
 }
 
-function describe(element: ResolvedSchemaElement): [object, string] {
+function definitionOf(element: ResolvedSchemaElement): object {
   switch (element.kind) {
     case 'NamedType':
-      return [element.type, '__Type'];
+      return element.type;
     case 'Field':
-      return [element.field, '__Field'];
+      return element.field;
     case 'InputField':
-      return [element.inputField, '__InputValue'];
+      return element.inputField;
     case 'EnumValue':
-      return [element.enumValue, '__EnumValue'];
+      return element.enumValue;
     case 'FieldArgument':
-      return [element.fieldArgument, '__InputValue'];
+      return element.fieldArgument;
     case 'Directive':
-      return [element.directive, '__Directive'];
+      return element.directive;
     case 'DirectiveArgument':
-      return [element.directiveArgument, '__InputValue'];
+      return element.directiveArgument;
   }
 }
 
-/** The introspection union of every definition a schema coordinate can name. */
-export const __SchemaDefinition: GraphQLUnionType = new GraphQLUnionType({
-  name: '__SchemaDefinition',
-  description: 'Any schema definition that has a schema coordinate.',
-  types: () => [__Type, __Field, __InputValue, __EnumValue, __Directive],
-  resolveType: (value) => kinds.get(value as object),
-});
-
-interface SearchResult extends SchemaSearchHit {
-  readonly definition: object;
-  readonly cursor: string;
+interface SearchArgs {
+  first: number;
+  after?: string | null;
+  minScore?: number | null;
 }
 
-/** The introspection type describing one `__search` match. */
-export const __SearchResult: GraphQLObjectType<SearchResult> =
-  new GraphQLObjectType<SearchResult>({
-    name: '__SearchResult',
-    description: 'A schema definition matched by `__search`.',
-    fields: () => ({
-      coordinate: { type: new GraphQLNonNull(GraphQLString) },
-      definition: { type: new GraphQLNonNull(__SchemaDefinition) },
-      pathsToRoot: {
-        type: new GraphQLNonNull(
-          new GraphQLList(
-            new GraphQLNonNull(
-              new GraphQLList(new GraphQLNonNull(GraphQLString)),
-            ),
-          ),
-        ),
-        resolve: ({ coordinate }, _args, _context, { schema }) =>
-          pathsToRoot(schema, coordinate),
-      },
-      score: { type: GraphQLFloat },
-      cursor: { type: new GraphQLNonNull(GraphQLString) },
-    }),
-  });
+function page(
+  schema: GraphQLSchema,
+  hits: ReadonlyArray<SchemaSearchHit>,
+  { first, after, minScore }: SearchArgs,
+): Array<object> {
+  const results = [];
+  for (const { coordinate, score } of hits) {
+    const element = resolve(schema, coordinate);
+    if (element && (minScore == null || score >= minScore)) {
+      results.push({
+        coordinate,
+        score,
+        definition: definitionOf(element),
+        cursor: coordinate,
+        pathsToRoot: () => pathsToRoot(schema, coordinate),
+      });
+    }
+  }
+  if (after == null) {
+    return results.slice(0, first);
+  }
+  const index = results.findIndex(({ cursor }) => cursor === after);
+  if (index === -1) {
+    throw new Error('Argument "after" is not a cursor from this search.');
+  }
+  return results.slice(index + 1, index + 1 + first);
+}
 
-/** Introspection types that exist only on schemas with a search backend. */
-export const semanticIntrospectionTypes: ReadonlyArray<
-  GraphQLObjectType | GraphQLUnionType
-> = Object.freeze([__SearchResult, __SchemaDefinition]);
-
-/** The `__search` meta field definition, present when a schema has a search backend. */
+/**
+ * The `__search` meta field definition, present when a schema has a search backend.
+ * @internal
+ */
 export const SearchMetaFieldDef: GraphQLField<unknown, unknown> =
   new GraphQLField<unknown, unknown>(undefined, '__search', {
     type: new GraphQLNonNull(
@@ -126,31 +117,25 @@ export const SearchMetaFieldDef: GraphQLField<unknown, unknown> =
       after: { type: GraphQLString },
       minScore: { type: GraphQLFloat },
     },
-    resolve: async (_source, args, _context, { schema }) => {
-      const { query, first, after, minScore } = args;
-      if (first < 0) {
+    resolve: (_source, args, _context, { schema }) => {
+      if (args.first < 0) {
         throw new Error('Argument "first" must not be negative.');
       }
-      const hits = await schema.semanticSearch?.(query, schema);
-      const results: Array<SearchResult> = [];
-      for (const { coordinate, score } of hits ?? []) {
-        const definition = lookup(schema, coordinate);
-        if (definition && (minScore == null || score >= minScore)) {
-          results.push({ coordinate, score, definition, cursor: coordinate });
-        }
-      }
-      if (after == null) {
-        return results.slice(0, first);
-      }
-      const index = results.findIndex(({ cursor }) => cursor === after);
-      if (index === -1) {
-        throw new Error('Argument "after" is not a cursor from this search.');
-      }
-      return results.slice(index + 1, index + 1 + first);
+      const search = schema.experimentalSemanticSearch;
+      invariant(search != null);
+      const hits = search(args.query, schema);
+      // Only a backend that is itself async makes the field async, so
+      // `executeSync` keeps working with a synchronous one.
+      return isPromiseLike(hits)
+        ? hits.then((resolved) => page(schema, resolved, args))
+        : page(schema, hits, args);
     },
   });
 
-/** The `__definitions` meta field definition, present when a schema has a search backend. */
+/**
+ * The `__definitions` meta field definition, present when a schema has a search backend.
+ * @internal
+ */
 export const DefinitionsMetaFieldDef: GraphQLField<unknown, unknown> =
   new GraphQLField<unknown, unknown>(undefined, '__definitions', {
     type: new GraphQLNonNull(
@@ -166,81 +151,61 @@ export const DefinitionsMetaFieldDef: GraphQLField<unknown, unknown> =
     },
     resolve: (_source, { coordinates }, _context, { schema }) =>
       coordinates.map((coordinate: string) => {
-        const definition = lookup(schema, coordinate);
-        if (!definition) {
+        const element = resolve(schema, coordinate);
+        if (!element) {
           throw new Error(`Unknown schema coordinate "${coordinate}".`);
         }
-        return definition;
+        return definitionOf(element);
       }),
   });
 
 const MAX_PATHS = 3;
 
-/**
- * Returns the shortest field paths from a root operation type to a schema
- * coordinate. Each field is entered once, so cyclic schemas terminate.
- * @param schema - The schema to walk.
- * @param coordinate - The schema coordinate to reach.
- * @returns Up to three paths, each a list of field coordinates from the root.
- * @example
- * ```ts
- * import { buildSchema, pathsToRoot } from 'graphql';
- *
- * const schema = buildSchema(`
- *   type Query {
- *     viewer: User
- *   }
- *
- *   type User {
- *     name: String
- *   }
- * `);
- *
- * pathsToRoot(schema, 'User.name'); // => [['Query.viewer', 'User.name']]
- * ```
- */
-export function pathsToRoot(
+// Calls `visit` for every type reachable from the root operation types, nearest
+// first, with the coordinates walked to get there. Arguments and input fields
+// count as steps, so input types and enums are reached too. A type condition is
+// not a step: it adds no field to a path.
+function walkFromRoots(
   schema: GraphQLSchema,
-  coordinate: string,
-): Array<Array<string>> {
-  if (coordinate.startsWith('@')) {
-    return [];
-  }
-  const [owner, member] = coordinate.replace(/\(.*$/, '').split('.');
-  const paths: Array<Array<string>> = [];
-  const roots = [
+  visit: (typeName: string, path: ReadonlyArray<string>) => boolean,
+): void {
+  const seen = new Set<string>();
+  let level: Array<{ typeName: string; path: ReadonlyArray<string> }> = [];
+  for (const root of [
     schema.getQueryType(),
     schema.getMutationType(),
     schema.getSubscriptionType(),
-  ];
-  const seen = new Set<string>();
-  let level: Array<{ typeName: string; path: Array<string> }> = [];
-  for (const root of roots) {
+  ]) {
     if (root) {
       level.push({ typeName: root.name, path: [] });
     }
   }
-  while (level.length > 0 && paths.length < MAX_PATHS) {
+  while (level.length > 0) {
     const next: typeof level = [];
     for (const { typeName, path } of level) {
-      const type = schema.getType(typeName);
-      if (typeName === owner) {
-        if (member === undefined) {
-          paths.push(path);
-          continue;
-        }
-        if (isObjectType(type) || isInterfaceType(type)) {
-          paths.push([...path, `${owner}.${member}`]);
-          continue;
-        }
+      if (!visit(typeName, path)) {
+        return;
       }
-      if (isObjectType(type) || isInterfaceType(type)) {
+      const type = schema.getType(typeName);
+      if (
+        isObjectType(type) ||
+        isInterfaceType(type) ||
+        isInputObjectType(type)
+      ) {
         for (const field of Object.values(type.getFields())) {
           const step = `${typeName}.${field.name}`;
           if (!seen.has(step)) {
             seen.add(step);
-            const target = getNamedType(field.type);
-            next.push({ typeName: target.name, path: [...path, step] });
+            const fieldType: GraphQLType = field.type;
+            const targets = [getNamedType(fieldType).name];
+            if (field instanceof GraphQLField) {
+              for (const arg of field.args) {
+                targets.push(getNamedType(arg.type).name);
+              }
+            }
+            for (const target of new Set(targets)) {
+              next.push({ typeName: target, path: [...path, step] });
+            }
           }
         }
       }
@@ -249,7 +214,6 @@ export function pathsToRoot(
           const step = `${typeName}>${possible.name}`;
           if (!seen.has(step)) {
             seen.add(step);
-            // Same level: a type condition adds no field to the path.
             level.push({ typeName: possible.name, path });
           }
         }
@@ -257,7 +221,40 @@ export function pathsToRoot(
     }
     level = next;
   }
-  return paths.slice(0, MAX_PATHS);
+}
+
+/**
+ * Returns the shortest paths from a root operation type to a schema
+ * coordinate. Each field is entered once, so cyclic schemas terminate.
+ * @param schema - The schema to walk.
+ * @param coordinate - The schema coordinate to reach.
+ * @returns Up to three paths, each a list of coordinates from the root.
+ * @internal
+ */
+export function pathsToRoot(
+  schema: GraphQLSchema,
+  coordinate: string,
+): Array<Array<string>> {
+  const element = resolve(schema, coordinate);
+  if (
+    !element ||
+    element.kind === 'Directive' ||
+    element.kind === 'DirectiveArgument'
+  ) {
+    return [];
+  }
+  const owner = element.type.name;
+  const member =
+    element.kind === 'NamedType' ? [] : [coordinate.replace(/\(.*$/, '')];
+  const paths: Array<Array<string>> = [];
+  walkFromRoots(schema, (typeName, path) => {
+    // A root type itself has no field leading to it.
+    if (typeName === owner && path.length + member.length > 0) {
+      paths.push([...path, ...member]);
+    }
+    return paths.length < MAX_PATHS;
+  });
+  return paths;
 }
 
 const STOP_WORDS = new Set(
@@ -270,16 +267,10 @@ function stem(word: string): string {
   if (word.length > 4 && word.endsWith('ies')) {
     return word.slice(0, -3) + 'y';
   }
-  if (word.length > 5 && word.endsWith('ing')) {
-    return word.slice(0, -3);
-  }
-  if (word.length > 4 && word.endsWith('ed')) {
+  if (word.length > 4 && /(ss|us|x|ch|sh)es$/.test(word)) {
     return word.slice(0, -2);
   }
-  if (word.length > 4 && /(ss|x|ch|sh)es$/.test(word)) {
-    return word.slice(0, -2);
-  }
-  if (word.length > 3 && word.endsWith('s') && !word.endsWith('ss')) {
+  if (word.length > 3 && /[^su]s$/.test(word)) {
     return word.slice(0, -1);
   }
   return word;
@@ -321,41 +312,12 @@ interface SearchIndex {
 
 function depthsFromRoots(schema: GraphQLSchema): Map<string, number> {
   const depths = new Map<string, number>();
-  let level: Array<string> = [];
-  for (const root of [
-    schema.getQueryType(),
-    schema.getMutationType(),
-    schema.getSubscriptionType(),
-  ]) {
-    if (root) {
-      depths.set(root.name, 0);
-      level.push(root.name);
+  walkFromRoots(schema, (typeName, path) => {
+    if (!depths.has(typeName)) {
+      depths.set(typeName, path.length);
     }
-  }
-  for (let depth = 1; level.length > 0; depth++) {
-    const next: Array<string> = [];
-    for (const typeName of level) {
-      const type = schema.getType(typeName);
-      const targets: Array<string> = [];
-      if (isObjectType(type) || isInterfaceType(type)) {
-        for (const field of Object.values(type.getFields())) {
-          targets.push(getNamedType(field.type).name);
-        }
-      }
-      if (isInterfaceType(type) || isUnionType(type)) {
-        for (const possible of schema.getPossibleTypes(type)) {
-          targets.push(possible.name);
-        }
-      }
-      for (const target of targets) {
-        if (!depths.has(target)) {
-          depths.set(target, depth);
-          next.push(target);
-        }
-      }
-    }
-    level = next;
-  }
+    return true;
+  });
   return depths;
 }
 
@@ -449,9 +411,13 @@ const indexes = new WeakMap<GraphQLSchema, SearchIndex>();
 
 /**
  * BM25 search over names and descriptions that needs no model and no network.
- * Scores are relative to the best match, which scores 1.
+ * A score is the share of the best score the query could have reached, so a
+ * query that matches little scores low even for its first hit.
  */
-export const lexicalSchemaSearch: SchemaSearch = (query, schema) => {
+export const lexicalSchemaSearch: (
+  query: string,
+  schema: GraphQLSchema,
+) => ReadonlyArray<SchemaSearchHit> = (query, schema) => {
   let index = indexes.get(schema);
   if (!index) {
     index = buildSearchIndex(schema);
@@ -460,34 +426,26 @@ export const lexicalSchemaSearch: SchemaSearch = (query, schema) => {
   const { coordinates, lengths, priors, owners, averageLength, postings } =
     index;
   const matched = new Map<number, number>();
+  let ceiling = 0;
   for (const term of new Set(terms(query))) {
-    const list = postings.get(term);
-    if (!list) {
-      continue;
-    }
+    const list = postings.get(term) ?? [];
     const idf = Math.log(
       1 + (coordinates.length - list.length + 0.5) / (list.length + 0.5),
     );
+    ceiling += idf * (K1 + 1) * (1 + OWNER_SHARE);
     for (const [id, tf] of list) {
       const norm = 1 - B + (B * lengths[id]) / averageLength;
       const gain = (idf * tf * (K1 + 1)) / (tf + K1 * norm);
       matched.set(id, (matched.get(id) ?? 0) + gain);
     }
   }
-  let best = 0;
   const hits: Array<SchemaSearchHit> = [];
-  for (let id = 0; id < coordinates.length; id++) {
-    const own = matched.get(id) ?? 0;
+  for (const [id, own] of matched) {
     const inherited = owners[id] === id ? 0 : (matched.get(owners[id]) ?? 0);
-    const score = (own + OWNER_SHARE * inherited) * priors[id];
-    if (score > 0) {
-      best = Math.max(best, score);
-      hits.push({ coordinate: coordinates[id], score });
-    }
+    const score = ((own + OWNER_SHARE * inherited) * priors[id]) / ceiling;
+    hits.push({ coordinate: coordinates[id], score });
   }
-  return hits
-    .map(({ coordinate, score }) => ({ coordinate, score: score / best }))
-    .sort(
-      (a, b) => b.score - a.score || (a.coordinate < b.coordinate ? -1 : 1),
-    );
+  return hits.sort(
+    (a, b) => b.score - a.score || (a.coordinate < b.coordinate ? -1 : 1),
+  );
 };

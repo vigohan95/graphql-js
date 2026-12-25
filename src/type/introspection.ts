@@ -21,18 +21,23 @@ import {
   GraphQLList,
   GraphQLNonNull,
   GraphQLObjectType,
+  GraphQLUnionType,
   isAbstractType,
   isEnumType,
+  isEnumValue,
+  isField,
   isInputObjectType,
   isInterfaceType,
   isListType,
   isNonNullType,
   isObjectType,
   isScalarType,
+  isType,
   isUnionType,
 } from './definition.ts';
 import type { GraphQLDirective } from './directives.ts';
-import { GraphQLBoolean, GraphQLString } from './scalars.ts';
+import { isDirective } from './directives.ts';
+import { GraphQLBoolean, GraphQLFloat, GraphQLString } from './scalars.ts';
 import type { GraphQLSchema } from './schema.ts';
 
 /** The introspection type describing a GraphQL schema. */
@@ -595,6 +600,59 @@ export const introspectionTypes: ReadonlyArray<GraphQLNamedType> =
   ]);
 
 /**
+ * The introspection union of every definition a schema coordinate can name.
+ * @internal
+ */
+export const __SchemaDefinition: GraphQLUnionType = new GraphQLUnionType({
+  name: '__SchemaDefinition',
+  description: 'Any schema definition that has a schema coordinate.',
+  types: () => [__Type, __Field, __InputValue, __EnumValue, __Directive],
+  resolveType(definition) {
+    if (isType(definition)) {
+      return '__Type';
+    }
+    if (isField(definition)) {
+      return '__Field';
+    }
+    if (isEnumValue(definition)) {
+      return '__EnumValue';
+    }
+    return isDirective(definition) ? '__Directive' : '__InputValue';
+  },
+});
+
+/**
+ * The introspection type describing one `__search` match.
+ * @internal
+ */
+export const __SearchResult: GraphQLObjectType = new GraphQLObjectType({
+  name: '__SearchResult',
+  description: 'A schema definition matched by `__search`.',
+  fields: () => ({
+    coordinate: { type: new GraphQLNonNull(GraphQLString) },
+    definition: { type: new GraphQLNonNull(__SchemaDefinition) },
+    pathsToRoot: {
+      type: new GraphQLNonNull(
+        new GraphQLList(
+          new GraphQLNonNull(
+            new GraphQLList(new GraphQLNonNull(GraphQLString)),
+          ),
+        ),
+      ),
+    },
+    score: { type: GraphQLFloat },
+    cursor: { type: new GraphQLNonNull(GraphQLString) },
+  }),
+});
+
+/**
+ * Introspection types that exist only on schemas with a search backend.
+ * @internal
+ */
+export const semanticIntrospectionTypes: ReadonlyArray<GraphQLNamedType> =
+  Object.freeze([__SearchResult, __SchemaDefinition]);
+
+/**
  * Returns true when the type is one of the built-in introspection types.
  * @param type - The GraphQL type to inspect.
  * @returns True when the type is one of the built-in introspection types.
@@ -609,7 +667,8 @@ export const introspectionTypes: ReadonlyArray<GraphQLNamedType> =
 export function isIntrospectionType(type: GraphQLNamedType): boolean {
   return (
     introspectionTypes.some(({ name }) => type.name === name) ||
-    type.name === '__SearchResult' ||
-    type.name === '__SchemaDefinition'
+    // By identity, so a user type borrowing the name still fails validation.
+    type === __SearchResult ||
+    type === __SchemaDefinition
   );
 }
