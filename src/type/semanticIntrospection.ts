@@ -260,82 +260,234 @@ export function pathsToRoot(
   return paths.slice(0, MAX_PATHS);
 }
 
-function words(text: string): Array<string> {
-  return text
-    .replace(/([a-z0-9])([A-Z])/g, '$1 $2')
-    .toLowerCase()
-    .split(/[^a-z0-9]+/)
-    .filter((word) => word.length > 1)
-    .map((word) => (word.length > 3 ? word.replace(/s$/, '') : word));
+const STOP_WORDS = new Set(
+  'a an and are as at be by for from has have how in is it its of on or that the their this to was what when where which who with'.split(
+    ' ',
+  ),
+);
+
+function stem(word: string): string {
+  if (word.length > 4 && word.endsWith('ies')) {
+    return word.slice(0, -3) + 'y';
+  }
+  if (word.length > 5 && word.endsWith('ing')) {
+    return word.slice(0, -3);
+  }
+  if (word.length > 4 && word.endsWith('ed')) {
+    return word.slice(0, -2);
+  }
+  if (word.length > 4 && /(ss|x|ch|sh)es$/.test(word)) {
+    return word.slice(0, -2);
+  }
+  if (word.length > 3 && word.endsWith('s') && !word.endsWith('ss')) {
+    return word.slice(0, -1);
+  }
+  return word;
 }
 
-const indexes = new WeakMap<GraphQLSchema, Map<string, Map<string, number>>>();
-
-function indexOf(schema: GraphQLSchema): Map<string, Map<string, number>> {
-  let index = indexes.get(schema);
-  if (index) {
-    return index;
+function terms(text: string): Array<string> {
+  const result = [];
+  const spaced = text
+    .replace(/([a-z0-9])([A-Z])/g, '$1 $2')
+    .replace(/([A-Z]+)([A-Z][a-z])/g, '$1 $2')
+    .toLowerCase();
+  for (const word of spaced.split(/[^a-z0-9]+/)) {
+    if (word.length > 1 && !STOP_WORDS.has(word)) {
+      result.push(stem(word));
+    }
   }
-  index = new Map();
-  const add = (coordinate: string, name: string, rest: string) => {
+  return result;
+}
+
+const K1 = 1.2;
+const B = 0.75;
+const NAME_WEIGHT = 3;
+const DESCRIPTION_WEIGHT = 0.5;
+// A member inherits part of its owner's score, so `Team.name` can answer a
+// question about teams even though "name" matches thousands of fields.
+const OWNER_SHARE = 0.7;
+// Types far from the root are mostly payloads and audit entries.
+const DEPTH_PENALTY = 0.1;
+const UNREACHABLE_DEPTH = 6;
+
+interface SearchIndex {
+  coordinates: Array<string>;
+  lengths: Array<number>;
+  priors: Array<number>;
+  owners: Array<number>;
+  averageLength: number;
+  postings: Map<string, Array<[number, number]>>;
+}
+
+function depthsFromRoots(schema: GraphQLSchema): Map<string, number> {
+  const depths = new Map<string, number>();
+  let level: Array<string> = [];
+  for (const root of [
+    schema.getQueryType(),
+    schema.getMutationType(),
+    schema.getSubscriptionType(),
+  ]) {
+    if (root) {
+      depths.set(root.name, 0);
+      level.push(root.name);
+    }
+  }
+  for (let depth = 1; level.length > 0; depth++) {
+    const next: Array<string> = [];
+    for (const typeName of level) {
+      const type = schema.getType(typeName);
+      const targets: Array<string> = [];
+      if (isObjectType(type) || isInterfaceType(type)) {
+        for (const field of Object.values(type.getFields())) {
+          targets.push(getNamedType(field.type).name);
+        }
+      }
+      if (isInterfaceType(type) || isUnionType(type)) {
+        for (const possible of schema.getPossibleTypes(type)) {
+          targets.push(possible.name);
+        }
+      }
+      for (const target of targets) {
+        if (!depths.has(target)) {
+          depths.set(target, depth);
+          next.push(target);
+        }
+      }
+    }
+    level = next;
+  }
+  return depths;
+}
+
+function buildSearchIndex(schema: GraphQLSchema): SearchIndex {
+  const coordinates: Array<string> = [];
+  const lengths: Array<number> = [];
+  const priors: Array<number> = [];
+  const owners: Array<number> = [];
+  const postings = new Map<string, Array<[number, number]>>();
+  const depths = depthsFromRoots(schema);
+
+  const add = (
+    coordinate: string,
+    owner: number | undefined,
+    prior: number,
+    parts: ReadonlyArray<[string, number]>,
+  ): number => {
     const weights = new Map<string, number>();
-    for (const word of words(rest)) {
-      weights.set(word, 1);
+    let length = 0;
+    for (const [text, weight] of parts) {
+      for (const term of terms(text)) {
+        weights.set(term, (weights.get(term) ?? 0) + weight);
+        length += weight;
+      }
     }
-    for (const word of words(name)) {
-      weights.set(word, 3);
+    const id = coordinates.length;
+    coordinates.push(coordinate);
+    lengths.push(length);
+    priors.push(prior);
+    owners.push(owner ?? id);
+    for (const [term, weight] of weights) {
+      let list = postings.get(term);
+      if (!list) {
+        list = [];
+        postings.set(term, list);
+      }
+      list.push([id, weight]);
     }
-    index?.set(coordinate, weights);
+    return id;
   };
+
   for (const type of Object.values(schema.getTypeMap())) {
     if (type.name.startsWith('__')) {
       continue;
     }
-    add(type.name, type.name, type.description ?? '');
+    const depth = depths.get(type.name) ?? UNREACHABLE_DEPTH;
+    const prior = 1 / (1 + DEPTH_PENALTY * depth);
+    const owner = add(type.name, undefined, prior, [
+      [type.name, NAME_WEIGHT],
+      [type.description ?? '', DESCRIPTION_WEIGHT],
+    ]);
     if (
       isObjectType(type) ||
       isInterfaceType(type) ||
       isInputObjectType(type)
     ) {
       for (const field of Object.values(type.getFields())) {
-        const rest = `${type.name} ${String(getNamedType(field.type))} ${field.description ?? ''}`;
-        add(`${type.name}.${field.name}`, field.name, rest);
+        const args =
+          field instanceof GraphQLField
+            ? field.args.map((arg) => arg.name).join(' ')
+            : '';
+        add(`${type.name}.${field.name}`, owner, prior, [
+          [field.name, NAME_WEIGHT],
+          [type.name, 1],
+          [args, 1],
+          [field.description ?? '', DESCRIPTION_WEIGHT],
+        ]);
       }
     } else if (isEnumType(type)) {
       for (const value of type.getValues()) {
-        const rest = `${type.name} ${value.description ?? ''}`;
-        add(`${type.name}.${value.name}`, value.name, rest);
+        add(`${type.name}.${value.name}`, owner, prior, [
+          [value.name, NAME_WEIGHT],
+          [type.name, 1],
+          [value.description ?? '', DESCRIPTION_WEIGHT],
+        ]);
       }
     }
   }
-  indexes.set(schema, index);
-  return index;
+  const total = lengths.reduce((sum, length) => sum + length, 0);
+  return {
+    coordinates,
+    lengths,
+    priors,
+    owners,
+    averageLength: total / Math.max(1, lengths.length),
+    postings,
+  };
 }
 
-/** Word-overlap search that needs no model and no network. */
+const indexes = new WeakMap<GraphQLSchema, SearchIndex>();
+
+/**
+ * BM25 search over names and descriptions that needs no model and no network.
+ * Scores are relative to the best match, which scores 1.
+ */
 export const lexicalSchemaSearch: SchemaSearch = (query, schema) => {
-  const index = indexOf(schema);
-  const terms = [...new Set(words(query))];
-  const idf = new Map<string, number>();
-  for (const term of terms) {
-    let count = 0;
-    for (const weights of index.values()) {
-      count += weights.has(term) ? 1 : 0;
-    }
-    idf.set(term, Math.log(1 + index.size / (1 + count)));
+  let index = indexes.get(schema);
+  if (!index) {
+    index = buildSearchIndex(schema);
+    indexes.set(schema, index);
   }
-  const best = terms.reduce((sum, term) => sum + 3 * (idf.get(term) ?? 0), 0);
+  const { coordinates, lengths, priors, owners, averageLength, postings } =
+    index;
+  const matched = new Map<number, number>();
+  for (const term of new Set(terms(query))) {
+    const list = postings.get(term);
+    if (!list) {
+      continue;
+    }
+    const idf = Math.log(
+      1 + (coordinates.length - list.length + 0.5) / (list.length + 0.5),
+    );
+    for (const [id, tf] of list) {
+      const norm = 1 - B + (B * lengths[id]) / averageLength;
+      const gain = (idf * tf * (K1 + 1)) / (tf + K1 * norm);
+      matched.set(id, (matched.get(id) ?? 0) + gain);
+    }
+  }
+  let best = 0;
   const hits: Array<SchemaSearchHit> = [];
-  for (const [coordinate, weights] of index) {
-    let score = 0;
-    for (const term of terms) {
-      score += (weights.get(term) ?? 0) * (idf.get(term) ?? 0);
-    }
+  for (let id = 0; id < coordinates.length; id++) {
+    const own = matched.get(id) ?? 0;
+    const inherited = owners[id] === id ? 0 : (matched.get(owners[id]) ?? 0);
+    const score = (own + OWNER_SHARE * inherited) * priors[id];
     if (score > 0) {
-      hits.push({ coordinate, score: score / best });
+      best = Math.max(best, score);
+      hits.push({ coordinate: coordinates[id], score });
     }
   }
-  return hits.sort(
-    (a, b) => b.score - a.score || (a.coordinate < b.coordinate ? -1 : 1),
-  );
+  return hits
+    .map(({ coordinate, score }) => ({ coordinate, score: score / best }))
+    .sort(
+      (a, b) => b.score - a.score || (a.coordinate < b.coordinate ? -1 : 1),
+    );
 };

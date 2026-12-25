@@ -68,13 +68,27 @@ describe('Semantic introspection', () => {
     const { data, errors } = await run(source);
     assert.equal(errors, undefined);
     const [hit] = data.__search;
-    assert.equal(hit.coordinate, 'Query.userByEmail');
-    assert.deepEqual(hit.pathsToRoot, [['Query.userByEmail']]);
+    assert.equal(hit.coordinate, 'User.email');
+    assert.deepEqual(hit.pathsToRoot, [
+      ['Query.userByEmail', 'User.email'],
+      ['Query.me', 'User.email'],
+      ['Query.search', 'User.email'],
+    ]);
     assert.deepEqual(hit.definition, {
-      name: 'userByEmail',
-      type: { name: 'User' },
+      name: 'email',
+      type: { name: 'String' },
     });
-    assert.ok(hit.score > 0 && hit.score <= 1);
+    assert.equal(hit.score, 1);
+  });
+
+  it('ranks a field by what its owner type is about', async () => {
+    const { data } = await run(
+      '{ __search(query: "articles", first: 2) { coordinate } }',
+    );
+    assert.deepEqual(data.__search, [
+      { coordinate: 'Post' },
+      { coordinate: 'Post.author' },
+    ]);
   });
 
   it('lists several routes and goes through unions', async () => {
