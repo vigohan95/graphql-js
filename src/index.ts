@@ -113,6 +113,14 @@ export {
   SchemaMetaFieldDef,
   TypeMetaFieldDef,
   TypeNameMetaFieldDef,
+  // GraphQL Types and meta-field definitions for semantic introspection.
+  semanticIntrospectionTypes,
+  __SearchResult,
+  __SchemaDefinition,
+  SearchMetaFieldDef,
+  DefinitionsMetaFieldDef,
+  pathsToRoot,
+  lexicalSchemaSearch,
   // Predicates
   isSchema,
   isDirective,
@@ -236,6 +244,8 @@ export type {
   GraphQLScalarInputValueCoercer,
   GraphQLScalarInputLiteralCoercer,
   GraphQLDefaultInput,
+  SchemaSearch,
+  SchemaSearchHit,
 } from './type/index.ts';
 
 // Parse and operate on GraphQL language source files.

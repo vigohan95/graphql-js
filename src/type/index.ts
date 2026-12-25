@@ -206,6 +206,19 @@ export {
   TypeNameMetaFieldDef,
 } from './introspection.ts';
 
+export type { SchemaSearch, SchemaSearchHit } from './semanticIntrospection.ts';
+export {
+  // GraphQL Types for semantic introspection.
+  semanticIntrospectionTypes,
+  __SearchResult,
+  __SchemaDefinition,
+  // Meta-field definitions.
+  SearchMetaFieldDef,
+  DefinitionsMetaFieldDef,
+  pathsToRoot,
+  lexicalSchemaSearch,
+} from './semanticIntrospection.ts';
+
 // Validate GraphQL schema.
 export { validateSchema, assertValidSchema } from './validate.ts';
 

@@ -235,6 +235,8 @@ export class GraphQLSchema {
 
   /** Whether this schema instance skips validation checks. */
   assumeValid: boolean;
+  /** Search backend for `__search`; both meta fields are absent without it. */
+  readonly semanticSearch: SchemaSearch | undefined;
   /**
    * Cached schema validation errors, if validation has already run.
    * @private
@@ -255,9 +257,6 @@ export class GraphQLSchema {
     objects: Array<GraphQLObjectType>;
     interfaces: Array<GraphQLInterfaceType>;
   }>;
-
-  /** Search backend for `__search`; both meta fields are absent without it. */
-  readonly semanticSearch: SchemaSearch | undefined;
 
   /**
    * Creates a GraphQLSchema instance.

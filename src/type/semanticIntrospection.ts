@@ -1,5 +1,7 @@
-import { resolveSchemaCoordinate } from '../utilities/resolveSchemaCoordinate.ts';
+/** @category Introspection */
+
 import type { ResolvedSchemaElement } from '../utilities/resolveSchemaCoordinate.ts';
+import { resolveSchemaCoordinate } from '../utilities/resolveSchemaCoordinate.ts';
 
 import {
   getNamedType,
@@ -26,7 +28,9 @@ import type { GraphQLSchema } from './schema.ts';
 
 /** One match returned by a schema search backend. */
 export interface SchemaSearchHit {
+  /** Schema coordinate of the matched definition. */
   readonly coordinate: string;
+  /** Relevance of the match; higher is better. */
   readonly score: number;
 }
 
@@ -36,35 +40,6 @@ export type SchemaSearch = (
   schema: GraphQLSchema,
 ) => ReadonlyArray<SchemaSearchHit> | Promise<ReadonlyArray<SchemaSearchHit>>;
 
-const typeNameByKind: Record<ResolvedSchemaElement['kind'], string> = {
-  NamedType: '__Type',
-  Field: '__Field',
-  InputField: '__InputValue',
-  EnumValue: '__EnumValue',
-  FieldArgument: '__InputValue',
-  Directive: '__Directive',
-  DirectiveArgument: '__InputValue',
-};
-
-function definitionOf(element: ResolvedSchemaElement): object {
-  switch (element.kind) {
-    case 'NamedType':
-      return element.type;
-    case 'Field':
-      return element.field;
-    case 'InputField':
-      return element.inputField;
-    case 'EnumValue':
-      return element.enumValue;
-    case 'FieldArgument':
-      return element.fieldArgument;
-    case 'Directive':
-      return element.directive;
-    case 'DirectiveArgument':
-      return element.directiveArgument;
-  }
-}
-
 const kinds = new WeakMap<object, string>();
 
 function lookup(schema: GraphQLSchema, coordinate: string): object | undefined {
@@ -72,11 +47,31 @@ function lookup(schema: GraphQLSchema, coordinate: string): object | undefined {
   if (element === undefined) {
     return undefined;
   }
-  const definition = definitionOf(element);
-  kinds.set(definition, typeNameByKind[element.kind]);
+  const [definition, typeName] = describe(element);
+  kinds.set(definition, typeName);
   return definition;
 }
 
+function describe(element: ResolvedSchemaElement): [object, string] {
+  switch (element.kind) {
+    case 'NamedType':
+      return [element.type, '__Type'];
+    case 'Field':
+      return [element.field, '__Field'];
+    case 'InputField':
+      return [element.inputField, '__InputValue'];
+    case 'EnumValue':
+      return [element.enumValue, '__EnumValue'];
+    case 'FieldArgument':
+      return [element.fieldArgument, '__InputValue'];
+    case 'Directive':
+      return [element.directive, '__Directive'];
+    case 'DirectiveArgument':
+      return [element.directiveArgument, '__InputValue'];
+  }
+}
+
+/** The introspection union of every definition a schema coordinate can name. */
 export const __SchemaDefinition: GraphQLUnionType = new GraphQLUnionType({
   name: '__SchemaDefinition',
   description: 'Any schema definition that has a schema coordinate.',
@@ -89,6 +84,7 @@ interface SearchResult extends SchemaSearchHit {
   readonly cursor: string;
 }
 
+/** The introspection type describing one `__search` match. */
 export const __SearchResult: GraphQLObjectType<SearchResult> =
   new GraphQLObjectType<SearchResult>({
     name: '__SearchResult',
@@ -112,10 +108,12 @@ export const __SearchResult: GraphQLObjectType<SearchResult> =
     }),
   });
 
+/** Introspection types that exist only on schemas with a search backend. */
 export const semanticIntrospectionTypes: ReadonlyArray<
   GraphQLObjectType | GraphQLUnionType
 > = Object.freeze([__SearchResult, __SchemaDefinition]);
 
+/** The `__search` meta field definition, present when a schema has a search backend. */
 export const SearchMetaFieldDef: GraphQLField<unknown, unknown> =
   new GraphQLField<unknown, unknown>(undefined, '__search', {
     type: new GraphQLNonNull(
@@ -152,6 +150,7 @@ export const SearchMetaFieldDef: GraphQLField<unknown, unknown> =
     },
   });
 
+/** The `__definitions` meta field definition, present when a schema has a search backend. */
 export const DefinitionsMetaFieldDef: GraphQLField<unknown, unknown> =
   new GraphQLField<unknown, unknown>(undefined, '__definitions', {
     type: new GraphQLNonNull(
@@ -178,8 +177,27 @@ export const DefinitionsMetaFieldDef: GraphQLField<unknown, unknown> =
 const MAX_PATHS = 3;
 
 /**
- * Shortest field paths from a root type to a coordinate. Each field is entered
- * once, so cyclic schemas terminate.
+ * Returns the shortest field paths from a root operation type to a schema
+ * coordinate. Each field is entered once, so cyclic schemas terminate.
+ * @param schema - The schema to walk.
+ * @param coordinate - The schema coordinate to reach.
+ * @returns Up to three paths, each a list of field coordinates from the root.
+ * @example
+ * ```ts
+ * import { buildSchema, pathsToRoot } from 'graphql';
+ *
+ * const schema = buildSchema(`
+ *   type Query {
+ *     viewer: User
+ *   }
+ *
+ *   type User {
+ *     name: String
+ *   }
+ * `);
+ *
+ * pathsToRoot(schema, 'User.name'); // => [['Query.viewer', 'User.name']]
+ * ```
  */
 export function pathsToRoot(
   schema: GraphQLSchema,
@@ -274,7 +292,11 @@ function indexOf(schema: GraphQLSchema): Map<string, Map<string, number>> {
       continue;
     }
     add(type.name, type.name, type.description ?? '');
-    if (isObjectType(type) || isInterfaceType(type) || isInputObjectType(type)) {
+    if (
+      isObjectType(type) ||
+      isInterfaceType(type) ||
+      isInputObjectType(type)
+    ) {
       for (const field of Object.values(type.getFields())) {
         const rest = `${type.name} ${String(getNamedType(field.type))} ${field.description ?? ''}`;
         add(`${type.name}.${field.name}`, field.name, rest);
