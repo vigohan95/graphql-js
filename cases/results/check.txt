@@ -1,0 +1,17 @@
+PASS case1 (expect answered)
+  graphql-js-bb32daf: errors empty, 7 paths over 3 hits walk from a root type
+  hotchocolate-16.8.3: errors empty, 11 paths over 3 hits walk from a root type
+  __definitions for User.email, Query.userByEmail, User is identical on 2 runtimes
+PASS case2-search (expect blocked)
+  graphql-js-bb32daf: no data, 1 errors, pointing at __search
+  hotchocolate-16.8.3: no data, 1 errors, pointing at __search
+PASS case2-definitions (expect blocked)
+  graphql-js-bb32daf: no data, 1 errors, pointing at __definitions
+  hotchocolate-16.8.3: no data, 1 errors, pointing at __definitions
+PASS case2-both (expect blocked)
+  graphql-js-bb32daf: no data, 2 errors, pointing at __search, __definitions
+  hotchocolate-16.8.3: no data, 1 errors, pointing at __search
+PASS case3 (expect blocked)
+  graphql-js-bb32daf: no data, 2 errors, pointing at __search, __definitions
+  hotchocolate-16.8.3: no data, 2 errors, pointing at __search, __definitions
+5/5 cases pass

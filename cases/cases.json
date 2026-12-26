@@ -1,0 +1,38 @@
+{
+  "runtimes": ["graphql-js-bb32daf", "hotchocolate-16.8.3"],
+  "cases": [
+    {
+      "id": "case1",
+      "doc": "case1.graphql",
+      "flags": [],
+      "expect": "answered"
+    },
+    {
+      "id": "case2-search",
+      "doc": "case2-search.graphql",
+      "flags": ["--no-introspection"],
+      "expect": "blocked",
+      "everyField": true
+    },
+    {
+      "id": "case2-definitions",
+      "doc": "case2-definitions.graphql",
+      "flags": ["--no-introspection"],
+      "expect": "blocked",
+      "everyField": true
+    },
+    {
+      "id": "case2-both",
+      "doc": "case2-both.graphql",
+      "flags": ["--no-introspection"],
+      "expect": "blocked"
+    },
+    {
+      "id": "case3",
+      "doc": "case3.graphql",
+      "flags": ["--search-off"],
+      "expect": "blocked",
+      "everyField": true
+    }
+  ]
+}

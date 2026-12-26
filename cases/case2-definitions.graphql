@@ -1,0 +1,5 @@
+{
+  __definitions(coordinates: ["User.email"]) {
+    __typename
+  }
+}

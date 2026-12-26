@@ -1,0 +1,8 @@
+{
+  __search(query: "email of a user", first: 1) {
+    coordinate
+  }
+  __definitions(coordinates: ["User.email"]) {
+    __typename
+  }
+}

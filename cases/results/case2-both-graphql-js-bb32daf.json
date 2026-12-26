@@ -1,0 +1,22 @@
+{
+  "errors": [
+    {
+      "message": "GraphQL introspection has been disabled, but the requested query contained the field \"__search\".",
+      "locations": [
+        {
+          "line": 2,
+          "column": 3
+        }
+      ]
+    },
+    {
+      "message": "GraphQL introspection has been disabled, but the requested query contained the field \"__definitions\".",
+      "locations": [
+        {
+          "line": 5,
+          "column": 3
+        }
+      ]
+    }
+  ]
+}

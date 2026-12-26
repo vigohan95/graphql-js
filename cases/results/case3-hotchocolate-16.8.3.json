@@ -1,0 +1,34 @@
+{
+  "errors": [
+    {
+      "message": "The field `__search` does not exist on the type `Query`.",
+      "locations": [
+        {
+          "line": 2,
+          "column": 3
+        }
+      ],
+      "extensions": {
+        "type": "Query",
+        "field": "__search",
+        "responseName": "__search",
+        "specifiedBy": "https://spec.graphql.org/September2025/#sec-Field-Selections"
+      }
+    },
+    {
+      "message": "The field `__definitions` does not exist on the type `Query`.",
+      "locations": [
+        {
+          "line": 5,
+          "column": 3
+        }
+      ],
+      "extensions": {
+        "type": "Query",
+        "field": "__definitions",
+        "responseName": "__definitions",
+        "specifiedBy": "https://spec.graphql.org/September2025/#sec-Field-Selections"
+      }
+    }
+  ]
+}

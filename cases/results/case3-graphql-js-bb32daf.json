@@ -1,0 +1,22 @@
+{
+  "errors": [
+    {
+      "message": "Cannot query field \"__search\" on type \"Query\". Did you mean \"search\"?",
+      "locations": [
+        {
+          "line": 2,
+          "column": 3
+        }
+      ]
+    },
+    {
+      "message": "Cannot query field \"__definitions\" on type \"Query\".",
+      "locations": [
+        {
+          "line": 5,
+          "column": 3
+        }
+      ]
+    }
+  ]
+}
