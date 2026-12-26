@@ -1,0 +1,61 @@
+type Query {
+  userByEmail(email: String!): User
+  me: User
+  search(filter: SearchFilter): SearchHit
+  node: Node
+}
+
+type Mutation {
+  publish(input: PostInput!): Post
+}
+
+type Subscription {
+  published: Post
+}
+
+union SearchHit = User | Post
+
+interface Node {
+  id: ID
+}
+
+type User implements Node {
+  id: ID
+  email: String
+  role: Role
+  friends: [User]
+  posts: [Post]
+}
+
+"A published article"
+type Post implements Node {
+  id: ID
+  title: String
+  author: User
+}
+
+input SearchFilter {
+  role: Role
+  range: DateRange
+}
+
+input DateRange {
+  newerThan: String
+}
+
+input PostInput {
+  title: String
+  categories: [String]
+}
+
+enum Role {
+  ADMIN
+  GUEST
+}
+
+"Nothing refers to this type"
+type Orphan {
+  statuses: [String]
+  boxes: [String]
+  pending: String
+}

@@ -1,0 +1,84 @@
+{
+  "data": {
+    "__search": [
+      {
+        "coordinate": "User.email",
+        "pathsToRoot": [
+          [
+            "Query.userByEmail",
+            "User.email"
+          ],
+          [
+            "Query.me",
+            "User.email"
+          ],
+          [
+            "Query.search",
+            "User.email"
+          ]
+        ],
+        "definition": {
+          "__typename": "__Field",
+          "name": "email",
+          "type": {
+            "name": "String"
+          }
+        }
+      },
+      {
+        "coordinate": "Query.userByEmail",
+        "pathsToRoot": [
+          [
+            "Query.userByEmail"
+          ]
+        ],
+        "definition": {
+          "__typename": "__Field",
+          "name": "userByEmail",
+          "type": {
+            "name": "User"
+          }
+        }
+      },
+      {
+        "coordinate": "User.friends",
+        "pathsToRoot": [
+          [
+            "Query.userByEmail",
+            "User.friends"
+          ],
+          [
+            "Query.me",
+            "User.friends"
+          ],
+          [
+            "Query.search",
+            "User.friends"
+          ]
+        ],
+        "definition": {
+          "__typename": "__Field",
+          "name": "friends",
+          "type": {
+            "name": null
+          }
+        }
+      }
+    ],
+    "__definitions": [
+      {
+        "__typename": "__Field",
+        "name": "email"
+      },
+      {
+        "__typename": "__Field",
+        "name": "userByEmail"
+      },
+      {
+        "__typename": "__Type",
+        "typeName": "User",
+        "kind": "OBJECT"
+      }
+    ]
+  }
+}

@@ -1,0 +1,95 @@
+{
+  "data": {
+    "__search": [
+      {
+        "coordinate": "Query.userByEmail",
+        "pathsToRoot": [
+          [
+            "Query.userByEmail"
+          ]
+        ],
+        "definition": {
+          "__typename": "__Field",
+          "name": "userByEmail",
+          "type": {
+            "name": "User"
+          }
+        }
+      },
+      {
+        "coordinate": "User",
+        "pathsToRoot": [
+          [
+            "Query.userByEmail"
+          ],
+          [
+            "Query.me"
+          ],
+          [
+            "Query.search"
+          ],
+          [
+            "Mutation.publish",
+            "Post.author"
+          ],
+          [
+            "Subscription.published",
+            "Post.author"
+          ]
+        ],
+        "definition": {
+          "__typename": "__Type"
+        }
+      },
+      {
+        "coordinate": "User.email",
+        "pathsToRoot": [
+          [
+            "Query.userByEmail",
+            "User.email"
+          ],
+          [
+            "Query.me",
+            "User.email"
+          ],
+          [
+            "Query.search",
+            "User.email"
+          ],
+          [
+            "Mutation.publish",
+            "Post.author",
+            "User.email"
+          ],
+          [
+            "Subscription.published",
+            "Post.author",
+            "User.email"
+          ]
+        ],
+        "definition": {
+          "__typename": "__Field",
+          "name": "email",
+          "type": {
+            "name": "String"
+          }
+        }
+      }
+    ],
+    "__definitions": [
+      {
+        "__typename": "__Field",
+        "name": "email"
+      },
+      {
+        "__typename": "__Field",
+        "name": "userByEmail"
+      },
+      {
+        "__typename": "__Type",
+        "typeName": "User",
+        "kind": "OBJECT"
+      }
+    ]
+  }
+}

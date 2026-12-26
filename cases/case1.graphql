@@ -1,0 +1,25 @@
+{
+  __search(query: "email of a user", first: 3) {
+    coordinate
+    pathsToRoot
+    definition {
+      __typename
+      ... on __Field {
+        name
+        type {
+          name
+        }
+      }
+    }
+  }
+  __definitions(coordinates: ["User.email", "Query.userByEmail", "User"]) {
+    __typename
+    ... on __Field {
+      name
+    }
+    ... on __Type {
+      typeName: name
+      kind
+    }
+  }
+}
