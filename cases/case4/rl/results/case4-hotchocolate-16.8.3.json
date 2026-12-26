@@ -1,0 +1,109 @@
+{
+  "data": {
+    "__search": [
+      {
+        "coordinate": "Post",
+        "pathsToRoot": [
+          [
+            "Query.right"
+          ],
+          [
+            "Query.left"
+          ]
+        ],
+        "definition": {
+          "__typename": "__Type"
+        }
+      },
+      {
+        "coordinate": "Post.author",
+        "pathsToRoot": [
+          [
+            "Query.right",
+            "Post.author"
+          ],
+          [
+            "Query.left",
+            "Post.author"
+          ]
+        ],
+        "definition": {
+          "__typename": "__Field",
+          "name": "author",
+          "type": {
+            "name": "User"
+          }
+        }
+      },
+      {
+        "coordinate": "User.email",
+        "pathsToRoot": [
+          [
+            "Query.right",
+            "Post.author",
+            "User.email"
+          ],
+          [
+            "Query.left",
+            "Post.author",
+            "User.email"
+          ]
+        ],
+        "definition": {
+          "__typename": "__Field",
+          "name": "email",
+          "type": {
+            "name": "String"
+          }
+        }
+      },
+      {
+        "coordinate": "String",
+        "pathsToRoot": [
+          [
+            "Query.right",
+            "Post.title"
+          ],
+          [
+            "Query.left",
+            "Post.title"
+          ]
+        ],
+        "definition": {
+          "__typename": "__Type"
+        }
+      },
+      {
+        "coordinate": "Boolean",
+        "pathsToRoot": [],
+        "definition": {
+          "__typename": "__Type"
+        }
+      },
+      {
+        "coordinate": "Int",
+        "pathsToRoot": [],
+        "definition": {
+          "__typename": "__Type"
+        }
+      },
+      {
+        "coordinate": "Float",
+        "pathsToRoot": [],
+        "definition": {
+          "__typename": "__Type"
+        }
+      }
+    ],
+    "__definitions": [
+      {
+        "__typename": "__Field",
+        "name": "author"
+      },
+      {
+        "__typename": "__Field",
+        "name": "email"
+      }
+    ]
+  }
+}

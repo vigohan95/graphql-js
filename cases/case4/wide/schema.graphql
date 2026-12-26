@@ -1,0 +1,18 @@
+type Query {
+  left: Post
+  right: Post
+  top: Post
+  latest: Post
+  pinned: Post
+  featured: Post
+}
+
+type Post {
+  title: String
+  author: User
+}
+
+type User {
+  name: String
+  email: String
+}

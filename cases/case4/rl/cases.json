@@ -1,0 +1,12 @@
+{
+  "runtimes": ["graphql-js-bb32daf", "hotchocolate-16.8.3"],
+  "cases": [
+    {
+      "id": "case4",
+      "doc": "../search.graphql",
+      "flags": [],
+      "expect": "answered",
+      "mustReach": ["Post.author", "User.email"]
+    }
+  ]
+}

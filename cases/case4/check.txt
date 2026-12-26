@@ -1,0 +1,15 @@
+== lr
+PASS case4 (expect answered)
+  graphql-js-bb32daf: no errors, 7 paths walk from a root type, definitions match the SDL, __definitions correct for Post.author, User.email
+  hotchocolate-16.8.3: no errors, 8 paths walk from a root type, definitions match the SDL, __definitions correct for Post.author, User.email
+1/1 cases pass
+== rl
+PASS case4 (expect answered)
+  graphql-js-bb32daf: no errors, 7 paths walk from a root type, definitions match the SDL, __definitions correct for Post.author, User.email
+  hotchocolate-16.8.3: no errors, 8 paths walk from a root type, definitions match the SDL, __definitions correct for Post.author, User.email
+1/1 cases pass
+== wide
+PASS case4 (expect answered)
+  graphql-js-bb32daf: no errors, 10 paths walk from a root type, definitions match the SDL, __definitions correct for Post.author, User.email
+  hotchocolate-16.8.3: no errors, 20 paths walk from a root type, definitions match the SDL, __definitions correct for Post.author, User.email
+1/1 cases pass

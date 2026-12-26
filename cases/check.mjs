@@ -8,6 +8,9 @@ import { isDeepStrictEqual } from 'node:util';
 const repo = process.argv[2];
 const dir = process.argv[3] ?? dirname(fileURLToPath(import.meta.url));
 const {
+  GraphQLFloat,
+  GraphQLInt,
+  GraphQLSchema,
   buildSchema,
   doTypesOverlap,
   getNamedType,
@@ -27,7 +30,12 @@ const {
 } = await import(pathToFileURL(resolve(repo, 'src/index.ts')).href);
 
 const read = (name) => readFileSync(resolve(dir, name), 'utf8');
-const schema = buildSchema(read('schema.graphql'));
+const sdl = buildSchema(read('schema.graphql')).toConfig();
+// The RFC's __search takes first: Int! and returns score: Float, so a server with the feature has both.
+const schema = new GraphQLSchema({
+  ...sdl,
+  types: [...sdl.types, GraphQLInt, GraphQLFloat],
+});
 const roots = [
   schema.getQueryType(),
   schema.getMutationType(),

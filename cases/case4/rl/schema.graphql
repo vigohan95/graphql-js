@@ -1,0 +1,14 @@
+type Query {
+  right: Post
+  left: Post
+}
+
+type Post {
+  title: String
+  author: User
+}
+
+type User {
+  name: String
+  email: String
+}

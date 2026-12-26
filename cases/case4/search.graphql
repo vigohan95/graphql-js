@@ -1,0 +1,21 @@
+{
+  __search(query: "email of the post author", first: 10) {
+    coordinate
+    pathsToRoot
+    definition {
+      __typename
+      ... on __Field {
+        name
+        type {
+          name
+        }
+      }
+    }
+  }
+  __definitions(coordinates: ["Post.author", "User.email"]) {
+    __typename
+    ... on __Field {
+      name
+    }
+  }
+}

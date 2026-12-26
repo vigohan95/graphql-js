@@ -1,0 +1,102 @@
+== lr
+graphql-js-bb32daf: Post.author, User.email, Post.title, Post
+  Post.author 2
+    Query.left > Post.author
+    Query.right > Post.author
+  User.email 1
+    Query.left > Post.author > User.email
+  Post.title 2
+    Query.left > Post.title
+    Query.right > Post.title
+  Post 2
+    Query.left
+    Query.right
+hotchocolate-16.8.3: Post, Post.author, User.email, String, Boolean, Int, Float
+  Post 2
+    Query.left
+    Query.right
+  Post.author 2
+    Query.left > Post.author
+    Query.right > Post.author
+  User.email 2
+    Query.left > Post.author > User.email
+    Query.right > Post.author > User.email
+  String 2
+    Query.left > Post.title
+    Query.right > Post.title
+  Boolean 0
+  Int 0
+  Float 0
+== rl
+graphql-js-bb32daf: Post.author, User.email, Post.title, Post
+  Post.author 2
+    Query.right > Post.author
+    Query.left > Post.author
+  User.email 1
+    Query.right > Post.author > User.email
+  Post.title 2
+    Query.right > Post.title
+    Query.left > Post.title
+  Post 2
+    Query.right
+    Query.left
+hotchocolate-16.8.3: Post, Post.author, User.email, String, Boolean, Int, Float
+  Post 2
+    Query.right
+    Query.left
+  Post.author 2
+    Query.right > Post.author
+    Query.left > Post.author
+  User.email 2
+    Query.right > Post.author > User.email
+    Query.left > Post.author > User.email
+  String 2
+    Query.right > Post.title
+    Query.left > Post.title
+  Boolean 0
+  Int 0
+  Float 0
+== wide
+graphql-js-bb32daf: Post.author, User.email, Post.title, Post
+  Post.author 3
+    Query.left > Post.author
+    Query.right > Post.author
+    Query.top > Post.author
+  User.email 1
+    Query.left > Post.author > User.email
+  Post.title 3
+    Query.left > Post.title
+    Query.right > Post.title
+    Query.top > Post.title
+  Post 3
+    Query.left
+    Query.right
+    Query.top
+hotchocolate-16.8.3: Post, Post.author, User.email, String, Boolean, Int, Float
+  Post 5
+    Query.left
+    Query.right
+    Query.top
+    Query.latest
+    Query.pinned
+  Post.author 5
+    Query.left > Post.author
+    Query.right > Post.author
+    Query.top > Post.author
+    Query.latest > Post.author
+    Query.pinned > Post.author
+  User.email 5
+    Query.left > Post.author > User.email
+    Query.right > Post.author > User.email
+    Query.top > Post.author > User.email
+    Query.latest > Post.author > User.email
+    Query.pinned > Post.author > User.email
+  String 5
+    Query.left > Post.title
+    Query.right > Post.title
+    Query.top > Post.title
+    Query.latest > Post.title
+    Query.pinned > Post.title
+  Boolean 0
+  Int 0
+  Float 0

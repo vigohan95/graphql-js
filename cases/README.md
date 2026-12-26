@@ -1,15 +1,16 @@
 # Cross-runtime cases for semantic introspection
 
-One schema, run on the graphql-js prototype in this fork and on Hot Chocolate.
+Small schemas, run on the graphql-js prototype in this fork and on Hot Chocolate.
 `check.mjs` reads the saved responses and prints PASS or FAIL for each case.
-Three of the five planned cases exist. Multiple paths and root paths on a
-larger schema are still to do.
+Four of the five planned cases exist. Root paths on a larger schema are still
+to do.
 
-| Case | What runs                                           | graphql-js (bb32daf) | Hot Chocolate 16.8.3 |
-| ---- | --------------------------------------------------- | -------------------- | -------------------- |
-| 1    | `__search` and `__definitions`, both switched on    | answered             | answered             |
-| 2    | the same two fields with introspection disabled     | refused              | refused              |
-| 3    | the same two fields with semantic introspection off | not there            | not there            |
+| Case | What runs                                             | graphql-js (bb32daf)   | Hot Chocolate 16.8.3 |
+| ---- | ----------------------------------------------------- | ---------------------- | -------------------- |
+| 1    | `__search` and `__definitions`, both switched on      | answered               | answered             |
+| 2    | the same two fields with introspection disabled       | refused                | refused              |
+| 3    | the same two fields with semantic introspection off   | not there              | not there            |
+| 4    | two root fields that share `Post.author`, in `case4/` | 1 path to `User.email` | every route, up to 5 |
 
 The checker's output for the committed responses is in `results/check.txt`.
 
@@ -108,7 +109,8 @@ without application resolvers. The queries only touch introspection fields.
 
 ## Limits
 
-The checker predicts `__Field` and `__Type` results only. A coordinate for an
+The checker adds `Int` and `Float` to the SDL, since the RFC's `__search`
+uses both. It predicts `__Field` and `__Type` results only. A coordinate for an
 input field, enum value or argument fails with "cannot predict". No case
 returns one yet. Where the query selects only a field's name and type name,
 two fields with the same name and type on different parents look the same.
