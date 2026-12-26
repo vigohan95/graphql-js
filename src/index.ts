@@ -113,7 +113,7 @@ export {
   SchemaMetaFieldDef,
   TypeMetaFieldDef,
   TypeNameMetaFieldDef,
-  // Default backend for the experimental `__search` meta field.
+  // Local BM25 backend for the experimental `__search` meta field.
   lexicalSchemaSearch,
   // Predicates
   isSchema,

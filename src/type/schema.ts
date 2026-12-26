@@ -959,7 +959,7 @@ export interface GraphQLSchemaConfig extends GraphQLSchemaValidationOptions {
   astNode?: Maybe<SchemaDefinitionNode>;
   /** AST extension nodes applied to this schema element. */
   extensionASTNodes?: Maybe<ReadonlyArray<SchemaExtensionNode>>;
-  /** Turns on `__search` and `__definitions`, answered by this backend. */
+  /** Enables both meta fields and supplies the backend for `__search`. */
   experimentalSemanticSearch?: Maybe<SchemaSearch>;
 }
 
