@@ -500,19 +500,36 @@ describe('Semantic introspection', () => {
       ]);
     });
 
-    it('does not spend a route on paths that only lead back', () => {
-      const looping = buildSchema(`
-        type Query { y: Y b: B }
-        type Y { a: X b: X c: X v: String }
-        type B { x: X d: D e: D }
-        type X { y: Y }
-        type D { e: E }
-        type E { y: Y }
+    it('follows three paths into a type even when they only lead back', () => {
+      const fields = (to: string): string =>
+        Array.from({ length: 50 }, (_, i) => `f${i}: ${to}`).join(' ');
+      const dense = buildSchema(`
+        type Query { ${fields('B')} }
+        type B { ${fields('Query')} v: String }
       `);
-      expect(pathsToRoot(looping, 'Y.v')).to.deep.equal([
-        ['Query.y', 'Y.v'],
-        ['Query.b', 'B.x', 'X.y', 'Y.v'],
-        ['Query.b', 'B.d', 'D.e', 'E.y', 'Y.v'],
+      expect(pathsToRoot(dense, 'B.v')).to.deep.equal([
+        ['Query.f0', 'B.v'],
+        ['Query.f1', 'B.v'],
+        ['Query.f2', 'B.v'],
+      ]);
+      expect(pathsToRoot(dense, 'Query')).to.deep.equal([
+        ['Query.f0', 'B.f0'],
+        ['Query.f0', 'B.f1'],
+        ['Query.f0', 'B.f2'],
+      ]);
+    });
+
+    it('reaches an introspection field of the subscription type only below the root', () => {
+      const nested = buildSchema(`
+        type Query { hello: String }
+        type Subscription { nested: Subscription }
+      `);
+      expect(pathsToRoot(nested, 'Subscription.__typename')).to.deep.equal([
+        ['Subscription.nested', 'Subscription.__typename'],
+      ]);
+      expect(pathsToRoot(schema, 'Subscription.__typename')).to.deep.equal([]);
+      expect(pathsToRoot(schema, 'Query.__typename')).to.deep.equal([
+        ['Query.__typename'],
       ]);
     });
 
