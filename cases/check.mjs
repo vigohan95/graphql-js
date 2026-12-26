@@ -117,41 +117,80 @@ for (const type of queue) {
 }
 
 function isReachable(element) {
-  return element.kind === 'NamedType'
+  // a type or one of its enum values is reached when a field returns the type
+  return element.kind === 'NamedType' || element.kind === 'EnumValue'
     ? returned.has(element.type)
     : entered.has(element.type);
 }
 
 // Returns undefined when the path can be selected from a root type and ends at the coordinate.
+// A path may leave the selection through an argument: from there on its steps are input fields,
+// and it can end at an enum value or an input type but never return to an output field.
 function walk(path, element, coordinate) {
   if (!Array.isArray(path) || path.length === 0) {
     return 'empty or malformed path';
   }
-  let current;
+  // what a fragment or sub-selection can continue from, and the input types on offer
+  let selected;
+  let inputs = [];
   for (const [i, step] of path.entries()) {
     const found =
       typeof step === 'string'
         ? resolveSchemaCoordinate(schema, step)
         : undefined;
-    if (found?.kind !== 'Field') {
-      return `${step} is not a field in the schema`;
+    const before = `${path[i - 1]}`;
+    if (found?.kind === 'Field') {
+      if (i === 0 && !roots.includes(found.type)) {
+        return `${step} does not start at a root type`;
+      }
+      // validation refuses introspection fields in a subscription's root selection
+      if (
+        found.type === schema.getSubscriptionType() &&
+        found.field.name.startsWith('__')
+      ) {
+        return `${step} cannot be selected on the subscription root`;
+      }
+      if (i > 0 && !selected) {
+        return `${step} is an output field after the input field ${before}`;
+      }
+      if (i > 0 && !leadsTo(selected, found.type)) {
+        return `${step} cannot follow ${before}, which returns ${selected.name}`;
+      }
+      selected = getNamedType(found.field.type);
+      inputs = found.field.args.map((arg) => getNamedType(arg.type));
+    } else if (found?.kind === 'InputField' && i > 0) {
+      if (!inputs.includes(found.type)) {
+        return `${step} cannot follow ${before}, which takes no ${found.type.name}`;
+      }
+      selected = undefined;
+      inputs = [getNamedType(found.inputField.type)];
+    } else if (
+      found?.kind === 'EnumValue' &&
+      element.kind === 'EnumValue' &&
+      i > 0 &&
+      i === path.length - 1
+    ) {
+      if (selected !== found.type && !inputs.includes(found.type)) {
+        return `${step} cannot follow ${before}, which neither returns nor takes ${found.type.name}`;
+      }
+    } else {
+      return `${step} is not a field that fits at step ${i + 1}`;
     }
-    if (i === 0 && !roots.includes(found.type)) {
-      return `${step} does not start at a root type`;
-    }
-    if (i > 0 && !leadsTo(current, found.type)) {
-      return `${step} cannot follow ${path[i - 1]}, which returns ${current.name}`;
-    }
-    current = getNamedType(found.field.type);
   }
   if (element.kind === 'NamedType') {
-    return leadsTo(current, element.type)
+    return (selected && leadsTo(selected, element.type)) ||
+      inputs.includes(element.type)
       ? undefined
-      : `ends at ${current.name}, not ${coordinate}`;
+      : `ends at ${(selected ?? inputs[0]).name}, not ${coordinate}`;
   }
-  return path.at(-1) === coordinate
+  // an argument is reached once its field is
+  const last =
+    element.kind === 'FieldArgument'
+      ? `${element.type.name}.${element.field.name}`
+      : coordinate;
+  return path.at(-1) === last
     ? undefined
-    : `last step is ${path.at(-1)}, not ${coordinate}`;
+    : `last step is ${path.at(-1)}, not ${last}`;
 }
 
 function typeKind(type) {
@@ -235,7 +274,7 @@ function subSelection(node, name) {
   )?.selectionSet;
 }
 
-function checkSearch(node, response, mustReach, fails, known) {
+function checkSearch(node, response, mustReach, fails, known, noPath) {
   const hits = response.data?.__search;
   const first = argument(node, 'first');
   if (!Array.isArray(hits) || hits.length === 0 || hits.length > first) {
@@ -244,11 +283,18 @@ function checkSearch(node, response, mustReach, fails, known) {
   }
   const definition = subSelection(node, 'definition');
   let paths = 0;
+  const coordinates = new Set();
   for (const hit of hits) {
     if (typeof hit?.coordinate !== 'string') {
       fails.push(`${JSON.stringify(hit?.coordinate)} is not a string`);
       continue;
     }
+    // a second hit for the same coordinate could carry paths the checks on the first never see
+    if (coordinates.has(hit.coordinate)) {
+      fails.push(`${hit.coordinate} is returned twice`);
+      continue;
+    }
+    coordinates.add(hit.coordinate);
     const element = resolveSchemaCoordinate(known, hit.coordinate);
     if (!element) {
       fails.push(`${hit.coordinate} is not in the schema`);
@@ -265,8 +311,13 @@ function checkSearch(node, response, mustReach, fails, known) {
       continue;
     }
     // The RFC lets a server leave paths out, but not all of them for something a query can reach.
-    if (hit.pathsToRoot.length === 0 && isReachable(element)) {
+    // Where a runtime does that anyway, cases.json has to name the hit, so it shows up as a finding.
+    const pathless = hit.pathsToRoot.length === 0 && isReachable(element);
+    if (pathless && !noPath.includes(hit.coordinate)) {
       fails.push(`${hit.coordinate}: reachable, but no path returned`);
+    }
+    if (!pathless && noPath.includes(hit.coordinate)) {
+      fails.push(`${hit.coordinate}: cases.json says no path comes back`);
     }
     const seen = new Set();
     for (const path of hit.pathsToRoot) {
@@ -280,7 +331,7 @@ function checkSearch(node, response, mustReach, fails, known) {
       }
     }
   }
-  for (const coordinate of mustReach) {
+  for (const coordinate of [...mustReach, ...noPath]) {
     if (!hits.some((hit) => hit?.coordinate === coordinate)) {
       fails.push(`__search did not return ${coordinate}`);
     }
@@ -305,7 +356,29 @@ function checkDefinitions(node, response, fails) {
   return coordinates;
 }
 
-function checkAnswered(doc, responses, { mustReach = [] }) {
+// Path counts and order are the point of some cases, so cases.json can pin a hit's paths per runtime.
+function checkPinned(pinned, runtime, response, fails) {
+  for (const [coordinate, perRuntime] of Object.entries(pinned)) {
+    const expected = perRuntime[runtime];
+    if (!Array.isArray(expected)) {
+      throw new Error(
+        `cases.json pins no paths to ${coordinate} for ${runtime}`,
+      );
+    }
+    const hit = response.data?.__search?.find?.(
+      (candidate) => candidate?.coordinate === coordinate,
+    );
+    if (!isDeepStrictEqual(hit?.pathsToRoot, expected)) {
+      fails.push(`${coordinate}: paths are not the ones cases.json pins`);
+    }
+  }
+}
+
+function checkAnswered(
+  doc,
+  responses,
+  { mustReach = [], paths: pinned = {}, noPath = {} },
+) {
   const fails = [];
   const notes = [];
   const fields = metaFields(doc);
@@ -324,14 +397,27 @@ function checkAnswered(doc, responses, { mustReach = [] }) {
           mustReach,
           mine,
           schemaFor(runtime),
+          noPath[runtime] ?? [],
         );
       } else {
         coordinates = checkDefinitions(node, response, mine);
       }
     }
+    checkPinned(pinned, runtime, response, mine);
     fails.push(...mine.map((line) => `${runtime}: ${line}`));
+    const pins = Object.entries(pinned).map(
+      ([coordinate, perRuntime]) =>
+        `, ${perRuntime[runtime].length} pinned to ${coordinate}`,
+    );
+    const gaps = noPath[runtime]?.length
+      ? `, no path to ${noPath[runtime].join(', ')} as cases.json says`
+      : '';
+    const definitions =
+      coordinates.length > 0
+        ? `, definitions match the SDL, __definitions correct for ${coordinates.join(', ')}`
+        : '';
     notes.push(
-      `${runtime}: no errors, ${paths} paths walk from a root type, definitions match the SDL, __definitions correct for ${coordinates.join(', ')}`,
+      `${runtime}: no errors, ${paths} paths walk from a root type${pins.join('')}${gaps}${definitions}`,
     );
   }
   return { fails, notes };

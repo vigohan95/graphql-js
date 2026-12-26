@@ -1,0 +1,94 @@
+{
+  "data": {
+    "__search": [
+      {
+        "coordinate": "Post.author",
+        "pathsToRoot": [
+          [
+            "Query.left",
+            "Post.author"
+          ],
+          [
+            "Query.right",
+            "Post.author"
+          ]
+        ],
+        "definition": {
+          "__typename": "__Field",
+          "name": "author",
+          "type": {
+            "name": "User"
+          }
+        }
+      },
+      {
+        "coordinate": "User.email",
+        "pathsToRoot": [
+          [
+            "Query.left",
+            "Post.author",
+            "User.email"
+          ],
+          [
+            "Query.right",
+            "Post.author",
+            "User.email"
+          ]
+        ],
+        "definition": {
+          "__typename": "__Field",
+          "name": "email",
+          "type": {
+            "name": "String"
+          }
+        }
+      },
+      {
+        "coordinate": "Post.title",
+        "pathsToRoot": [
+          [
+            "Query.left",
+            "Post.title"
+          ],
+          [
+            "Query.right",
+            "Post.title"
+          ]
+        ],
+        "definition": {
+          "__typename": "__Field",
+          "name": "title",
+          "type": {
+            "name": "String"
+          }
+        }
+      },
+      {
+        "coordinate": "Post",
+        "pathsToRoot": [
+          [
+            "Query.left"
+          ],
+          [
+            "Query.right"
+          ]
+        ],
+        "definition": {
+          "__typename": "__Type",
+          "typeName": "Post",
+          "kind": "OBJECT"
+        }
+      }
+    ],
+    "__definitions": [
+      {
+        "__typename": "__Field",
+        "name": "author"
+      },
+      {
+        "__typename": "__Field",
+        "name": "email"
+      }
+    ]
+  }
+}

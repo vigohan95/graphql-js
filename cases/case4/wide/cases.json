@@ -1,7 +1,12 @@
 {
-  "runtimes": ["graphql-js-bb32daf", "hotchocolate-16.8.3"],
+  "runtimes": [
+    "graphql-js-bb32daf",
+    "graphql-js-5fc0bb1",
+    "hotchocolate-16.8.3"
+  ],
   "scalars": {
     "graphql-js-bb32daf": ["Float"],
+    "graphql-js-5fc0bb1": ["Int", "Float"],
     "hotchocolate-16.8.3": ["Int", "Float"]
   },
   "cases": [
@@ -10,7 +15,24 @@
       "doc": "../search.graphql",
       "flags": [],
       "expect": "answered",
-      "mustReach": ["Post.author", "User.email"]
+      "mustReach": ["Post.author", "User.email"],
+      "paths": {
+        "User.email": {
+          "graphql-js-bb32daf": [["Query.left", "Post.author", "User.email"]],
+          "graphql-js-5fc0bb1": [
+            ["Query.left", "Post.author", "User.email"],
+            ["Query.right", "Post.author", "User.email"],
+            ["Query.top", "Post.author", "User.email"]
+          ],
+          "hotchocolate-16.8.3": [
+            ["Query.left", "Post.author", "User.email"],
+            ["Query.right", "Post.author", "User.email"],
+            ["Query.top", "Post.author", "User.email"],
+            ["Query.latest", "Post.author", "User.email"],
+            ["Query.pinned", "Post.author", "User.email"]
+          ]
+        }
+      }
     }
   ]
 }

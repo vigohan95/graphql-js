@@ -11,6 +11,19 @@ graphql-js-bb32daf: Post.author, User.email, Post.title, Post
   Post 2
     Query.left
     Query.right
+graphql-js-5fc0bb1: Post.author, User.email, Post.title, Post
+  Post.author 2
+    Query.left > Post.author
+    Query.right > Post.author
+  User.email 2
+    Query.left > Post.author > User.email
+    Query.right > Post.author > User.email
+  Post.title 2
+    Query.left > Post.title
+    Query.right > Post.title
+  Post 2
+    Query.left
+    Query.right
 hotchocolate-16.8.3: Post, Post.author, User.email, String, Boolean, Int, Float
   Post 2
     Query.left
@@ -34,6 +47,19 @@ graphql-js-bb32daf: Post.author, User.email, Post.title, Post
     Query.left > Post.author
   User.email 1
     Query.right > Post.author > User.email
+  Post.title 2
+    Query.right > Post.title
+    Query.left > Post.title
+  Post 2
+    Query.right
+    Query.left
+graphql-js-5fc0bb1: Post.author, User.email, Post.title, Post
+  Post.author 2
+    Query.right > Post.author
+    Query.left > Post.author
+  User.email 2
+    Query.right > Post.author > User.email
+    Query.left > Post.author > User.email
   Post.title 2
     Query.right > Post.title
     Query.left > Post.title
@@ -68,6 +94,23 @@ graphql-js-bb32daf: Post.author, User.email, Post.title, Post
     Query.left > Post.title
     Query.right > Post.title
     Query.top > Post.title
+  Post 3
+    Query.left
+    Query.right
+    Query.top
+graphql-js-5fc0bb1: Post.author, Post.title, User.email, Post
+  Post.author 3
+    Query.left > Post.author
+    Query.right > Post.author
+    Query.top > Post.author
+  Post.title 3
+    Query.left > Post.title
+    Query.right > Post.title
+    Query.top > Post.title
+  User.email 3
+    Query.left > Post.author > User.email
+    Query.right > Post.author > User.email
+    Query.top > Post.author > User.email
   Post 3
     Query.left
     Query.right

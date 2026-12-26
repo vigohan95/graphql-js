@@ -2,6 +2,7 @@
 import { spawnSync } from 'node:child_process';
 import {
   cpSync,
+  existsSync,
   mkdtempSync,
   readFileSync,
   rmSync,
@@ -13,6 +14,9 @@ import { join, resolve } from 'node:path';
 const [cases, repo] = process.argv.slice(2).map((p) => resolve(p));
 const JS = 'graphql-js-bb32daf';
 const HC = 'hotchocolate-16.8.3';
+// the prototype after it stopped merging routes that share a field, saved for case 4 only
+const JS_FIXED = 'graphql-js-5fc0bb1';
+const email = (r) => r.data.__search.find((h) => h.coordinate === 'User.email');
 const both = (change) => (edit) => {
   edit('case1', JS, change);
   edit('case1', HC, change);
@@ -322,6 +326,166 @@ const mutations = [
     },
     'case4/lr',
   ],
+  [
+    'case4',
+    'fixed graphql-js loses the second route to User.email again',
+    one('case4', JS_FIXED, (r) => email(r).pathsToRoot.pop()),
+    'case4/lr',
+  ],
+  [
+    'case4',
+    'fixed graphql-js returns the two routes in the other order',
+    one('case4', JS_FIXED, (r) => email(r).pathsToRoot.reverse()),
+    'case4/rl',
+  ],
+  [
+    'case4',
+    'fixed graphql-js answer replaced by the one from before the fix',
+    (edit, dir) =>
+      cpSync(
+        join(dir, 'results', `case4-${JS}.json`),
+        join(dir, 'results', `case4-${JS_FIXED}.json`),
+      ),
+    'case4/wide',
+  ],
+  [
+    'case4',
+    'Hot Chocolate returns a sixth route through featured',
+    one('case4', HC, (r) =>
+      email(r).pathsToRoot.push([
+        'Query.featured',
+        'Post.author',
+        'User.email',
+      ]),
+    ),
+    'case4/wide',
+  ],
+  [
+    'case4',
+    'no paths pinned for the fixed graphql-js',
+    (edit, dir) => {
+      const file = join(dir, 'cases.json');
+      const spec = JSON.parse(readFileSync(file, 'utf8'));
+      delete spec.cases[0].paths['User.email'][JS_FIXED];
+      writeFileSync(file, JSON.stringify(spec));
+    },
+    'case4/lr',
+  ],
+  [
+    'case1',
+    'path returns to an output field after an input field',
+    one(
+      'case1',
+      JS,
+      (r) =>
+        (r.data.__search[0].pathsToRoot[0] = [
+          'Query.search',
+          'SearchFilter.role',
+          'User.email',
+        ]),
+    ),
+  ],
+  [
+    'case1',
+    'path enters an input type its field does not take',
+    one(
+      'case1',
+      JS,
+      (r) =>
+        (r.data.__search[0].pathsToRoot[0] = [
+          'Query.me',
+          'SearchFilter.role',
+          'User.email',
+        ]),
+    ),
+  ],
+  [
+    'case1',
+    'path has an enum value in the middle',
+    one(
+      'case1',
+      JS,
+      (r) =>
+        (r.data.__search[0].pathsToRoot[0] = [
+          'Query.me',
+          'User.role',
+          'Role.ADMIN',
+          'User.email',
+        ]),
+    ),
+  ],
+  [
+    'case1',
+    'cases.json says no path comes back for a hit that has three',
+    (edit, dir) => {
+      const file = join(dir, 'cases.json');
+      const spec = JSON.parse(readFileSync(file, 'utf8'));
+      spec.cases[0].noPath = { [JS]: ['User.email'] };
+      writeFileSync(file, JSON.stringify(spec));
+    },
+  ],
+  [
+    'case4',
+    'Hot Chocolate returns User.email a second time, carrying a sixth route',
+    one('case4', HC, (r) =>
+      r.data.__search.push({
+        ...email(r),
+        pathsToRoot: [['Query.featured', 'Post.author', 'User.email']],
+      }),
+    ),
+    'case4/wide',
+  ],
+  [
+    'case1',
+    'hit and path are the introspection field of the subscription root',
+    one(
+      'case1',
+      JS,
+      (r) =>
+        (r.data.__search[2] = {
+          coordinate: 'Subscription.__typename',
+          pathsToRoot: [['Subscription.__typename']],
+          definition: {
+            __typename: '__Field',
+            name: '__typename',
+            type: { name: null },
+          },
+        }),
+    ),
+  ],
+  [
+    'q5',
+    'path to a type has an enum value tacked on the end',
+    one('q5', HC, (r) =>
+      r.data.__search
+        .find((h) => h.coordinate === 'DiscussionConnection')
+        .pathsToRoot[0].push('DiscussionState.CLOSED'),
+    ),
+    'case5',
+  ],
+  [
+    'q3',
+    'enum value that a field returns comes back with no path',
+    one(
+      'q3',
+      HC,
+      (r) =>
+        (r.data.__search.find(
+          (h) => h.coordinate === 'TeamMemberRole.MAINTAINER',
+        ).pathsToRoot = []),
+    ),
+    'case5',
+  ],
+  [
+    'q4',
+    'a hit pinned as pathless is returned twice',
+    one('q4', HC, (r) => {
+      const hits = r.data.__search;
+      const pathless = hits.find((h) => h.coordinate === 'ProfileOwner.email');
+      hits[hits.findIndex((h) => h.pathsToRoot.length > 0)] = pathless;
+    }),
+    'case5',
+  ],
 ];
 
 function swap(dir, to, from, runtime) {
@@ -332,8 +496,15 @@ function swap(dir, to, from, runtime) {
 }
 
 let missed = 0;
+let skipped = 0;
 // a fourth entry runs that mutation in a sub-folder with its own schema, such as case4/lr
 for (const [id, label, mutate, sub = '.'] of mutations) {
+  // case 5 downloads its schema, so its mutations wait for case5/prepare.mjs
+  if (!existsSync(join(cases, sub, 'schema.graphql'))) {
+    skipped++;
+    console.log(`skipped: ${id}, ${label} (no ${sub}/schema.graphql)`);
+    continue;
+  }
   const root = mkdtempSync(join(tmpdir(), 'cases-'));
   cpSync(cases, root, { recursive: true });
   const dir = join(root, sub);
@@ -362,7 +533,8 @@ for (const [id, label, mutate, sub = '.'] of mutations) {
   console.log(`${caught ? 'caught' : 'MISSED'}: ${id}, ${label}`);
   console.log(caught ? lines[at + 1] : run.stdout + run.stderr);
 }
+const ran = mutations.length - skipped;
 console.log(
-  `${mutations.length - missed}/${mutations.length} mutations caught`,
+  `${ran - missed}/${ran} mutations caught${skipped > 0 ? `, ${skipped} skipped` : ''}`,
 );
 process.exitCode = missed > 0 ? 1 : 0;
