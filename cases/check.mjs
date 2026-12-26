@@ -36,23 +36,39 @@ const roots = [
   schema.getMutationType(),
   schema.getSubscriptionType(),
 ].filter(Boolean);
-const { runtimes, cases } = JSON.parse(read('cases.json'));
+const { runtimes, cases, scalars } = JSON.parse(read('cases.json'));
 
-// The meta fields use Int and Float, so a runtime may have them when the SDL does not. Each runtime's
-// own __type answer, saved apart from the responses being checked, decides which ones count for it.
+// The meta fields use Int and Float, so a runtime may have them when the SDL does not. cases.json
+// says which ones each runtime has, and that runtime's saved __type answer must say exactly the same.
+const builtIns = { int: GraphQLInt, float: GraphQLFloat };
+
 function schemaFor(runtime) {
-  const file = `results/types-${runtime}.json`;
-  if (!existsSync(resolve(dir, file))) {
+  if (!scalars) {
     return schema;
   }
-  const probe = JSON.parse(read(file));
+  const declared = scalars[runtime];
+  if (!Array.isArray(declared)) {
+    throw new Error(`cases.json lists no scalars for ${runtime}`);
+  }
+  const file = `results/types-${runtime}.json`;
+  const expected = {
+    data: Object.fromEntries(
+      Object.entries(builtIns).map(([alias, scalar]) => [
+        alias,
+        declared.includes(scalar.name) ? { name: scalar.name } : null,
+      ]),
+    ),
+  };
+  if (
+    !existsSync(resolve(dir, file)) ||
+    !isDeepStrictEqual(JSON.parse(read(file)), expected)
+  ) {
+    throw new Error(`${runtime}: ${file} does not match cases.json`);
+  }
   const config = schema.toConfig();
-  const extra = [GraphQLInt, GraphQLFloat].filter(
+  const extra = Object.values(builtIns).filter(
     (scalar) =>
-      !config.types.includes(scalar) &&
-      Object.values(probe.data ?? {}).some(
-        (type) => type?.name === scalar.name,
-      ),
+      declared.includes(scalar.name) && !config.types.includes(scalar),
   );
   return new GraphQLSchema({ ...config, types: [...config.types, ...extra] });
 }

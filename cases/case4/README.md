@@ -37,14 +37,15 @@ implementations to return fewer than all possible paths.
 ## Int and Float
 
 Hot Chocolate also returns `String`, `Boolean`, `Int` and `Float` for this
-query. The schema never names `Int` or `Float`, but `__search` takes
-`first: Int!` and returns `score: Float`. `types.graphql` asks each runtime
-for both with `__type`, and `check.mjs` accepts a built-in scalar the SDL
-lacks only when that runtime's own answer in `results/types-*.json` has it.
-Hot Chocolate has both. graphql-js at bb32daf has `Float` and returns null
-for `Int`, so `query ($n: Int!)` fails there with `Unknown type "Int"`. That
-is fixed on the `semantic-introspection` branch in 2dc4319. The results here
-stay at bb32daf.
+query. The schema never names `Int` or `Float`, but `__search` takes `first:
+Int!` and returns `score: Float`. `types.graphql` asks each runtime for both
+with `__type`. `cases.json` lists which of the two each runtime has, and
+`check.mjs` fails the folder unless that runtime's saved answer in
+`results/types-*.json` says exactly the same. Only then does it accept those
+scalars as hits. Hot Chocolate has both. graphql-js at bb32daf has `Float` and
+returns null for `Int`, so `query ($n: Int!)` fails there with `Unknown type
+"Int"`. That is fixed on the `semantic-introspection` branch in 2dc4319. The
+results here stay at bb32daf.
 
 ## Run it
 

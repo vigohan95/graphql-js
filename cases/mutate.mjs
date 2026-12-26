@@ -284,6 +284,44 @@ const mutations = [
     }),
     'case4/lr',
   ],
+  [
+    'case4',
+    'Hot Chocolate probe with Int and Float swapped',
+    one('types', HC, (r) => {
+      [r.data.int, r.data.float] = [r.data.float, r.data.int];
+    }),
+    'case4/lr',
+  ],
+  [
+    'case4',
+    'Hot Chocolate probe with errors',
+    one('types', HC, (r) => (r.errors = [boom()])),
+    'case4/lr',
+  ],
+  [
+    'case4',
+    'graphql-js probe missing',
+    (edit, dir) => rmSync(join(dir, 'results', `types-${JS}.json`)),
+    'case4/lr',
+  ],
+  [
+    'case4',
+    'graphql-js probe replaced by the Hot Chocolate one, plus an Int hit',
+    (edit, dir) => {
+      cpSync(
+        join(dir, 'results', `types-${HC}.json`),
+        join(dir, 'results', `types-${JS}.json`),
+      );
+      edit('case4', JS, (r) =>
+        r.data.__search.push({
+          coordinate: 'Int',
+          pathsToRoot: [],
+          definition: { __typename: '__Type', typeName: 'Int', kind: 'SCALAR' },
+        }),
+      );
+    },
+    'case4/lr',
+  ],
 ];
 
 function swap(dir, to, from, runtime) {

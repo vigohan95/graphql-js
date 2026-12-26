@@ -100,7 +100,7 @@ node --experimental-strip-types cases/check.mjs .
 `check.mjs` exits 1 if any case fails. `mutate.mjs` breaks the saved
 responses one way at a time (a path that skips a field, a leaked result, two
 runtimes wrong in the same way, case 2 and case 3 responses swapped and so on)
-and confirms the checker fails that case each time, 36 ways so far:
+and confirms the checker fails that case each time, 40 ways so far:
 
 ```sh
 node cases/mutate.mjs cases .
@@ -111,10 +111,11 @@ without application resolvers. The queries only touch introspection fields.
 
 ## Limits
 
-Where a folder has `results/types-*.json`, the checker also accepts `Int`
-and `Float` for a runtime whose own `__type` answer there has them. It
-predicts `__Field` and `__Type` results only. A coordinate for an
-input field, enum value or argument fails with "cannot predict". No case
-returns one yet. Where the query selects only a field's name and type name,
-two fields with the same name and type on different parents look the same.
-The refusal checks are tied to the error wording of these two versions.
+Where `cases.json` lists `scalars`, the checker also accepts `Int` and `Float`
+for a runtime that has them, after checking that runtime's saved `__type`
+answer in `results/types-*.json` says the same. It predicts `__Field` and
+`__Type` results only. A coordinate for an input field, enum value or argument
+fails with "cannot predict". No case returns one yet. Where the query selects
+only a field's name and type name, two fields with the same name and type on
+different parents look the same. The refusal checks are tied to the error
+wording of these two versions.

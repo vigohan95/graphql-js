@@ -1,5 +1,9 @@
 {
   "runtimes": ["graphql-js-bb32daf", "hotchocolate-16.8.3"],
+  "scalars": {
+    "graphql-js-bb32daf": ["Float"],
+    "hotchocolate-16.8.3": ["Int", "Float"]
+  },
   "cases": [
     {
       "id": "case4",
