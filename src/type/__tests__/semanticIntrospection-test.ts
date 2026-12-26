@@ -21,7 +21,7 @@ import { printSchema } from '../../utilities/printSchema.ts';
 
 import { GraphQLObjectType } from '../definition.ts';
 import { __SchemaDefinition, __SearchResult } from '../introspection.ts';
-import { GraphQLString } from '../scalars.ts';
+import { GraphQLFloat, GraphQLString } from '../scalars.ts';
 import { GraphQLSchema } from '../schema.ts';
 import type { SchemaSearch } from '../semanticIntrospection.ts';
 import { lexicalSchemaSearch, pathsToRoot } from '../semanticIntrospection.ts';
@@ -163,6 +163,23 @@ describe('Semantic introspection', () => {
     });
     expect(off.getType('__SearchResult')).to.equal(undefined);
     expect(off.getType('__SchemaDefinition')).to.equal(undefined);
+    expect(off.getType('Int')).to.equal(undefined);
+    expect(off.getType('Float')).to.equal(undefined);
+    expect(
+      Object.keys(withSearch(lexicalSchemaSearch, schema).getTypeMap()),
+    ).to.deep.equal(Object.keys(schema.getTypeMap()));
+
+    const registered = new GraphQLSchema({
+      ...plain.toConfig(),
+      types: [GraphQLFloat],
+      experimentalSemanticSearch: lexicalSchemaSearch,
+    });
+    expect(
+      new GraphQLSchema({
+        ...registered.toConfig(),
+        experimentalSemanticSearch: undefined,
+      }).getType('Float'),
+    ).to.equal(GraphQLFloat);
     expect(schema.toConfig().experimentalSemanticSearch).to.equal(
       lexicalSchemaSearch,
     );

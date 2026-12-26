@@ -36,7 +36,6 @@ import {
   __Schema,
   __SearchResult,
   SchemaMetaFieldDef,
-  semanticIntrospectionTypes,
   TypeMetaFieldDef,
   TypeNameMetaFieldDef,
 } from './introspection.ts';
@@ -249,6 +248,8 @@ export class GraphQLSchema {
   private _subscriptionType: Maybe<GraphQLObjectType>;
   private _directives: ReadonlyArray<GraphQLDirective>;
   private _typeMap: TypeMap;
+  // Types only the semantic introspection fields refer to, such as Int for `first`.
+  private _searchOnlyTypes: ReadonlyArray<GraphQLNamedType>;
   private _subTypeMap: Map<
     GraphQLAbstractType,
     Set<GraphQLObjectType | GraphQLInterfaceType>
@@ -402,6 +403,7 @@ export class GraphQLSchema {
     collectReferencedTypes(__Schema, allReferencedTypes);
     this.experimentalSemanticSearch =
       config.experimentalSemanticSearch ?? undefined;
+    const withoutSearch = new Set(allReferencedTypes);
     if (this.experimentalSemanticSearch) {
       collectReferencedTypes(__SearchResult, allReferencedTypes);
       // Int appears only as the type of `first`, so no field brings it in.
@@ -411,6 +413,9 @@ export class GraphQLSchema {
         }
       }
     }
+    this._searchOnlyTypes = [...allReferencedTypes].filter(
+      (type) => !withoutSearch.has(type),
+    );
 
     // Storing the resulting map for reference by the schema.
     this._typeMap = Object.create(null);
@@ -917,7 +922,7 @@ export class GraphQLSchema {
       subscription: this.getSubscriptionType(),
       // The constructor adds these back when the config has a backend.
       types: Object.values(this.getTypeMap()).filter(
-        (type) => !semanticIntrospectionTypes.includes(type),
+        (type) => !this._searchOnlyTypes.includes(type),
       ),
       directives: this.getDirectives(),
       extensions: this.extensions,
