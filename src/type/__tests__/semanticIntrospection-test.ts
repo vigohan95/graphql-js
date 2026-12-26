@@ -533,6 +533,33 @@ describe('Semantic introspection', () => {
       ]);
     });
 
+    it('notices a type it went through far back on a long path', () => {
+      const links = Array.from(
+        { length: 40 },
+        (_, i) => `type C${i} { next: C${i + 1} }`,
+      );
+      const chain = buildSchema(`
+        type Query { start: C0 }
+        ${links.join(' ')}
+        type C40 { back: C5 again: C40 v: String }
+      `);
+      const down = (to: number): Array<string> => [
+        'Query.start',
+        ...Array.from({ length: to }, (_, i) => `C${i}.next`),
+      ];
+      expect(pathsToRoot(chain, 'C40.v')).to.deep.equal([
+        [...down(40), 'C40.v'],
+      ]);
+      expect(pathsToRoot(chain, 'C5')).to.deep.equal([
+        down(5),
+        [...down(40), 'C40.back'],
+      ]);
+      expect(pathsToRoot(chain, 'C40')).to.deep.equal([
+        down(40),
+        [...down(40), 'C40.again'],
+      ]);
+    });
+
     it('takes the members of a very large union in order', () => {
       const names = Array.from({ length: 150000 }, (_, i) => `T${i}`);
       const wide = buildASTSchema(

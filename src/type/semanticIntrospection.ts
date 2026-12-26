@@ -169,14 +169,63 @@ interface Arrival {
   // The coordinate walked to get here. A type condition has none.
   step: string | undefined;
   from: Arrival | undefined;
+  // Steps from the root, and arrivals from the root: a type condition is an
+  // arrival but not a step.
   depth: number;
+  links: number;
+  // An arrival further back, spaced so that any ancestor is a logarithmic
+  // number of hops away. The root points at itself.
+  jump: Arrival;
   // Whether this path already went through the type it now arrives at.
   again: boolean;
 }
 
-function wentThrough(arrival: Arrival, typeName: string): boolean {
-  for (let at: Arrival | undefined = arrival; at; at = at.from) {
-    if (at.typeName === typeName) {
+function rootArrival(typeName: string): Arrival {
+  const root = {
+    typeName,
+    step: undefined,
+    from: undefined,
+    depth: 0,
+    links: 0,
+    again: false,
+  } as Arrival;
+  root.jump = root;
+  return root;
+}
+
+function arrivalFrom(
+  from: Arrival,
+  typeName: string,
+  step: string | undefined,
+  again: boolean,
+): Arrival {
+  const { jump } = from;
+  return {
+    typeName,
+    step,
+    from,
+    depth: from.depth + (step === undefined ? 0 : 1),
+    links: from.links + 1,
+    jump:
+      from.links - jump.links === jump.links - jump.jump.links
+        ? jump.jump
+        : from,
+    again,
+  };
+}
+
+// Whether `arrival` is one of `earlier` or came from one of them. Walking the
+// whole way back for every arrival is quadratic on a long chain.
+function cameFrom(
+  arrival: Arrival,
+  earlier: ReadonlyArray<Arrival> | undefined,
+): boolean {
+  for (const ancestor of earlier ?? []) {
+    let at = arrival;
+    while (at.links > ancestor.links) {
+      at = at.jump.links >= ancestor.links ? at.jump : (at.from as Arrival);
+    }
+    if (at === ancestor) {
       return true;
     }
   }
@@ -200,14 +249,16 @@ function pathOf(arrival: Arrival): Array<string> {
 // A path may end at a type it already went through, but it is not followed
 // from there, so cyclic schemas terminate. At each type, at most `routes`
 // paths are followed further, whether or not they lead anywhere new: that
-// keeps apart the routes that share a later field, and bounds the arrivals
-// held at once by the fields in the schema times `routes`.
+// keeps apart the routes that share a later field without following every one
+// of them.
 function walkFromRoots(
   schema: GraphQLSchema,
   routes: number,
   visit: (arrival: Arrival) => boolean,
 ): void {
-  const followed = new Map<string, number>();
+  // The arrivals each type was followed from. Only these have arrivals after
+  // them, so a path went through a type exactly when it came from one of them.
+  const followed = new Map<string, Array<Arrival>>();
   let level: Array<Arrival> = [];
   for (const root of [
     schema.getQueryType(),
@@ -215,13 +266,7 @@ function walkFromRoots(
     schema.getSubscriptionType(),
   ]) {
     if (root) {
-      level.push({
-        typeName: root.name,
-        step: undefined,
-        from: undefined,
-        depth: 0,
-        again: false,
-      });
+      level.push(rootArrival(root.name));
     }
   }
   while (level.length > 0) {
@@ -233,15 +278,19 @@ function walkFromRoots(
       let current;
       while ((current = pending.pop())) {
         const from = current;
-        const { typeName, depth } = from;
+        const { typeName } = from;
         if (!visit(from)) {
           return;
         }
-        const count = followed.get(typeName) ?? 0;
-        if (from.again || count >= routes) {
+        let sources = followed.get(typeName);
+        if (!sources) {
+          sources = [];
+          followed.set(typeName, sources);
+        }
+        if (from.again || sources.length >= routes) {
           continue;
         }
-        followed.set(typeName, count + 1);
+        sources.push(from);
         const type = schema.getType(typeName);
         if (
           isObjectType(type) ||
@@ -256,27 +305,31 @@ function walkFromRoots(
                 targets.push(getNamedType(arg.type).name);
               }
             }
+            const step = `${typeName}.${field.name}`;
             for (const target of new Set(targets)) {
-              next.push({
-                typeName: target,
-                step: `${typeName}.${field.name}`,
-                from,
-                depth: depth + 1,
-                again: wentThrough(from, target),
-              });
+              next.push(
+                arrivalFrom(
+                  from,
+                  target,
+                  step,
+                  cameFrom(from, followed.get(target)),
+                ),
+              );
             }
           }
         }
         if (isInterfaceType(type) || isUnionType(type)) {
           const members = schema.getPossibleTypes(type);
           for (let i = members.length - 1; i >= 0; i--) {
-            pending.push({
-              typeName: members[i].name,
-              step: undefined,
-              from,
-              depth,
-              again: wentThrough(from, members[i].name),
-            });
+            const member = members[i].name;
+            pending.push(
+              arrivalFrom(
+                from,
+                member,
+                undefined,
+                cameFrom(from, followed.get(member)),
+              ),
+            );
           }
         }
       }
