@@ -13,7 +13,7 @@ field returns `Post`, and `Post.author` leads to `User.email`.
 `search.graphql` runs on each. `check.mjs` passes all three on each runtime
 (`check.txt`). `paths.mjs` lists what came back (`results.txt`).
 
-|                               | graphql-js (bb32daf) | graphql-js (8dc6833) | Hot Chocolate 16.8.3 |
+|                               | graphql-js (bb32daf) | graphql-js (509169e) | Hot Chocolate 16.8.3 |
 | ----------------------------- | -------------------- | -------------------- | -------------------- |
 | paths to `Post.author`, lr/rl | 2                    | 2                    | 2                    |
 | paths to `User.email`, lr/rl  | 1                    | 2                    | 2                    |
@@ -34,10 +34,10 @@ the second route to `User.email`. This happens before the three-path limit is
 reached. The RFC describes separate entries for different paths and allows
 implementations to return fewer than all possible paths.
 
-The `semantic-introspection` branch fixes that in 4724f0b and three
-follow-ups, up to 8dc6833. At each type, at most three paths are now followed
+The `semantic-introspection` branch fixes that in 4724f0b and four
+follow-ups, up to 509169e. At each type, at most three paths are now followed
 further, skipping paths that have already visited that type. The answers at
-8dc6833 are saved next to the old ones. It returns both routes to `User.email`
+509169e are saved next to the old ones. It returns both routes to `User.email`
 in `lr` and `rl`, in the same order as Hot Chocolate, and the first three of
 Hot Chocolate's five in `wide`.
 
@@ -56,14 +56,14 @@ with `__type`. `cases.json` lists which of the two each runtime has, and
 scalars as hits. Hot Chocolate has both. graphql-js at bb32daf has `Float` and
 returns null for `Int`, so `query ($n: Int!)` fails there with `Unknown type
 "Int"`. That is fixed on the `semantic-introspection` branch in 2dc4319, and the
-8dc6833 answers saved here have both.
+509169e answers saved here have both.
 
 ## Run it
 
 From `cases/case4`, `sh run.sh js` and `sh run.sh hc`, then
 `node paths.mjs > results.txt`. For the fixed prototype, check out the
-`semantic-introspection` branch at 8dc6833 somewhere else and run
-`sh run.sh js <that checkout> 8dc6833`. From the repo root:
+`semantic-introspection` branch at 509169e somewhere else and run
+`sh run.sh js <that checkout> 509169e`. From the repo root:
 
 ```sh
 node --experimental-strip-types cases/check.mjs . cases/case4/lr

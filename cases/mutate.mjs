@@ -15,7 +15,7 @@ const [cases, repo] = process.argv.slice(2).map((p) => resolve(p));
 const JS = 'graphql-js-bb32daf';
 const HC = 'hotchocolate-16.8.3';
 // the prototype after it stopped merging routes that share a field, saved for case 4 only
-const JS_FIXED = 'graphql-js-8dc6833';
+const JS_FIXED = 'graphql-js-509169e';
 const email = (r) => r.data.__search.find((h) => h.coordinate === 'User.email');
 const both = (change) => (edit) => {
   edit('case1', JS, change);

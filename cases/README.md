@@ -12,7 +12,7 @@ All five planned cases exist.
 | 4    | two root fields that share `Post.author`, in `case4/` | 1 path to `User.email` | 2 paths in lr/rl, 5 in wide |
 | 5    | five searches on GitHub's schema, in `case5/`         | not run                | 749 paths, 54 of 77 shared  |
 
-Cases 4 and 5 also carry answers from the prototype at 8dc6833, which keeps
+Cases 4 and 5 also carry answers from the prototype at 509169e, which keeps
 routes through a shared field apart: 2 paths to `User.email` in lr/rl and 3 in
 wide, and in case 5 640 paths, with one for each of the 77 hits both runtimes
 returned.
@@ -55,7 +55,7 @@ graphql-js returns 7 paths and Hot Chocolate 11. All of them walk.
 The three paths graphql-js returns are the first three Hot Chocolate returns.
 The prototype returns at most three paths per result. At bb32daf it also
 visits each field once, so routes that share a later field can collapse into
-one. Case 4 isolates that, and it is fixed by 8dc6833. Hot
+one. Case 4 isolates that, and it is fixed by 509169e. Hot
 Chocolate returned separate routes through `Mutation.publish` and
 `Subscription.published`. Both go through `Post.author`.
 

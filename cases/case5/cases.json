@@ -1,5 +1,5 @@
 {
-  "runtimes": ["graphql-js-8dc6833", "hotchocolate-16.8.3"],
+  "runtimes": ["graphql-js-509169e", "hotchocolate-16.8.3"],
   "cases": [
     {
       "id": "q1",
