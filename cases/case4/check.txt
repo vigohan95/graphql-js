@@ -1,18 +1,18 @@
 == lr
 PASS case4 (expect answered)
   graphql-js-bb32daf: no errors, 7 paths walk from a root type, 1 pinned to User.email, definitions match the SDL, __definitions correct for Post.author, User.email
-  graphql-js-4bd6446: no errors, 8 paths walk from a root type, 2 pinned to User.email, definitions match the SDL, __definitions correct for Post.author, User.email
+  graphql-js-8dc6833: no errors, 8 paths walk from a root type, 2 pinned to User.email, definitions match the SDL, __definitions correct for Post.author, User.email
   hotchocolate-16.8.3: no errors, 8 paths walk from a root type, 2 pinned to User.email, definitions match the SDL, __definitions correct for Post.author, User.email
 1/1 cases pass
 == rl
 PASS case4 (expect answered)
   graphql-js-bb32daf: no errors, 7 paths walk from a root type, 1 pinned to User.email, definitions match the SDL, __definitions correct for Post.author, User.email
-  graphql-js-4bd6446: no errors, 8 paths walk from a root type, 2 pinned to User.email, definitions match the SDL, __definitions correct for Post.author, User.email
+  graphql-js-8dc6833: no errors, 8 paths walk from a root type, 2 pinned to User.email, definitions match the SDL, __definitions correct for Post.author, User.email
   hotchocolate-16.8.3: no errors, 8 paths walk from a root type, 2 pinned to User.email, definitions match the SDL, __definitions correct for Post.author, User.email
 1/1 cases pass
 == wide
 PASS case4 (expect answered)
   graphql-js-bb32daf: no errors, 10 paths walk from a root type, 1 pinned to User.email, definitions match the SDL, __definitions correct for Post.author, User.email
-  graphql-js-4bd6446: no errors, 12 paths walk from a root type, 3 pinned to User.email, definitions match the SDL, __definitions correct for Post.author, User.email
+  graphql-js-8dc6833: no errors, 12 paths walk from a root type, 3 pinned to User.email, definitions match the SDL, __definitions correct for Post.author, User.email
   hotchocolate-16.8.3: no errors, 20 paths walk from a root type, 5 pinned to User.email, definitions match the SDL, __definitions correct for Post.author, User.email
 1/1 cases pass
