@@ -247,14 +247,13 @@ function pathOf(arrival: Arrival): Array<string> {
 // are reached too. A type condition is not a step: it adds no field to a path.
 //
 // A path may end at a type it already went through, but it is not followed
-// from there, so cyclic schemas terminate. At each type, at most `routes`
+// from there, so cyclic schemas terminate. At each type, at most MAX_PATHS
 // paths are followed further, whether or not they lead anywhere new: that
 // keeps apart the routes that share a later field without following every one
 // of them.
 function walkFromRoots(
   schema: GraphQLSchema,
-  routes: number,
-  visit: (arrival: Arrival) => boolean,
+  visit: (arrival: Arrival) => void,
 ): void {
   // The arrivals each type was followed from. Only these have arrivals after
   // them, so a path went through a type exactly when it came from one of them.
@@ -279,15 +278,13 @@ function walkFromRoots(
       while ((current = pending.pop())) {
         const from = current;
         const { typeName } = from;
-        if (!visit(from)) {
-          return;
-        }
+        visit(from);
         let sources = followed.get(typeName);
         if (!sources) {
           sources = [];
           followed.set(typeName, sources);
         }
-        if (from.again || sources.length >= routes) {
+        if (from.again || sources.length >= MAX_PATHS) {
           continue;
         }
         sources.push(from);
@@ -338,6 +335,41 @@ function walkFromRoots(
   }
 }
 
+interface Reached {
+  depth: number;
+  // The first arrivals that took at least one step, and the first that had
+  // not been through the type before.
+  stepped: Array<Arrival>;
+  fresh: Array<Arrival>;
+}
+
+const walks = new WeakMap<GraphQLSchema, Map<string, Reached>>();
+
+// One walk serves every lookup on a schema. Walking again for each hit made a
+// page of results quadratic in the size of the schema.
+function reachedFromRoots(schema: GraphQLSchema): Map<string, Reached> {
+  let reached = walks.get(schema);
+  if (!reached) {
+    const found = new Map<string, Reached>();
+    walkFromRoots(schema, (arrival) => {
+      let entry = found.get(arrival.typeName);
+      if (!entry) {
+        entry = { depth: arrival.depth, stepped: [], fresh: [] };
+        found.set(arrival.typeName, entry);
+      }
+      if (arrival.depth > 0 && entry.stepped.length < MAX_PATHS) {
+        entry.stepped.push(arrival);
+      }
+      if (!arrival.again && entry.fresh.length < MAX_PATHS) {
+        entry.fresh.push(arrival);
+      }
+    });
+    reached = found;
+    walks.set(schema, reached);
+  }
+  return reached;
+}
+
 /**
  * Returns paths from a root operation type to a schema coordinate, nearest
  * first and in field order. They are not guaranteed to be the shortest that
@@ -362,7 +394,6 @@ export function pathsToRoot(
   ) {
     return [];
   }
-  const owner = element.type.name;
   const member =
     element.kind === 'NamedType' ? [] : [coordinate.replace(/\(.*$/, '')];
   // Validation refuses an introspection field in the root selection of a
@@ -371,19 +402,12 @@ export function pathsToRoot(
     element.kind === 'Field' &&
     element.field.name.startsWith('__') &&
     element.type === schema.getSubscriptionType();
-  const paths: Array<Array<string>> = [];
-  walkFromRoots(schema, MAX_PATHS, (arrival) => {
-    // A root type itself has no field leading to it. Coming back to a type is
-    // a way to reach the type, but a longer way to reach one of its members.
-    if (
-      arrival.typeName === owner &&
-      (member.length === 0 || notFromRoot ? arrival.depth > 0 : !arrival.again)
-    ) {
-      paths.push([...pathOf(arrival), ...member]);
-    }
-    return paths.length < MAX_PATHS;
-  });
-  return paths;
+  // A root type itself has no field leading to it. Coming back to a type is
+  // a way to reach the type, but a longer way to reach one of its members.
+  const reached = reachedFromRoots(schema).get(element.type.name);
+  const arrivals =
+    member.length === 0 || notFromRoot ? reached?.stepped : reached?.fresh;
+  return (arrivals ?? []).map((arrival) => [...pathOf(arrival), ...member]);
 }
 
 const STOP_WORDS = new Set(
@@ -439,25 +463,13 @@ interface SearchIndex {
   postings: Map<string, Array<[number, number]>>;
 }
 
-function depthsFromRoots(schema: GraphQLSchema): Map<string, number> {
-  const depths = new Map<string, number>();
-  // The first arrival is the nearest, so one route per type is enough here.
-  walkFromRoots(schema, 1, ({ typeName, depth }) => {
-    if (!depths.has(typeName)) {
-      depths.set(typeName, depth);
-    }
-    return true;
-  });
-  return depths;
-}
-
 function buildSearchIndex(schema: GraphQLSchema): SearchIndex {
   const coordinates: Array<string> = [];
   const lengths: Array<number> = [];
   const priors: Array<number> = [];
   const owners: Array<number> = [];
   const postings = new Map<string, Array<[number, number]>>();
-  const depths = depthsFromRoots(schema);
+  const reached = reachedFromRoots(schema);
 
   const add = (
     coordinate: string,
@@ -493,7 +505,7 @@ function buildSearchIndex(schema: GraphQLSchema): SearchIndex {
     if (type.name.startsWith('__')) {
       continue;
     }
-    const depth = depths.get(type.name) ?? UNREACHABLE_DEPTH;
+    const depth = reached.get(type.name)?.depth ?? UNREACHABLE_DEPTH;
     const prior = 1 / (1 + DEPTH_PENALTY * depth);
     const owner = add(type.name, undefined, prior, [
       [type.name, NAME_WEIGHT],
