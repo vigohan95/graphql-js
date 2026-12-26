@@ -12,7 +12,9 @@
           ]
         ],
         "definition": {
-          "__typename": "__Type"
+          "__typename": "__Type",
+          "typeName": "Post",
+          "kind": "OBJECT"
         }
       },
       {
@@ -70,28 +72,36 @@
           ]
         ],
         "definition": {
-          "__typename": "__Type"
+          "__typename": "__Type",
+          "typeName": "String",
+          "kind": "SCALAR"
         }
       },
       {
         "coordinate": "Boolean",
         "pathsToRoot": [],
         "definition": {
-          "__typename": "__Type"
+          "__typename": "__Type",
+          "typeName": "Boolean",
+          "kind": "SCALAR"
         }
       },
       {
         "coordinate": "Int",
         "pathsToRoot": [],
         "definition": {
-          "__typename": "__Type"
+          "__typename": "__Type",
+          "typeName": "Int",
+          "kind": "SCALAR"
         }
       },
       {
         "coordinate": "Float",
         "pathsToRoot": [],
         "definition": {
-          "__typename": "__Type"
+          "__typename": "__Type",
+          "typeName": "Float",
+          "kind": "SCALAR"
         }
       }
     ],

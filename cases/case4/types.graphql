@@ -1,0 +1,8 @@
+{
+  int: __type(name: "Int") {
+    name
+  }
+  float: __type(name: "Float") {
+    name
+  }
+}

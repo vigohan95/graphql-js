@@ -5,14 +5,16 @@ Small schemas, run on the graphql-js prototype in this fork and on Hot Chocolate
 Four of the five planned cases exist. Root paths on a larger schema are still
 to do.
 
-| Case | What runs                                             | graphql-js (bb32daf)   | Hot Chocolate 16.8.3 |
-| ---- | ----------------------------------------------------- | ---------------------- | -------------------- |
-| 1    | `__search` and `__definitions`, both switched on      | answered               | answered             |
-| 2    | the same two fields with introspection disabled       | refused                | refused              |
-| 3    | the same two fields with semantic introspection off   | not there              | not there            |
-| 4    | two root fields that share `Post.author`, in `case4/` | 1 path to `User.email` | every route, up to 5 |
+| Case | What runs                                             | graphql-js (bb32daf)   | Hot Chocolate 16.8.3        |
+| ---- | ----------------------------------------------------- | ---------------------- | --------------------------- |
+| 1    | `__search` and `__definitions`, both switched on      | answered               | answered                    |
+| 2    | the same two fields with introspection disabled       | refused                | refused                     |
+| 3    | the same two fields with semantic introspection off   | not there              | not there                   |
+| 4    | two root fields that share `Post.author`, in `case4/` | 1 path to `User.email` | 2 paths in lr/rl, 5 in wide |
 
-The checker's output for the committed responses is in `results/check.txt`.
+The checker's output for the committed responses is in `results/check.txt`,
+and for case 4 in `case4/check.txt`. Case 4 has its own schemas and is
+checked folder by folder, see `case4/README.md`.
 
 ## Case 1: both fields answer
 
@@ -98,7 +100,7 @@ node --experimental-strip-types cases/check.mjs .
 `check.mjs` exits 1 if any case fails. `mutate.mjs` breaks the saved
 responses one way at a time (a path that skips a field, a leaked result, two
 runtimes wrong in the same way, case 2 and case 3 responses swapped and so on)
-and confirms the checker fails that case each time, 33 ways so far:
+and confirms the checker fails that case each time, 36 ways so far:
 
 ```sh
 node cases/mutate.mjs cases .
@@ -109,8 +111,9 @@ without application resolvers. The queries only touch introspection fields.
 
 ## Limits
 
-The checker adds `Int` and `Float` to the SDL, since the RFC's `__search`
-uses both. It predicts `__Field` and `__Type` results only. A coordinate for an
+Where a folder has `results/types-*.json`, the checker also accepts `Int`
+and `Float` for a runtime whose own `__type` answer there has them. It
+predicts `__Field` and `__Type` results only. A coordinate for an
 input field, enum value or argument fails with "cannot predict". No case
 returns one yet. Where the query selects only a field's name and type name,
 two fields with the same name and type on different parents look the same.

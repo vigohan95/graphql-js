@@ -253,6 +253,37 @@ const mutations = [
         ]),
     ),
   ],
+  [
+    'case4',
+    'coordinate is a list',
+    one('case4', HC, (r) => {
+      const hit = r.data.__search.find((h) => h.coordinate === 'Boolean');
+      hit.coordinate = ['Boolean'];
+    }),
+    'case4/lr',
+  ],
+  [
+    'case4',
+    'graphql-js returns Int, which its own __type says it lacks',
+    one('case4', JS, (r) =>
+      r.data.__search.push({
+        coordinate: 'Int',
+        pathsToRoot: [],
+        definition: { __typename: '__Type', typeName: 'Int', kind: 'SCALAR' },
+      }),
+    ),
+    'case4/lr',
+  ],
+  [
+    'case4',
+    'Int hit described as Float',
+    one('case4', HC, (r) => {
+      r.data.__search.find(
+        (hit) => hit.coordinate === 'Int',
+      ).definition.typeName = 'Float';
+    }),
+    'case4/lr',
+  ],
 ];
 
 function swap(dir, to, from, runtime) {
@@ -263,9 +294,11 @@ function swap(dir, to, from, runtime) {
 }
 
 let missed = 0;
-for (const [id, label, mutate] of mutations) {
-  const dir = mkdtempSync(join(tmpdir(), 'cases-'));
-  cpSync(cases, dir, { recursive: true });
+// a fourth entry runs that mutation in a sub-folder with its own schema, such as case4/lr
+for (const [id, label, mutate, sub = '.'] of mutations) {
+  const root = mkdtempSync(join(tmpdir(), 'cases-'));
+  cpSync(cases, root, { recursive: true });
+  const dir = join(root, sub);
   mutate((caseId, runtime, change) => {
     const file = join(dir, 'results', `${caseId}-${runtime}.json`);
     const response = JSON.parse(readFileSync(file, 'utf8'));
@@ -279,7 +312,7 @@ for (const [id, label, mutate] of mutations) {
       encoding: 'utf8',
     },
   );
-  rmSync(dir, { recursive: true });
+  rmSync(root, { recursive: true });
   const lines = run.stdout.split('\n');
   const at = lines.findIndex((line) => line.startsWith(`FAIL ${id} `));
   // exactly this case must fail, so a mutation cannot pass by breaking something unrelated

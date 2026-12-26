@@ -1,6 +1,6 @@
 // node --experimental-strip-types check.mjs <graphql-js checkout> [cases dir]
 // Reads cases.json and the saved responses in results/, prints PASS or FAIL per case with reasons.
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { isDeepStrictEqual } from 'node:util';
@@ -30,18 +30,32 @@ const {
 } = await import(pathToFileURL(resolve(repo, 'src/index.ts')).href);
 
 const read = (name) => readFileSync(resolve(dir, name), 'utf8');
-const sdl = buildSchema(read('schema.graphql')).toConfig();
-// The RFC's __search takes first: Int! and returns score: Float, so a server with the feature has both.
-const schema = new GraphQLSchema({
-  ...sdl,
-  types: [...sdl.types, GraphQLInt, GraphQLFloat],
-});
+const schema = buildSchema(read('schema.graphql'));
 const roots = [
   schema.getQueryType(),
   schema.getMutationType(),
   schema.getSubscriptionType(),
 ].filter(Boolean);
 const { runtimes, cases } = JSON.parse(read('cases.json'));
+
+// The meta fields use Int and Float, so a runtime may have them when the SDL does not. Each runtime's
+// own __type answer, saved apart from the responses being checked, decides which ones count for it.
+function schemaFor(runtime) {
+  const file = `results/types-${runtime}.json`;
+  if (!existsSync(resolve(dir, file))) {
+    return schema;
+  }
+  const probe = JSON.parse(read(file));
+  const config = schema.toConfig();
+  const extra = [GraphQLInt, GraphQLFloat].filter(
+    (scalar) =>
+      !config.types.includes(scalar) &&
+      Object.values(probe.data ?? {}).some(
+        (type) => type?.name === scalar.name,
+      ),
+  );
+  return new GraphQLSchema({ ...config, types: [...config.types, ...extra] });
+}
 
 function hasFields(type) {
   return isObjectType(type) || isInterfaceType(type);
@@ -205,7 +219,7 @@ function subSelection(node, name) {
   )?.selectionSet;
 }
 
-function checkSearch(node, response, mustReach, fails) {
+function checkSearch(node, response, mustReach, fails, known) {
   const hits = response.data?.__search;
   const first = argument(node, 'first');
   if (!Array.isArray(hits) || hits.length === 0 || hits.length > first) {
@@ -215,9 +229,13 @@ function checkSearch(node, response, mustReach, fails) {
   const definition = subSelection(node, 'definition');
   let paths = 0;
   for (const hit of hits) {
-    const element = resolveSchemaCoordinate(schema, String(hit?.coordinate));
+    if (typeof hit?.coordinate !== 'string') {
+      fails.push(`${JSON.stringify(hit?.coordinate)} is not a string`);
+      continue;
+    }
+    const element = resolveSchemaCoordinate(known, hit.coordinate);
     if (!element) {
-      fails.push(`${hit?.coordinate} is not in the schema`);
+      fails.push(`${hit.coordinate} is not in the schema`);
       continue;
     }
     if (
@@ -284,7 +302,13 @@ function checkAnswered(doc, responses, { mustReach = [] }) {
     let coordinates = [];
     for (const node of fields) {
       if (node.name.value === '__search') {
-        paths = checkSearch(node, response, mustReach, mine);
+        paths = checkSearch(
+          node,
+          response,
+          mustReach,
+          mine,
+          schemaFor(runtime),
+        );
       } else {
         coordinates = checkDefinitions(node, response, mine);
       }

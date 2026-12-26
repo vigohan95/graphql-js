@@ -1,0 +1,10 @@
+{
+  "data": {
+    "int": {
+      "name": "Int"
+    },
+    "float": {
+      "name": "Float"
+    }
+  }
+}

@@ -80,7 +80,9 @@
           ]
         ],
         "definition": {
-          "__typename": "__Type"
+          "__typename": "__Type",
+          "typeName": "Post",
+          "kind": "OBJECT"
         }
       }
     ],
