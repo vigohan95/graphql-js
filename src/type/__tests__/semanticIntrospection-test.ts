@@ -310,6 +310,30 @@ describe('Semantic introspection', () => {
     }
   });
 
+  it('registers the argument types even when the schema has no Int', () => {
+    expect(plain.getType('Int')).to.equal(undefined);
+    const source = `query ($n: Int!) {
+      __search(query: "email of a user", first: $n) { coordinate }
+      __type(name: "Int") { name }
+    }`;
+    expect(validate(schema, parse(source))).to.deep.equal([]);
+    expectJSON(
+      executeSync({
+        schema,
+        document: parse(source),
+        variableValues: { n: 1 },
+      }),
+    ).toDeepEqual({
+      data: {
+        __search: [{ coordinate: 'User.email' }],
+        __type: { name: 'Int' },
+      },
+    });
+    expectJSON(
+      query('{ __definitions(coordinates: ["Int"]) { __typename } }'),
+    ).toDeepEqual({ data: { __definitions: [{ __typename: '__Type' }] } });
+  });
+
   it('is refused by NoSchemaIntrospectionCustomRule', () => {
     for (const source of [
       '{ __search(query: "user") { coordinate } }',

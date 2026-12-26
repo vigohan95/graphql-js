@@ -404,6 +404,12 @@ export class GraphQLSchema {
       config.experimentalSemanticSearch ?? undefined;
     if (this.experimentalSemanticSearch) {
       collectReferencedTypes(__SearchResult, allReferencedTypes);
+      // Int appears only as the type of `first`, so no field brings it in.
+      for (const field of [SearchMetaFieldDef, DefinitionsMetaFieldDef]) {
+        for (const arg of field.args) {
+          collectReferencedTypes(arg.type, allReferencedTypes);
+        }
+      }
     }
 
     // Storing the resulting map for reference by the schema.
