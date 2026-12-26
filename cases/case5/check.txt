@@ -1,16 +1,16 @@
 PASS q1 (expect answered)
-  graphql-js-509169e: no errors, 122 paths walk from a root type
+  graphql-js-7111974: no errors, 122 paths walk from a root type
   hotchocolate-16.8.3: no errors, 112 paths walk from a root type
 PASS q2 (expect answered)
-  graphql-js-509169e: no errors, 106 paths walk from a root type
+  graphql-js-7111974: no errors, 106 paths walk from a root type
   hotchocolate-16.8.3: no errors, 111 paths walk from a root type
 PASS q3 (expect answered)
-  graphql-js-509169e: no errors, 148 paths walk from a root type
+  graphql-js-7111974: no errors, 148 paths walk from a root type
   hotchocolate-16.8.3: no errors, 151 paths walk from a root type
 PASS q4 (expect answered)
-  graphql-js-509169e: no errors, 138 paths walk from a root type
+  graphql-js-7111974: no errors, 138 paths walk from a root type
   hotchocolate-16.8.3: no errors, 205 paths walk from a root type, no path to ProfileOwner.email, Comment.viewerDidAuthor as cases.json says
 PASS q5 (expect answered)
-  graphql-js-509169e: no errors, 126 paths walk from a root type
+  graphql-js-7111974: no errors, 126 paths walk from a root type
   hotchocolate-16.8.3: no errors, 170 paths walk from a root type
 5/5 cases pass

@@ -12,7 +12,7 @@ Five searches, `first: 50` each, asking only for `coordinate` and
 passes both runtimes (`check.txt`). `compare.mjs` lines up the hits both
 returned (`results.txt`).
 
-|                                           | graphql-js (509169e) | Hot Chocolate 16.8.3 |
+|                                           | graphql-js (7111974) | Hot Chocolate 16.8.3 |
 | ----------------------------------------- | -------------------- | -------------------- |
 | paths returned over the five searches     | 640                  | 749                  |
 | most paths for one hit                    | 3                    | 5                    |
@@ -48,11 +48,11 @@ These runs only show what the two implementations do today.
 ## Run it
 
 From `cases/case5`, with a checkout of the `semantic-introspection` branch at
-509169e next to this one:
+7111974 next to this one:
 
 ```sh
 node --experimental-strip-types prepare.mjs ../..
-sh run.sh js <that checkout> 509169e
+sh run.sh js <that checkout> 7111974
 sh run.sh hc
 node compare.mjs > results.txt
 ```

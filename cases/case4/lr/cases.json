@@ -1,12 +1,12 @@
 {
   "runtimes": [
     "graphql-js-bb32daf",
-    "graphql-js-509169e",
+    "graphql-js-7111974",
     "hotchocolate-16.8.3"
   ],
   "scalars": {
     "graphql-js-bb32daf": ["Float"],
-    "graphql-js-509169e": ["Int", "Float"],
+    "graphql-js-7111974": ["Int", "Float"],
     "hotchocolate-16.8.3": ["Int", "Float"]
   },
   "cases": [
@@ -19,7 +19,7 @@
       "paths": {
         "User.email": {
           "graphql-js-bb32daf": [["Query.left", "Post.author", "User.email"]],
-          "graphql-js-509169e": [
+          "graphql-js-7111974": [
             ["Query.left", "Post.author", "User.email"],
             ["Query.right", "Post.author", "User.email"]
           ],
