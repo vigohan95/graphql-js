@@ -1,0 +1,802 @@
+{
+  "data": {
+    "__search": [
+      {
+        "coordinate": "DiscussionCategory.id",
+        "pathsToRoot": [
+          [
+            "Query.node",
+            "DiscussionCategory.id"
+          ],
+          [
+            "Query.nodes",
+            "DiscussionCategory.id"
+          ],
+          [
+            "Query.node",
+            "Discussion.category",
+            "DiscussionCategory.id"
+          ]
+        ]
+      },
+      {
+        "coordinate": "DiscussionCategory.description",
+        "pathsToRoot": [
+          [
+            "Query.node",
+            "DiscussionCategory.description"
+          ],
+          [
+            "Query.nodes",
+            "DiscussionCategory.description"
+          ],
+          [
+            "Query.node",
+            "Discussion.category",
+            "DiscussionCategory.description"
+          ]
+        ]
+      },
+      {
+        "coordinate": "DiscussionCategory.name",
+        "pathsToRoot": [
+          [
+            "Query.node",
+            "DiscussionCategory.name"
+          ],
+          [
+            "Query.nodes",
+            "DiscussionCategory.name"
+          ],
+          [
+            "Query.node",
+            "Discussion.category",
+            "DiscussionCategory.name"
+          ]
+        ]
+      },
+      {
+        "coordinate": "DiscussionCategory.slug",
+        "pathsToRoot": [
+          [
+            "Query.node",
+            "DiscussionCategory.slug"
+          ],
+          [
+            "Query.nodes",
+            "DiscussionCategory.slug"
+          ],
+          [
+            "Query.node",
+            "Discussion.category",
+            "DiscussionCategory.slug"
+          ]
+        ]
+      },
+      {
+        "coordinate": "DiscussionCategory.emoji",
+        "pathsToRoot": [
+          [
+            "Query.node",
+            "DiscussionCategory.emoji"
+          ],
+          [
+            "Query.nodes",
+            "DiscussionCategory.emoji"
+          ],
+          [
+            "Query.node",
+            "Discussion.category",
+            "DiscussionCategory.emoji"
+          ]
+        ]
+      },
+      {
+        "coordinate": "DiscussionCategory.isAnswerable",
+        "pathsToRoot": [
+          [
+            "Query.node",
+            "DiscussionCategory.isAnswerable"
+          ],
+          [
+            "Query.nodes",
+            "DiscussionCategory.isAnswerable"
+          ],
+          [
+            "Query.node",
+            "Discussion.category",
+            "DiscussionCategory.isAnswerable"
+          ]
+        ]
+      },
+      {
+        "coordinate": "DiscussionCategory.repository",
+        "pathsToRoot": [
+          [
+            "Query.node",
+            "DiscussionCategory.repository"
+          ],
+          [
+            "Query.nodes",
+            "DiscussionCategory.repository"
+          ],
+          [
+            "Query.node",
+            "Discussion.category",
+            "DiscussionCategory.repository"
+          ]
+        ]
+      },
+      {
+        "coordinate": "DiscussionCategory.emojiHTML",
+        "pathsToRoot": [
+          [
+            "Query.node",
+            "DiscussionCategory.emojiHTML"
+          ],
+          [
+            "Query.nodes",
+            "DiscussionCategory.emojiHTML"
+          ],
+          [
+            "Query.node",
+            "Discussion.category",
+            "DiscussionCategory.emojiHTML"
+          ]
+        ]
+      },
+      {
+        "coordinate": "DiscussionCategory.createdAt",
+        "pathsToRoot": [
+          [
+            "Query.node",
+            "DiscussionCategory.createdAt"
+          ],
+          [
+            "Query.nodes",
+            "DiscussionCategory.createdAt"
+          ],
+          [
+            "Query.node",
+            "Discussion.category",
+            "DiscussionCategory.createdAt"
+          ]
+        ]
+      },
+      {
+        "coordinate": "DiscussionCategory.updatedAt",
+        "pathsToRoot": [
+          [
+            "Query.node",
+            "DiscussionCategory.updatedAt"
+          ],
+          [
+            "Query.nodes",
+            "DiscussionCategory.updatedAt"
+          ],
+          [
+            "Query.node",
+            "Discussion.category",
+            "DiscussionCategory.updatedAt"
+          ]
+        ]
+      },
+      {
+        "coordinate": "Discussion.category",
+        "pathsToRoot": [
+          [
+            "Query.node",
+            "Discussion.category"
+          ],
+          [
+            "Query.nodes",
+            "Discussion.category"
+          ],
+          [
+            "Query.node",
+            "ClosedEvent.closable",
+            "Discussion.category"
+          ]
+        ]
+      },
+      {
+        "coordinate": "DiscussionCategoryConnection.edges",
+        "pathsToRoot": [
+          [
+            "Query.node",
+            "Repository.discussionCategories",
+            "DiscussionCategoryConnection.edges"
+          ],
+          [
+            "Query.nodes",
+            "Repository.discussionCategories",
+            "DiscussionCategoryConnection.edges"
+          ],
+          [
+            "Query.repository",
+            "Repository.discussionCategories",
+            "DiscussionCategoryConnection.edges"
+          ]
+        ]
+      },
+      {
+        "coordinate": "DiscussionCategoryConnection.nodes",
+        "pathsToRoot": [
+          [
+            "Query.node",
+            "Repository.discussionCategories",
+            "DiscussionCategoryConnection.nodes"
+          ],
+          [
+            "Query.nodes",
+            "Repository.discussionCategories",
+            "DiscussionCategoryConnection.nodes"
+          ],
+          [
+            "Query.repository",
+            "Repository.discussionCategories",
+            "DiscussionCategoryConnection.nodes"
+          ]
+        ]
+      },
+      {
+        "coordinate": "DiscussionCategoryConnection.pageInfo",
+        "pathsToRoot": [
+          [
+            "Query.node",
+            "Repository.discussionCategories",
+            "DiscussionCategoryConnection.pageInfo"
+          ],
+          [
+            "Query.nodes",
+            "Repository.discussionCategories",
+            "DiscussionCategoryConnection.pageInfo"
+          ],
+          [
+            "Query.repository",
+            "Repository.discussionCategories",
+            "DiscussionCategoryConnection.pageInfo"
+          ]
+        ]
+      },
+      {
+        "coordinate": "CreateDiscussionInput.categoryId",
+        "pathsToRoot": [
+          [
+            "Mutation.createDiscussion",
+            "CreateDiscussionInput.categoryId"
+          ]
+        ]
+      },
+      {
+        "coordinate": "DiscussionCategoryConnection.totalCount",
+        "pathsToRoot": [
+          [
+            "Query.node",
+            "Repository.discussionCategories",
+            "DiscussionCategoryConnection.totalCount"
+          ],
+          [
+            "Query.nodes",
+            "Repository.discussionCategories",
+            "DiscussionCategoryConnection.totalCount"
+          ],
+          [
+            "Query.repository",
+            "Repository.discussionCategories",
+            "DiscussionCategoryConnection.totalCount"
+          ]
+        ]
+      },
+      {
+        "coordinate": "DiscussionCategoryEdge.cursor",
+        "pathsToRoot": [
+          [
+            "Query.node",
+            "Repository.discussionCategories",
+            "DiscussionCategoryConnection.edges",
+            "DiscussionCategoryEdge.cursor"
+          ],
+          [
+            "Query.nodes",
+            "Repository.discussionCategories",
+            "DiscussionCategoryConnection.edges",
+            "DiscussionCategoryEdge.cursor"
+          ],
+          [
+            "Query.repository",
+            "Repository.discussionCategories",
+            "DiscussionCategoryConnection.edges",
+            "DiscussionCategoryEdge.cursor"
+          ]
+        ]
+      },
+      {
+        "coordinate": "DiscussionCategoryEdge.node",
+        "pathsToRoot": [
+          [
+            "Query.node",
+            "Repository.discussionCategories",
+            "DiscussionCategoryConnection.edges",
+            "DiscussionCategoryEdge.node"
+          ],
+          [
+            "Query.nodes",
+            "Repository.discussionCategories",
+            "DiscussionCategoryConnection.edges",
+            "DiscussionCategoryEdge.node"
+          ],
+          [
+            "Query.repository",
+            "Repository.discussionCategories",
+            "DiscussionCategoryConnection.edges",
+            "DiscussionCategoryEdge.node"
+          ]
+        ]
+      },
+      {
+        "coordinate": "UpdateDiscussionInput.categoryId",
+        "pathsToRoot": [
+          [
+            "Mutation.updateDiscussion",
+            "UpdateDiscussionInput.categoryId"
+          ]
+        ]
+      },
+      {
+        "coordinate": "DiscussionCategory",
+        "pathsToRoot": [
+          [
+            "Query.node"
+          ],
+          [
+            "Query.nodes"
+          ],
+          [
+            "Query.node",
+            "Discussion.category"
+          ]
+        ]
+      },
+      {
+        "coordinate": "Repository.discussionCategory",
+        "pathsToRoot": [
+          [
+            "Query.node",
+            "Repository.discussionCategory"
+          ],
+          [
+            "Query.nodes",
+            "Repository.discussionCategory"
+          ],
+          [
+            "Query.repository",
+            "Repository.discussionCategory"
+          ]
+        ]
+      },
+      {
+        "coordinate": "MarketplaceCategory.description",
+        "pathsToRoot": [
+          [
+            "Query.marketplaceCategories",
+            "MarketplaceCategory.description"
+          ],
+          [
+            "Query.marketplaceCategory",
+            "MarketplaceCategory.description"
+          ],
+          [
+            "Query.node",
+            "MarketplaceCategory.description"
+          ]
+        ]
+      },
+      {
+        "coordinate": "MarketplaceCategory.name",
+        "pathsToRoot": [
+          [
+            "Query.marketplaceCategories",
+            "MarketplaceCategory.name"
+          ],
+          [
+            "Query.marketplaceCategory",
+            "MarketplaceCategory.name"
+          ],
+          [
+            "Query.node",
+            "MarketplaceCategory.name"
+          ]
+        ]
+      },
+      {
+        "coordinate": "MarketplaceCategory.url",
+        "pathsToRoot": [
+          [
+            "Query.marketplaceCategories",
+            "MarketplaceCategory.url"
+          ],
+          [
+            "Query.marketplaceCategory",
+            "MarketplaceCategory.url"
+          ],
+          [
+            "Query.node",
+            "MarketplaceCategory.url"
+          ]
+        ]
+      },
+      {
+        "coordinate": "MarketplaceCategory.id",
+        "pathsToRoot": [
+          [
+            "Query.marketplaceCategories",
+            "MarketplaceCategory.id"
+          ],
+          [
+            "Query.marketplaceCategory",
+            "MarketplaceCategory.id"
+          ],
+          [
+            "Query.node",
+            "MarketplaceCategory.id"
+          ]
+        ]
+      },
+      {
+        "coordinate": "MarketplaceCategory.slug",
+        "pathsToRoot": [
+          [
+            "Query.marketplaceCategories",
+            "MarketplaceCategory.slug"
+          ],
+          [
+            "Query.marketplaceCategory",
+            "MarketplaceCategory.slug"
+          ],
+          [
+            "Query.node",
+            "MarketplaceCategory.slug"
+          ]
+        ]
+      },
+      {
+        "coordinate": "MarketplaceCategory.howItWorks",
+        "pathsToRoot": [
+          [
+            "Query.marketplaceCategories",
+            "MarketplaceCategory.howItWorks"
+          ],
+          [
+            "Query.marketplaceCategory",
+            "MarketplaceCategory.howItWorks"
+          ],
+          [
+            "Query.node",
+            "MarketplaceCategory.howItWorks"
+          ]
+        ]
+      },
+      {
+        "coordinate": "Repository.discussionCategories",
+        "pathsToRoot": [
+          [
+            "Query.node",
+            "Repository.discussionCategories"
+          ],
+          [
+            "Query.nodes",
+            "Repository.discussionCategories"
+          ],
+          [
+            "Query.repository",
+            "Repository.discussionCategories"
+          ]
+        ]
+      },
+      {
+        "coordinate": "MarketplaceCategory.resourcePath",
+        "pathsToRoot": [
+          [
+            "Query.marketplaceCategories",
+            "MarketplaceCategory.resourcePath"
+          ],
+          [
+            "Query.marketplaceCategory",
+            "MarketplaceCategory.resourcePath"
+          ],
+          [
+            "Query.node",
+            "MarketplaceCategory.resourcePath"
+          ]
+        ]
+      },
+      {
+        "coordinate": "DiscussionCategoryConnection",
+        "pathsToRoot": [
+          [
+            "Query.node",
+            "Repository.discussionCategories"
+          ],
+          [
+            "Query.nodes",
+            "Repository.discussionCategories"
+          ],
+          [
+            "Query.repository",
+            "Repository.discussionCategories"
+          ]
+        ]
+      },
+      {
+        "coordinate": "MarketplaceCategory.primaryListingCount",
+        "pathsToRoot": [
+          [
+            "Query.marketplaceCategories",
+            "MarketplaceCategory.primaryListingCount"
+          ],
+          [
+            "Query.marketplaceCategory",
+            "MarketplaceCategory.primaryListingCount"
+          ],
+          [
+            "Query.node",
+            "MarketplaceCategory.primaryListingCount"
+          ]
+        ]
+      },
+      {
+        "coordinate": "MarketplaceCategory.secondaryListingCount",
+        "pathsToRoot": [
+          [
+            "Query.marketplaceCategories",
+            "MarketplaceCategory.secondaryListingCount"
+          ],
+          [
+            "Query.marketplaceCategory",
+            "MarketplaceCategory.secondaryListingCount"
+          ],
+          [
+            "Query.node",
+            "MarketplaceCategory.secondaryListingCount"
+          ]
+        ]
+      },
+      {
+        "coordinate": "DiscussionCategoryEdge",
+        "pathsToRoot": [
+          [
+            "Query.node",
+            "Repository.discussionCategories",
+            "DiscussionCategoryConnection.edges"
+          ],
+          [
+            "Query.nodes",
+            "Repository.discussionCategories",
+            "DiscussionCategoryConnection.edges"
+          ],
+          [
+            "Query.repository",
+            "Repository.discussionCategories",
+            "DiscussionCategoryConnection.edges"
+          ]
+        ]
+      },
+      {
+        "coordinate": "DiscussionComment.discussion",
+        "pathsToRoot": [
+          [
+            "Query.node",
+            "DiscussionComment.discussion"
+          ],
+          [
+            "Query.nodes",
+            "DiscussionComment.discussion"
+          ],
+          [
+            "Query.node",
+            "Discussion.answer",
+            "DiscussionComment.discussion"
+          ]
+        ]
+      },
+      {
+        "coordinate": "DiscussionPoll.discussion",
+        "pathsToRoot": [
+          [
+            "Query.node",
+            "DiscussionPoll.discussion"
+          ],
+          [
+            "Query.nodes",
+            "DiscussionPoll.discussion"
+          ],
+          [
+            "Query.node",
+            "Discussion.poll",
+            "DiscussionPoll.discussion"
+          ]
+        ]
+      },
+      {
+        "coordinate": "PinnedDiscussion.discussion",
+        "pathsToRoot": [
+          [
+            "Query.node",
+            "PinnedDiscussion.discussion"
+          ],
+          [
+            "Query.nodes",
+            "PinnedDiscussion.discussion"
+          ],
+          [
+            "Mutation.addComment",
+            "AddCommentPayload.subject",
+            "PinnedDiscussion.discussion"
+          ]
+        ]
+      },
+      {
+        "coordinate": "CloseDiscussionPayload.discussion",
+        "pathsToRoot": [
+          [
+            "Mutation.closeDiscussion",
+            "CloseDiscussionPayload.discussion"
+          ]
+        ]
+      },
+      {
+        "coordinate": "ReopenDiscussionPayload.discussion",
+        "pathsToRoot": [
+          [
+            "Mutation.reopenDiscussion",
+            "ReopenDiscussionPayload.discussion"
+          ]
+        ]
+      },
+      {
+        "coordinate": "UpdateDiscussionPayload.discussion",
+        "pathsToRoot": [
+          [
+            "Mutation.updateDiscussion",
+            "UpdateDiscussionPayload.discussion"
+          ]
+        ]
+      },
+      {
+        "coordinate": "CreateDiscussionPayload.discussion",
+        "pathsToRoot": [
+          [
+            "Mutation.createDiscussion",
+            "CreateDiscussionPayload.discussion"
+          ]
+        ]
+      },
+      {
+        "coordinate": "DeleteDiscussionPayload.discussion",
+        "pathsToRoot": [
+          [
+            "Mutation.deleteDiscussion",
+            "DeleteDiscussionPayload.discussion"
+          ]
+        ]
+      },
+      {
+        "coordinate": "ConvertedToDiscussionEvent.discussion",
+        "pathsToRoot": [
+          [
+            "Query.node",
+            "ConvertedToDiscussionEvent.discussion"
+          ],
+          [
+            "Query.nodes",
+            "ConvertedToDiscussionEvent.discussion"
+          ],
+          [
+            "Mutation.addComment",
+            "AddCommentPayload.subject",
+            "ConvertedToDiscussionEvent.discussion"
+          ]
+        ]
+      },
+      {
+        "coordinate": "Repository.discussions",
+        "pathsToRoot": [
+          [
+            "Query.node",
+            "Repository.discussions"
+          ],
+          [
+            "Query.nodes",
+            "Repository.discussions"
+          ],
+          [
+            "Query.repository",
+            "Repository.discussions"
+          ]
+        ]
+      },
+      {
+        "coordinate": "CloseDiscussionInput.discussionId",
+        "pathsToRoot": [
+          [
+            "Mutation.closeDiscussion",
+            "CloseDiscussionInput.discussionId"
+          ]
+        ]
+      },
+      {
+        "coordinate": "ReopenDiscussionInput.discussionId",
+        "pathsToRoot": [
+          [
+            "Mutation.reopenDiscussion",
+            "ReopenDiscussionInput.discussionId"
+          ]
+        ]
+      },
+      {
+        "coordinate": "UpdateDiscussionInput.discussionId",
+        "pathsToRoot": [
+          [
+            "Mutation.updateDiscussion",
+            "UpdateDiscussionInput.discussionId"
+          ]
+        ]
+      },
+      {
+        "coordinate": "UnmarkDiscussionCommentAsAnswerPayload.discussion",
+        "pathsToRoot": [
+          [
+            "Mutation.unmarkDiscussionCommentAsAnswer",
+            "UnmarkDiscussionCommentAsAnswerPayload.discussion"
+          ]
+        ]
+      },
+      {
+        "coordinate": "AddDiscussionCommentInput.discussionId",
+        "pathsToRoot": [
+          [
+            "Mutation.addDiscussionComment",
+            "AddDiscussionCommentInput.discussionId"
+          ]
+        ]
+      },
+      {
+        "coordinate": "Discussion.title",
+        "pathsToRoot": [
+          [
+            "Query.node",
+            "Discussion.title"
+          ],
+          [
+            "Query.nodes",
+            "Discussion.title"
+          ],
+          [
+            "Query.node",
+            "ClosedEvent.closable",
+            "Discussion.title"
+          ]
+        ]
+      },
+      {
+        "coordinate": "Discussion.url",
+        "pathsToRoot": [
+          [
+            "Query.node",
+            "Discussion.url"
+          ],
+          [
+            "Query.nodes",
+            "Discussion.url"
+          ],
+          [
+            "Query.node",
+            "ClosedEvent.closable",
+            "Discussion.url"
+          ]
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,937 @@
+{
+  "data": {
+    "__search": [
+      {
+        "coordinate": "CommitAuthorEmailPatternParameters.pattern",
+        "pathsToRoot": [
+          [
+            "Query.node",
+            "RepositoryRule.parameters",
+            "CommitAuthorEmailPatternParameters.pattern"
+          ],
+          [
+            "Query.nodes",
+            "RepositoryRule.parameters",
+            "CommitAuthorEmailPatternParameters.pattern"
+          ],
+          [
+            "Mutation.addComment",
+            "AddCommentPayload.subject",
+            "RepositoryRule.parameters",
+            "CommitAuthorEmailPatternParameters.pattern"
+          ]
+        ]
+      },
+      {
+        "coordinate": "CommitAuthorEmailPatternParameters.name",
+        "pathsToRoot": [
+          [
+            "Query.node",
+            "RepositoryRule.parameters",
+            "CommitAuthorEmailPatternParameters.name"
+          ],
+          [
+            "Query.nodes",
+            "RepositoryRule.parameters",
+            "CommitAuthorEmailPatternParameters.name"
+          ],
+          [
+            "Mutation.addComment",
+            "AddCommentPayload.subject",
+            "RepositoryRule.parameters",
+            "CommitAuthorEmailPatternParameters.name"
+          ]
+        ]
+      },
+      {
+        "coordinate": "CommitAuthorEmailPatternParameters.operator",
+        "pathsToRoot": [
+          [
+            "Query.node",
+            "RepositoryRule.parameters",
+            "CommitAuthorEmailPatternParameters.operator"
+          ],
+          [
+            "Query.nodes",
+            "RepositoryRule.parameters",
+            "CommitAuthorEmailPatternParameters.operator"
+          ],
+          [
+            "Mutation.addComment",
+            "AddCommentPayload.subject",
+            "RepositoryRule.parameters",
+            "CommitAuthorEmailPatternParameters.operator"
+          ]
+        ]
+      },
+      {
+        "coordinate": "CommitAuthor.emails",
+        "pathsToRoot": [
+          [
+            "Query.node",
+            "Commit.history",
+            "CommitAuthor.emails"
+          ],
+          [
+            "Query.nodes",
+            "Commit.history",
+            "CommitAuthor.emails"
+          ],
+          [
+            "Query.resource",
+            "Commit.history",
+            "CommitAuthor.emails"
+          ]
+        ]
+      },
+      {
+        "coordinate": "CommitAuthorEmailPatternParameters.negate",
+        "pathsToRoot": [
+          [
+            "Query.node",
+            "RepositoryRule.parameters",
+            "CommitAuthorEmailPatternParameters.negate"
+          ],
+          [
+            "Query.nodes",
+            "RepositoryRule.parameters",
+            "CommitAuthorEmailPatternParameters.negate"
+          ],
+          [
+            "Mutation.addComment",
+            "AddCommentPayload.subject",
+            "RepositoryRule.parameters",
+            "CommitAuthorEmailPatternParameters.negate"
+          ]
+        ]
+      },
+      {
+        "coordinate": "CommitAuthorEmailPatternParametersInput.pattern",
+        "pathsToRoot": [
+          [
+            "Mutation.createRepositoryRuleset",
+            "CreateRepositoryRulesetInput.rules",
+            "RepositoryRuleInput.parameters",
+            "RuleParametersInput.commitAuthorEmailPattern",
+            "CommitAuthorEmailPatternParametersInput.pattern"
+          ],
+          [
+            "Mutation.updateRepositoryRuleset",
+            "UpdateRepositoryRulesetInput.rules",
+            "RepositoryRuleInput.parameters",
+            "RuleParametersInput.commitAuthorEmailPattern",
+            "CommitAuthorEmailPatternParametersInput.pattern"
+          ]
+        ]
+      },
+      {
+        "coordinate": "CommitAuthorEmailPatternParametersInput.name",
+        "pathsToRoot": [
+          [
+            "Mutation.createRepositoryRuleset",
+            "CreateRepositoryRulesetInput.rules",
+            "RepositoryRuleInput.parameters",
+            "RuleParametersInput.commitAuthorEmailPattern",
+            "CommitAuthorEmailPatternParametersInput.name"
+          ],
+          [
+            "Mutation.updateRepositoryRuleset",
+            "UpdateRepositoryRulesetInput.rules",
+            "RepositoryRuleInput.parameters",
+            "RuleParametersInput.commitAuthorEmailPattern",
+            "CommitAuthorEmailPatternParametersInput.name"
+          ]
+        ]
+      },
+      {
+        "coordinate": "CommitAuthorEmailPatternParametersInput.operator",
+        "pathsToRoot": [
+          [
+            "Mutation.createRepositoryRuleset",
+            "CreateRepositoryRulesetInput.rules",
+            "RepositoryRuleInput.parameters",
+            "RuleParametersInput.commitAuthorEmailPattern",
+            "CommitAuthorEmailPatternParametersInput.operator"
+          ],
+          [
+            "Mutation.updateRepositoryRuleset",
+            "UpdateRepositoryRulesetInput.rules",
+            "RepositoryRuleInput.parameters",
+            "RuleParametersInput.commitAuthorEmailPattern",
+            "CommitAuthorEmailPatternParametersInput.operator"
+          ]
+        ]
+      },
+      {
+        "coordinate": "CommitAuthorEmailPatternParametersInput.negate",
+        "pathsToRoot": [
+          [
+            "Mutation.createRepositoryRuleset",
+            "CreateRepositoryRulesetInput.rules",
+            "RepositoryRuleInput.parameters",
+            "RuleParametersInput.commitAuthorEmailPattern",
+            "CommitAuthorEmailPatternParametersInput.negate"
+          ],
+          [
+            "Mutation.updateRepositoryRuleset",
+            "UpdateRepositoryRulesetInput.rules",
+            "RepositoryRuleInput.parameters",
+            "RuleParametersInput.commitAuthorEmailPattern",
+            "CommitAuthorEmailPatternParametersInput.negate"
+          ]
+        ]
+      },
+      {
+        "coordinate": "CommitAuthor.id",
+        "pathsToRoot": [
+          [
+            "Query.node",
+            "Commit.history",
+            "CommitAuthor.id"
+          ],
+          [
+            "Query.nodes",
+            "Commit.history",
+            "CommitAuthor.id"
+          ],
+          [
+            "Query.resource",
+            "Commit.history",
+            "CommitAuthor.id"
+          ]
+        ]
+      },
+      {
+        "coordinate": "Commit.author",
+        "pathsToRoot": [
+          [
+            "Query.node",
+            "Commit.author"
+          ],
+          [
+            "Query.nodes",
+            "Commit.author"
+          ],
+          [
+            "Query.resource",
+            "Commit.author"
+          ]
+        ]
+      },
+      {
+        "coordinate": "RepositoryRuleType.COMMIT_AUTHOR_EMAIL_PATTERN",
+        "pathsToRoot": [
+          [
+            "Query.node",
+            "RepositoryRule.type",
+            "RepositoryRuleType.COMMIT_AUTHOR_EMAIL_PATTERN"
+          ],
+          [
+            "Query.node",
+            "RepositoryRuleset.rules",
+            "RepositoryRuleType.COMMIT_AUTHOR_EMAIL_PATTERN"
+          ],
+          [
+            "Query.nodes",
+            "RepositoryRule.type",
+            "RepositoryRuleType.COMMIT_AUTHOR_EMAIL_PATTERN"
+          ]
+        ]
+      },
+      {
+        "coordinate": "MergeBranchInput.authorEmail",
+        "pathsToRoot": [
+          [
+            "Mutation.mergeBranch",
+            "MergeBranchInput.authorEmail"
+          ]
+        ]
+      },
+      {
+        "coordinate": "CommitAuthorEmailPatternParameters",
+        "pathsToRoot": [
+          [
+            "Query.node",
+            "RepositoryRule.parameters"
+          ],
+          [
+            "Query.nodes",
+            "RepositoryRule.parameters"
+          ],
+          [
+            "Mutation.addComment",
+            "AddCommentPayload.subject",
+            "RepositoryRule.parameters"
+          ]
+        ]
+      },
+      {
+        "coordinate": "CommitComment.author",
+        "pathsToRoot": [
+          [
+            "Query.node",
+            "CommitComment.author"
+          ],
+          [
+            "Query.nodes",
+            "CommitComment.author"
+          ],
+          [
+            "Query.node",
+            "Reaction.reactable",
+            "CommitComment.author"
+          ]
+        ]
+      },
+      {
+        "coordinate": "Commit.authors",
+        "pathsToRoot": [
+          [
+            "Query.node",
+            "Commit.authors"
+          ],
+          [
+            "Query.nodes",
+            "Commit.authors"
+          ],
+          [
+            "Query.resource",
+            "Commit.authors"
+          ]
+        ]
+      },
+      {
+        "coordinate": "RuleParametersInput.commitAuthorEmailPattern",
+        "pathsToRoot": [
+          [
+            "Mutation.createRepositoryRuleset",
+            "CreateRepositoryRulesetInput.rules",
+            "RepositoryRuleInput.parameters",
+            "RuleParametersInput.commitAuthorEmailPattern"
+          ],
+          [
+            "Mutation.updateRepositoryRuleset",
+            "UpdateRepositoryRulesetInput.rules",
+            "RepositoryRuleInput.parameters",
+            "RuleParametersInput.commitAuthorEmailPattern"
+          ]
+        ]
+      },
+      {
+        "coordinate": "CommitComment.authorAssociation",
+        "pathsToRoot": [
+          [
+            "Query.node",
+            "CommitComment.authorAssociation"
+          ],
+          [
+            "Query.nodes",
+            "CommitComment.authorAssociation"
+          ],
+          [
+            "Query.node",
+            "Reaction.reactable",
+            "CommitComment.authorAssociation"
+          ]
+        ]
+      },
+      {
+        "coordinate": "MergePullRequestInput.authorEmail",
+        "pathsToRoot": [
+          [
+            "Mutation.mergePullRequest",
+            "MergePullRequestInput.authorEmail"
+          ]
+        ]
+      },
+      {
+        "coordinate": "CommitComment.viewerDidAuthor",
+        "pathsToRoot": [
+          [
+            "Query.node",
+            "CommitComment.viewerDidAuthor"
+          ],
+          [
+            "Query.nodes",
+            "CommitComment.viewerDidAuthor"
+          ],
+          [
+            "Query.node",
+            "Reaction.reactable",
+            "CommitComment.viewerDidAuthor"
+          ]
+        ]
+      },
+      {
+        "coordinate": "EnablePullRequestAutoMergeInput.authorEmail",
+        "pathsToRoot": [
+          [
+            "Mutation.enablePullRequestAutoMerge",
+            "EnablePullRequestAutoMergeInput.authorEmail"
+          ]
+        ]
+      },
+      {
+        "coordinate": "ComparisonCommitConnection.authorCount",
+        "pathsToRoot": [
+          [
+            "Query.node",
+            "Comparison.commits",
+            "ComparisonCommitConnection.authorCount"
+          ],
+          [
+            "Query.nodes",
+            "Comparison.commits",
+            "ComparisonCommitConnection.authorCount"
+          ],
+          [
+            "Query.node",
+            "Ref.compare",
+            "Comparison.commits",
+            "ComparisonCommitConnection.authorCount"
+          ]
+        ]
+      },
+      {
+        "coordinate": "CommitAuthorEmailPatternParametersInput",
+        "pathsToRoot": [
+          [
+            "Mutation.createRepositoryRuleset",
+            "CreateRepositoryRulesetInput.rules",
+            "RepositoryRuleInput.parameters",
+            "RuleParametersInput.commitAuthorEmailPattern"
+          ],
+          [
+            "Mutation.updateRepositoryRuleset",
+            "UpdateRepositoryRulesetInput.rules",
+            "RepositoryRuleInput.parameters",
+            "RuleParametersInput.commitAuthorEmailPattern"
+          ]
+        ]
+      },
+      {
+        "coordinate": "CommitComment.createdViaEmail",
+        "pathsToRoot": [
+          [
+            "Query.node",
+            "CommitComment.createdViaEmail"
+          ],
+          [
+            "Query.nodes",
+            "CommitComment.createdViaEmail"
+          ],
+          [
+            "Query.node",
+            "Reaction.reactable",
+            "CommitComment.createdViaEmail"
+          ]
+        ]
+      },
+      {
+        "coordinate": "AutoMergeRequest.authorEmail",
+        "pathsToRoot": [
+          [
+            "Query.node",
+            "PullRequest.autoMergeRequest",
+            "AutoMergeRequest.authorEmail"
+          ],
+          [
+            "Query.nodes",
+            "PullRequest.autoMergeRequest",
+            "AutoMergeRequest.authorEmail"
+          ],
+          [
+            "Query.resource",
+            "PullRequest.autoMergeRequest",
+            "AutoMergeRequest.authorEmail"
+          ]
+        ]
+      },
+      {
+        "coordinate": "GitActor.email",
+        "pathsToRoot": [
+          [
+            "Query.node",
+            "Commit.author",
+            "GitActor.email"
+          ],
+          [
+            "Query.node",
+            "Commit.committer",
+            "GitActor.email"
+          ],
+          [
+            "Query.node",
+            "Tag.tagger",
+            "GitActor.email"
+          ]
+        ]
+      },
+      {
+        "coordinate": "CommitAuthor",
+        "pathsToRoot": [
+          [
+            "Query.node",
+            "Commit.history"
+          ],
+          [
+            "Query.nodes",
+            "Commit.history"
+          ],
+          [
+            "Query.resource",
+            "Commit.history"
+          ]
+        ]
+      },
+      {
+        "coordinate": "EnterpriseServerUserAccountEmail.email",
+        "pathsToRoot": [
+          [
+            "Query.node",
+            "EnterpriseServerUserAccountEmail.email"
+          ],
+          [
+            "Query.nodes",
+            "EnterpriseServerUserAccountEmail.email"
+          ],
+          [
+            "Mutation.addComment",
+            "AddCommentPayload.subject",
+            "EnterpriseServerUserAccountEmail.email"
+          ]
+        ]
+      },
+      {
+        "coordinate": "Commit.history",
+        "pathsToRoot": [
+          [
+            "Query.node",
+            "Commit.history"
+          ],
+          [
+            "Query.nodes",
+            "Commit.history"
+          ],
+          [
+            "Query.resource",
+            "Commit.history"
+          ]
+        ]
+      },
+      {
+        "coordinate": "Repository.viewerDefaultCommitEmail",
+        "pathsToRoot": [
+          [
+            "Query.node",
+            "Repository.viewerDefaultCommitEmail"
+          ],
+          [
+            "Query.nodes",
+            "Repository.viewerDefaultCommitEmail"
+          ],
+          [
+            "Query.repository",
+            "Repository.viewerDefaultCommitEmail"
+          ]
+        ]
+      },
+      {
+        "coordinate": "Repository.viewerPossibleCommitEmails",
+        "pathsToRoot": [
+          [
+            "Query.node",
+            "Repository.viewerPossibleCommitEmails"
+          ],
+          [
+            "Query.nodes",
+            "Repository.viewerPossibleCommitEmails"
+          ],
+          [
+            "Query.repository",
+            "Repository.viewerPossibleCommitEmails"
+          ]
+        ]
+      },
+      {
+        "coordinate": "SuggestedReviewer.isAuthor",
+        "pathsToRoot": [
+          [
+            "Query.node",
+            "PullRequest.suggestedReviewers",
+            "SuggestedReviewer.isAuthor"
+          ],
+          [
+            "Query.nodes",
+            "PullRequest.suggestedReviewers",
+            "SuggestedReviewer.isAuthor"
+          ],
+          [
+            "Query.resource",
+            "PullRequest.suggestedReviewers",
+            "SuggestedReviewer.isAuthor"
+          ]
+        ]
+      },
+      {
+        "coordinate": "CommentAuthorAssociation.OWNER",
+        "pathsToRoot": [
+          [
+            "Query.node",
+            "CommitComment.authorAssociation",
+            "CommentAuthorAssociation.OWNER"
+          ],
+          [
+            "Query.node",
+            "Discussion.authorAssociation",
+            "CommentAuthorAssociation.OWNER"
+          ],
+          [
+            "Query.node",
+            "DiscussionComment.authorAssociation",
+            "CommentAuthorAssociation.OWNER"
+          ]
+        ]
+      },
+      {
+        "coordinate": "Commit.authoredByCommitter",
+        "pathsToRoot": [
+          [
+            "Query.node",
+            "Commit.authoredByCommitter"
+          ],
+          [
+            "Query.nodes",
+            "Commit.authoredByCommitter"
+          ],
+          [
+            "Query.resource",
+            "Commit.authoredByCommitter"
+          ]
+        ]
+      },
+      {
+        "coordinate": "CommentAuthorAssociation.CONTRIBUTOR",
+        "pathsToRoot": [
+          [
+            "Query.node",
+            "CommitComment.authorAssociation",
+            "CommentAuthorAssociation.CONTRIBUTOR"
+          ],
+          [
+            "Query.node",
+            "Discussion.authorAssociation",
+            "CommentAuthorAssociation.CONTRIBUTOR"
+          ],
+          [
+            "Query.node",
+            "DiscussionComment.authorAssociation",
+            "CommentAuthorAssociation.CONTRIBUTOR"
+          ]
+        ]
+      },
+      {
+        "coordinate": "CommentAuthorAssociation.MANNEQUIN",
+        "pathsToRoot": [
+          [
+            "Query.node",
+            "CommitComment.authorAssociation",
+            "CommentAuthorAssociation.MANNEQUIN"
+          ],
+          [
+            "Query.node",
+            "Discussion.authorAssociation",
+            "CommentAuthorAssociation.MANNEQUIN"
+          ],
+          [
+            "Query.node",
+            "DiscussionComment.authorAssociation",
+            "CommentAuthorAssociation.MANNEQUIN"
+          ]
+        ]
+      },
+      {
+        "coordinate": "CommentAuthorAssociation.NONE",
+        "pathsToRoot": [
+          [
+            "Query.node",
+            "CommitComment.authorAssociation",
+            "CommentAuthorAssociation.NONE"
+          ],
+          [
+            "Query.node",
+            "Discussion.authorAssociation",
+            "CommentAuthorAssociation.NONE"
+          ],
+          [
+            "Query.node",
+            "DiscussionComment.authorAssociation",
+            "CommentAuthorAssociation.NONE"
+          ]
+        ]
+      },
+      {
+        "coordinate": "CommentAuthorAssociation.COLLABORATOR",
+        "pathsToRoot": [
+          [
+            "Query.node",
+            "CommitComment.authorAssociation",
+            "CommentAuthorAssociation.COLLABORATOR"
+          ],
+          [
+            "Query.node",
+            "Discussion.authorAssociation",
+            "CommentAuthorAssociation.COLLABORATOR"
+          ],
+          [
+            "Query.node",
+            "DiscussionComment.authorAssociation",
+            "CommentAuthorAssociation.COLLABORATOR"
+          ]
+        ]
+      },
+      {
+        "coordinate": "CommentAuthorAssociation.MEMBER",
+        "pathsToRoot": [
+          [
+            "Query.node",
+            "CommitComment.authorAssociation",
+            "CommentAuthorAssociation.MEMBER"
+          ],
+          [
+            "Query.node",
+            "Discussion.authorAssociation",
+            "CommentAuthorAssociation.MEMBER"
+          ],
+          [
+            "Query.node",
+            "DiscussionComment.authorAssociation",
+            "CommentAuthorAssociation.MEMBER"
+          ]
+        ]
+      },
+      {
+        "coordinate": "CommentAuthorAssociation.FIRST_TIMER",
+        "pathsToRoot": [
+          [
+            "Query.node",
+            "CommitComment.authorAssociation",
+            "CommentAuthorAssociation.FIRST_TIMER"
+          ],
+          [
+            "Query.node",
+            "Discussion.authorAssociation",
+            "CommentAuthorAssociation.FIRST_TIMER"
+          ],
+          [
+            "Query.node",
+            "DiscussionComment.authorAssociation",
+            "CommentAuthorAssociation.FIRST_TIMER"
+          ]
+        ]
+      },
+      {
+        "coordinate": "EnterpriseServerUserAccountEmailOrderField.EMAIL",
+        "pathsToRoot": [
+          [
+            "Query.node",
+            "EnterpriseServerUserAccount.emails",
+            "EnterpriseServerUserAccountEmailOrder.field",
+            "EnterpriseServerUserAccountEmailOrderField.EMAIL"
+          ],
+          [
+            "Query.nodes",
+            "EnterpriseServerUserAccount.emails",
+            "EnterpriseServerUserAccountEmailOrder.field",
+            "EnterpriseServerUserAccountEmailOrderField.EMAIL"
+          ],
+          [
+            "Query.node",
+            "EnterpriseServerUserAccountEmail.userAccount",
+            "EnterpriseServerUserAccount.emails",
+            "EnterpriseServerUserAccountEmailOrder.field",
+            "EnterpriseServerUserAccountEmailOrderField.EMAIL"
+          ]
+        ]
+      },
+      {
+        "coordinate": "EnterpriseServerUserAccountEmail.isPrimary",
+        "pathsToRoot": [
+          [
+            "Query.node",
+            "EnterpriseServerUserAccountEmail.isPrimary"
+          ],
+          [
+            "Query.nodes",
+            "EnterpriseServerUserAccountEmail.isPrimary"
+          ],
+          [
+            "Mutation.addComment",
+            "AddCommentPayload.subject",
+            "EnterpriseServerUserAccountEmail.isPrimary"
+          ]
+        ]
+      },
+      {
+        "coordinate": "CommentAuthorAssociation.FIRST_TIME_CONTRIBUTOR",
+        "pathsToRoot": [
+          [
+            "Query.node",
+            "CommitComment.authorAssociation",
+            "CommentAuthorAssociation.FIRST_TIME_CONTRIBUTOR"
+          ],
+          [
+            "Query.node",
+            "Discussion.authorAssociation",
+            "CommentAuthorAssociation.FIRST_TIME_CONTRIBUTOR"
+          ],
+          [
+            "Query.node",
+            "DiscussionComment.authorAssociation",
+            "CommentAuthorAssociation.FIRST_TIME_CONTRIBUTOR"
+          ]
+        ]
+      },
+      {
+        "coordinate": "SuggestedReviewerActor.isAuthor",
+        "pathsToRoot": [
+          [
+            "Query.node",
+            "PullRequest.suggestedReviewerActors",
+            "SuggestedReviewerActorConnection.nodes",
+            "SuggestedReviewerActor.isAuthor"
+          ],
+          [
+            "Query.nodes",
+            "PullRequest.suggestedReviewerActors",
+            "SuggestedReviewerActorConnection.nodes",
+            "SuggestedReviewerActor.isAuthor"
+          ],
+          [
+            "Query.resource",
+            "PullRequest.suggestedReviewerActors",
+            "SuggestedReviewerActorConnection.nodes",
+            "SuggestedReviewerActor.isAuthor"
+          ]
+        ]
+      },
+      {
+        "coordinate": "EnterpriseServerUserAccountEmail.id",
+        "pathsToRoot": [
+          [
+            "Query.node",
+            "EnterpriseServerUserAccountEmail.id"
+          ],
+          [
+            "Query.nodes",
+            "EnterpriseServerUserAccountEmail.id"
+          ],
+          [
+            "Mutation.addComment",
+            "AddCommentPayload.subject",
+            "EnterpriseServerUserAccountEmail.id"
+          ]
+        ]
+      },
+      {
+        "coordinate": "EnterpriseServerUserAccountEmail.userAccount",
+        "pathsToRoot": [
+          [
+            "Query.node",
+            "EnterpriseServerUserAccountEmail.userAccount"
+          ],
+          [
+            "Query.nodes",
+            "EnterpriseServerUserAccountEmail.userAccount"
+          ],
+          [
+            "Mutation.addComment",
+            "AddCommentPayload.subject",
+            "EnterpriseServerUserAccountEmail.userAccount"
+          ]
+        ]
+      },
+      {
+        "coordinate": "CommitComment.commit",
+        "pathsToRoot": [
+          [
+            "Query.node",
+            "CommitComment.commit"
+          ],
+          [
+            "Query.nodes",
+            "CommitComment.commit"
+          ],
+          [
+            "Query.node",
+            "Reaction.reactable",
+            "CommitComment.commit"
+          ]
+        ]
+      },
+      {
+        "coordinate": "Commit.commitUrl",
+        "pathsToRoot": [
+          [
+            "Query.node",
+            "Commit.commitUrl"
+          ],
+          [
+            "Query.nodes",
+            "Commit.commitUrl"
+          ],
+          [
+            "Query.resource",
+            "Commit.commitUrl"
+          ]
+        ]
+      },
+      {
+        "coordinate": "UserEmailMetadata.type",
+        "pathsToRoot": [
+          [
+            "Query.node",
+            "ExternalIdentity.samlIdentity",
+            "ExternalIdentitySamlAttributes.emails",
+            "UserEmailMetadata.type"
+          ],
+          [
+            "Query.node",
+            "ExternalIdentity.scimIdentity",
+            "ExternalIdentityScimAttributes.emails",
+            "UserEmailMetadata.type"
+          ],
+          [
+            "Query.nodes",
+            "ExternalIdentity.samlIdentity",
+            "ExternalIdentitySamlAttributes.emails",
+            "UserEmailMetadata.type"
+          ]
+        ]
+      },
+      {
+        "coordinate": "UserEmailMetadata.value",
+        "pathsToRoot": [
+          [
+            "Query.node",
+            "ExternalIdentity.samlIdentity",
+            "ExternalIdentitySamlAttributes.emails",
+            "UserEmailMetadata.value"
+          ],
+          [
+            "Query.node",
+            "ExternalIdentity.scimIdentity",
+            "ExternalIdentityScimAttributes.emails",
+            "UserEmailMetadata.value"
+          ],
+          [
+            "Query.nodes",
+            "ExternalIdentity.samlIdentity",
+            "ExternalIdentitySamlAttributes.emails",
+            "UserEmailMetadata.value"
+          ]
+        ]
+      }
+    ]
+  }
+}

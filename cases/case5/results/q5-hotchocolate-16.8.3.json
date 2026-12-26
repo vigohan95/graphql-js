@@ -1,0 +1,1031 @@
+{
+  "data": {
+    "__search": [
+      {
+        "coordinate": "Repository.discussionCategory",
+        "pathsToRoot": [
+          [
+            "Query.repository",
+            "Repository.discussionCategory"
+          ],
+          [
+            "Mutation.accessUserNamespaceRepository",
+            "AccessUserNamespaceRepositoryPayload.repository",
+            "Repository.discussionCategory"
+          ],
+          [
+            "Mutation.archiveRepository",
+            "ArchiveRepositoryPayload.repository",
+            "Repository.discussionCategory"
+          ],
+          [
+            "Mutation.cloneTemplateRepository",
+            "CloneTemplateRepositoryPayload.repository",
+            "Repository.discussionCategory"
+          ],
+          [
+            "Mutation.createRepository",
+            "CreateRepositoryPayload.repository",
+            "Repository.discussionCategory"
+          ]
+        ]
+      },
+      {
+        "coordinate": "DiscussionCategoryConnection",
+        "pathsToRoot": [
+          [
+            "Query.repository",
+            "Repository.discussionCategories"
+          ],
+          [
+            "Mutation.accessUserNamespaceRepository",
+            "AccessUserNamespaceRepositoryPayload.repository",
+            "Repository.discussionCategories"
+          ],
+          [
+            "Mutation.archiveRepository",
+            "ArchiveRepositoryPayload.repository",
+            "Repository.discussionCategories"
+          ],
+          [
+            "Mutation.cloneTemplateRepository",
+            "CloneTemplateRepositoryPayload.repository",
+            "Repository.discussionCategories"
+          ],
+          [
+            "Mutation.createRepository",
+            "CreateRepositoryPayload.repository",
+            "Repository.discussionCategories"
+          ]
+        ]
+      },
+      {
+        "coordinate": "Discussion.category",
+        "pathsToRoot": [
+          [
+            "Mutation.closeDiscussion",
+            "CloseDiscussionPayload.discussion",
+            "Discussion.category"
+          ],
+          [
+            "Mutation.createDiscussion",
+            "CreateDiscussionPayload.discussion",
+            "Discussion.category"
+          ],
+          [
+            "Mutation.deleteDiscussion",
+            "DeleteDiscussionPayload.discussion",
+            "Discussion.category"
+          ],
+          [
+            "Mutation.markDiscussionCommentAsAnswer",
+            "MarkDiscussionCommentAsAnswerPayload.discussion",
+            "Discussion.category"
+          ],
+          [
+            "Mutation.reopenDiscussion",
+            "ReopenDiscussionPayload.discussion",
+            "Discussion.category"
+          ]
+        ]
+      },
+      {
+        "coordinate": "DiscussionCategory",
+        "pathsToRoot": [
+          [
+            "Query.node"
+          ],
+          [
+            "Query.nodes"
+          ],
+          [
+            "Query.repository",
+            "Repository.discussionCategory"
+          ],
+          [
+            "Mutation.closeDiscussion",
+            "CloseDiscussionPayload.discussion",
+            "Discussion.category"
+          ],
+          [
+            "Mutation.createDiscussion",
+            "CreateDiscussionPayload.discussion",
+            "Discussion.category"
+          ]
+        ]
+      },
+      {
+        "coordinate": "CreateDiscussionInput.categoryId",
+        "pathsToRoot": []
+      },
+      {
+        "coordinate": "UpdateDiscussionInput.categoryId",
+        "pathsToRoot": []
+      },
+      {
+        "coordinate": "DiscussionCategoryEdge",
+        "pathsToRoot": [
+          [
+            "Query.repository",
+            "Repository.discussionCategories",
+            "DiscussionCategoryConnection.edges"
+          ],
+          [
+            "Mutation.accessUserNamespaceRepository",
+            "AccessUserNamespaceRepositoryPayload.repository",
+            "Repository.discussionCategories",
+            "DiscussionCategoryConnection.edges"
+          ],
+          [
+            "Mutation.archiveRepository",
+            "ArchiveRepositoryPayload.repository",
+            "Repository.discussionCategories",
+            "DiscussionCategoryConnection.edges"
+          ],
+          [
+            "Mutation.cloneTemplateRepository",
+            "CloneTemplateRepositoryPayload.repository",
+            "Repository.discussionCategories",
+            "DiscussionCategoryConnection.edges"
+          ],
+          [
+            "Mutation.createRepository",
+            "CreateRepositoryPayload.repository",
+            "Repository.discussionCategories",
+            "DiscussionCategoryConnection.edges"
+          ]
+        ]
+      },
+      {
+        "coordinate": "DiscussionCategory.id",
+        "pathsToRoot": [
+          [
+            "Query.node",
+            "DiscussionCategory.id"
+          ],
+          [
+            "Query.nodes",
+            "DiscussionCategory.id"
+          ],
+          [
+            "Query.repository",
+            "Repository.discussionCategory",
+            "DiscussionCategory.id"
+          ],
+          [
+            "Mutation.closeDiscussion",
+            "CloseDiscussionPayload.discussion",
+            "Discussion.category",
+            "DiscussionCategory.id"
+          ],
+          [
+            "Mutation.createDiscussion",
+            "CreateDiscussionPayload.discussion",
+            "Discussion.category",
+            "DiscussionCategory.id"
+          ]
+        ]
+      },
+      {
+        "coordinate": "Mutation.markDiscussionCommentAsAnswer",
+        "pathsToRoot": [
+          [
+            "Mutation.markDiscussionCommentAsAnswer"
+          ]
+        ]
+      },
+      {
+        "coordinate": "Mutation.unmarkDiscussionCommentAsAnswer",
+        "pathsToRoot": [
+          [
+            "Mutation.unmarkDiscussionCommentAsAnswer"
+          ]
+        ]
+      },
+      {
+        "coordinate": "MarketplaceCategory",
+        "pathsToRoot": [
+          [
+            "Query.marketplaceCategories"
+          ],
+          [
+            "Query.marketplaceCategory"
+          ],
+          [
+            "Query.node"
+          ],
+          [
+            "Query.nodes"
+          ],
+          [
+            "Query.marketplaceListing",
+            "MarketplaceListing.primaryCategory"
+          ]
+        ]
+      },
+      {
+        "coordinate": "ContentWarning.category",
+        "pathsToRoot": [
+          [
+            "Query.repository",
+            "Repository.viewerContentWarning",
+            "ContentWarning.category"
+          ],
+          [
+            "Mutation.accessUserNamespaceRepository",
+            "AccessUserNamespaceRepositoryPayload.repository",
+            "Repository.viewerContentWarning",
+            "ContentWarning.category"
+          ],
+          [
+            "Mutation.archiveRepository",
+            "ArchiveRepositoryPayload.repository",
+            "Repository.viewerContentWarning",
+            "ContentWarning.category"
+          ],
+          [
+            "Mutation.cloneTemplateRepository",
+            "CloneTemplateRepositoryPayload.repository",
+            "Repository.viewerContentWarning",
+            "ContentWarning.category"
+          ],
+          [
+            "Mutation.createRepository",
+            "CreateRepositoryPayload.repository",
+            "Repository.viewerContentWarning",
+            "ContentWarning.category"
+          ]
+        ]
+      },
+      {
+        "coordinate": "MarketplaceListing.secondaryCategory",
+        "pathsToRoot": [
+          [
+            "Query.marketplaceListing",
+            "MarketplaceListing.secondaryCategory"
+          ],
+          [
+            "Query.node",
+            "MarketplaceListing.secondaryCategory"
+          ],
+          [
+            "Query.nodes",
+            "MarketplaceListing.secondaryCategory"
+          ],
+          [
+            "Query.marketplaceListings",
+            "MarketplaceListingConnection.nodes",
+            "MarketplaceListing.secondaryCategory"
+          ],
+          [
+            "Mutation.addComment",
+            "AddCommentPayload.subject",
+            "MarketplaceListing.secondaryCategory"
+          ]
+        ]
+      },
+      {
+        "coordinate": "ContentWarning.subCategory",
+        "pathsToRoot": [
+          [
+            "Query.repository",
+            "Repository.viewerContentWarning",
+            "ContentWarning.subCategory"
+          ],
+          [
+            "Mutation.accessUserNamespaceRepository",
+            "AccessUserNamespaceRepositoryPayload.repository",
+            "Repository.viewerContentWarning",
+            "ContentWarning.subCategory"
+          ],
+          [
+            "Mutation.archiveRepository",
+            "ArchiveRepositoryPayload.repository",
+            "Repository.viewerContentWarning",
+            "ContentWarning.subCategory"
+          ],
+          [
+            "Mutation.cloneTemplateRepository",
+            "CloneTemplateRepositoryPayload.repository",
+            "Repository.viewerContentWarning",
+            "ContentWarning.subCategory"
+          ],
+          [
+            "Mutation.createRepository",
+            "CreateRepositoryPayload.repository",
+            "Repository.viewerContentWarning",
+            "ContentWarning.subCategory"
+          ]
+        ]
+      },
+      {
+        "coordinate": "MarketplaceListing.primaryCategory",
+        "pathsToRoot": [
+          [
+            "Query.marketplaceListing",
+            "MarketplaceListing.primaryCategory"
+          ],
+          [
+            "Query.node",
+            "MarketplaceListing.primaryCategory"
+          ],
+          [
+            "Query.nodes",
+            "MarketplaceListing.primaryCategory"
+          ],
+          [
+            "Query.marketplaceListings",
+            "MarketplaceListingConnection.nodes",
+            "MarketplaceListing.primaryCategory"
+          ],
+          [
+            "Mutation.addComment",
+            "AddCommentPayload.subject",
+            "MarketplaceListing.primaryCategory"
+          ]
+        ]
+      },
+      {
+        "coordinate": "Query.marketplaceCategory",
+        "pathsToRoot": [
+          [
+            "Query.marketplaceCategory"
+          ]
+        ]
+      },
+      {
+        "coordinate": "MarketplaceCategory.description",
+        "pathsToRoot": [
+          [
+            "Query.marketplaceCategories",
+            "MarketplaceCategory.description"
+          ],
+          [
+            "Query.marketplaceCategory",
+            "MarketplaceCategory.description"
+          ],
+          [
+            "Query.node",
+            "MarketplaceCategory.description"
+          ],
+          [
+            "Query.nodes",
+            "MarketplaceCategory.description"
+          ],
+          [
+            "Query.marketplaceListing",
+            "MarketplaceListing.primaryCategory",
+            "MarketplaceCategory.description"
+          ]
+        ]
+      },
+      {
+        "coordinate": "MarketplaceCategory.name",
+        "pathsToRoot": [
+          [
+            "Query.marketplaceCategories",
+            "MarketplaceCategory.name"
+          ],
+          [
+            "Query.marketplaceCategory",
+            "MarketplaceCategory.name"
+          ],
+          [
+            "Query.node",
+            "MarketplaceCategory.name"
+          ],
+          [
+            "Query.nodes",
+            "MarketplaceCategory.name"
+          ],
+          [
+            "Query.marketplaceListing",
+            "MarketplaceListing.primaryCategory",
+            "MarketplaceCategory.name"
+          ]
+        ]
+      },
+      {
+        "coordinate": "ContentWarning.customSubCategory",
+        "pathsToRoot": [
+          [
+            "Query.repository",
+            "Repository.viewerContentWarning",
+            "ContentWarning.customSubCategory"
+          ],
+          [
+            "Mutation.accessUserNamespaceRepository",
+            "AccessUserNamespaceRepositoryPayload.repository",
+            "Repository.viewerContentWarning",
+            "ContentWarning.customSubCategory"
+          ],
+          [
+            "Mutation.archiveRepository",
+            "ArchiveRepositoryPayload.repository",
+            "Repository.viewerContentWarning",
+            "ContentWarning.customSubCategory"
+          ],
+          [
+            "Mutation.cloneTemplateRepository",
+            "CloneTemplateRepositoryPayload.repository",
+            "Repository.viewerContentWarning",
+            "ContentWarning.customSubCategory"
+          ],
+          [
+            "Mutation.createRepository",
+            "CreateRepositoryPayload.repository",
+            "Repository.viewerContentWarning",
+            "ContentWarning.customSubCategory"
+          ]
+        ]
+      },
+      {
+        "coordinate": "DiscussionCategory.description",
+        "pathsToRoot": [
+          [
+            "Query.node",
+            "DiscussionCategory.description"
+          ],
+          [
+            "Query.nodes",
+            "DiscussionCategory.description"
+          ],
+          [
+            "Query.repository",
+            "Repository.discussionCategory",
+            "DiscussionCategory.description"
+          ],
+          [
+            "Mutation.closeDiscussion",
+            "CloseDiscussionPayload.discussion",
+            "Discussion.category",
+            "DiscussionCategory.description"
+          ],
+          [
+            "Mutation.createDiscussion",
+            "CreateDiscussionPayload.discussion",
+            "Discussion.category",
+            "DiscussionCategory.description"
+          ]
+        ]
+      },
+      {
+        "coordinate": "Mutation.updateDiscussion",
+        "pathsToRoot": [
+          [
+            "Mutation.updateDiscussion"
+          ]
+        ]
+      },
+      {
+        "coordinate": "Discussion",
+        "pathsToRoot": [
+          [
+            "Mutation.closeDiscussion",
+            "CloseDiscussionPayload.discussion"
+          ],
+          [
+            "Mutation.createDiscussion",
+            "CreateDiscussionPayload.discussion"
+          ],
+          [
+            "Mutation.deleteDiscussion",
+            "DeleteDiscussionPayload.discussion"
+          ],
+          [
+            "Mutation.markDiscussionCommentAsAnswer",
+            "MarkDiscussionCommentAsAnswerPayload.discussion"
+          ],
+          [
+            "Mutation.reopenDiscussion",
+            "ReopenDiscussionPayload.discussion"
+          ]
+        ]
+      },
+      {
+        "coordinate": "Mutation.reopenDiscussion",
+        "pathsToRoot": [
+          [
+            "Mutation.reopenDiscussion"
+          ]
+        ]
+      },
+      {
+        "coordinate": "Mutation.closeDiscussion",
+        "pathsToRoot": [
+          [
+            "Mutation.closeDiscussion"
+          ]
+        ]
+      },
+      {
+        "coordinate": "UpdateDiscussionPayload.discussion",
+        "pathsToRoot": [
+          [
+            "Mutation.updateDiscussion",
+            "UpdateDiscussionPayload.discussion"
+          ]
+        ]
+      },
+      {
+        "coordinate": "Mutation.createDiscussion",
+        "pathsToRoot": [
+          [
+            "Mutation.createDiscussion"
+          ]
+        ]
+      },
+      {
+        "coordinate": "DiscussionCategory.isAnswerable",
+        "pathsToRoot": [
+          [
+            "Query.node",
+            "DiscussionCategory.isAnswerable"
+          ],
+          [
+            "Query.nodes",
+            "DiscussionCategory.isAnswerable"
+          ],
+          [
+            "Query.repository",
+            "Repository.discussionCategory",
+            "DiscussionCategory.isAnswerable"
+          ],
+          [
+            "Mutation.closeDiscussion",
+            "CloseDiscussionPayload.discussion",
+            "Discussion.category",
+            "DiscussionCategory.isAnswerable"
+          ],
+          [
+            "Mutation.createDiscussion",
+            "CreateDiscussionPayload.discussion",
+            "Discussion.category",
+            "DiscussionCategory.isAnswerable"
+          ]
+        ]
+      },
+      {
+        "coordinate": "DiscussionCategory.emoji",
+        "pathsToRoot": [
+          [
+            "Query.node",
+            "DiscussionCategory.emoji"
+          ],
+          [
+            "Query.nodes",
+            "DiscussionCategory.emoji"
+          ],
+          [
+            "Query.repository",
+            "Repository.discussionCategory",
+            "DiscussionCategory.emoji"
+          ],
+          [
+            "Mutation.closeDiscussion",
+            "CloseDiscussionPayload.discussion",
+            "Discussion.category",
+            "DiscussionCategory.emoji"
+          ],
+          [
+            "Mutation.createDiscussion",
+            "CreateDiscussionPayload.discussion",
+            "Discussion.category",
+            "DiscussionCategory.emoji"
+          ]
+        ]
+      },
+      {
+        "coordinate": "DiscussionCategory.slug",
+        "pathsToRoot": [
+          [
+            "Query.node",
+            "DiscussionCategory.slug"
+          ],
+          [
+            "Query.nodes",
+            "DiscussionCategory.slug"
+          ],
+          [
+            "Query.repository",
+            "Repository.discussionCategory",
+            "DiscussionCategory.slug"
+          ],
+          [
+            "Mutation.closeDiscussion",
+            "CloseDiscussionPayload.discussion",
+            "Discussion.category",
+            "DiscussionCategory.slug"
+          ],
+          [
+            "Mutation.createDiscussion",
+            "CreateDiscussionPayload.discussion",
+            "Discussion.category",
+            "DiscussionCategory.slug"
+          ]
+        ]
+      },
+      {
+        "coordinate": "DiscussionCategory.name",
+        "pathsToRoot": [
+          [
+            "Query.node",
+            "DiscussionCategory.name"
+          ],
+          [
+            "Query.nodes",
+            "DiscussionCategory.name"
+          ],
+          [
+            "Query.repository",
+            "Repository.discussionCategory",
+            "DiscussionCategory.name"
+          ],
+          [
+            "Mutation.closeDiscussion",
+            "CloseDiscussionPayload.discussion",
+            "Discussion.category",
+            "DiscussionCategory.name"
+          ],
+          [
+            "Mutation.createDiscussion",
+            "CreateDiscussionPayload.discussion",
+            "Discussion.category",
+            "DiscussionCategory.name"
+          ]
+        ]
+      },
+      {
+        "coordinate": "DiscussionComment",
+        "pathsToRoot": [
+          [
+            "Query.node"
+          ],
+          [
+            "Query.nodes"
+          ],
+          [
+            "Mutation.addDiscussionComment",
+            "AddDiscussionCommentPayload.comment"
+          ],
+          [
+            "Mutation.deleteDiscussionComment",
+            "DeleteDiscussionCommentPayload.comment"
+          ],
+          [
+            "Mutation.updateDiscussionComment",
+            "UpdateDiscussionCommentPayload.comment"
+          ]
+        ]
+      },
+      {
+        "coordinate": "DiscussionPoll",
+        "pathsToRoot": [
+          [
+            "Query.node"
+          ],
+          [
+            "Query.nodes"
+          ],
+          [
+            "Mutation.closeDiscussion",
+            "CloseDiscussionPayload.discussion",
+            "Discussion.poll"
+          ],
+          [
+            "Mutation.createDiscussion",
+            "CreateDiscussionPayload.discussion",
+            "Discussion.poll"
+          ],
+          [
+            "Mutation.deleteDiscussion",
+            "DeleteDiscussionPayload.discussion",
+            "Discussion.poll"
+          ]
+        ]
+      },
+      {
+        "coordinate": "PinnedDiscussion.discussion",
+        "pathsToRoot": [
+          [
+            "Query.node",
+            "PinnedDiscussion.discussion"
+          ],
+          [
+            "Query.nodes",
+            "PinnedDiscussion.discussion"
+          ],
+          [
+            "Mutation.addComment",
+            "AddCommentPayload.subject",
+            "PinnedDiscussion.discussion"
+          ],
+          [
+            "Query.repository",
+            "Repository.pinnedDiscussions",
+            "PinnedDiscussionConnection.nodes",
+            "PinnedDiscussion.discussion"
+          ],
+          [
+            "Mutation.accessUserNamespaceRepository",
+            "AccessUserNamespaceRepositoryPayload.repository",
+            "Repository.pinnedDiscussions",
+            "PinnedDiscussionConnection.nodes",
+            "PinnedDiscussion.discussion"
+          ]
+        ]
+      },
+      {
+        "coordinate": "ReopenDiscussionPayload.discussion",
+        "pathsToRoot": [
+          [
+            "Mutation.reopenDiscussion",
+            "ReopenDiscussionPayload.discussion"
+          ]
+        ]
+      },
+      {
+        "coordinate": "CloseDiscussionPayload.discussion",
+        "pathsToRoot": [
+          [
+            "Mutation.closeDiscussion",
+            "CloseDiscussionPayload.discussion"
+          ]
+        ]
+      },
+      {
+        "coordinate": "PinnedDiscussion",
+        "pathsToRoot": [
+          [
+            "Query.node"
+          ],
+          [
+            "Query.nodes"
+          ],
+          [
+            "Mutation.addComment",
+            "AddCommentPayload.subject"
+          ],
+          [
+            "Query.repository",
+            "Repository.pinnedDiscussions",
+            "PinnedDiscussionConnection.nodes"
+          ],
+          [
+            "Mutation.accessUserNamespaceRepository",
+            "AccessUserNamespaceRepositoryPayload.repository",
+            "Repository.pinnedDiscussions",
+            "PinnedDiscussionConnection.nodes"
+          ]
+        ]
+      },
+      {
+        "coordinate": "DiscussionConnection",
+        "pathsToRoot": [
+          [
+            "Query.organization",
+            "Organization.repositoryDiscussions"
+          ],
+          [
+            "Query.repository",
+            "Repository.discussions"
+          ],
+          [
+            "Query.user",
+            "User.repositoryDiscussions"
+          ],
+          [
+            "Query.viewer",
+            "User.repositoryDiscussions"
+          ],
+          [
+            "Mutation.createAttributionInvitation",
+            "CreateAttributionInvitationPayload.owner",
+            "Organization.repositoryDiscussions"
+          ]
+        ]
+      },
+      {
+        "coordinate": "DiscussionState",
+        "pathsToRoot": []
+      },
+      {
+        "coordinate": "UnmarkDiscussionCommentAsAnswerPayload.discussion",
+        "pathsToRoot": [
+          [
+            "Mutation.unmarkDiscussionCommentAsAnswer",
+            "UnmarkDiscussionCommentAsAnswerPayload.discussion"
+          ]
+        ]
+      },
+      {
+        "coordinate": "CreateDiscussionPayload.discussion",
+        "pathsToRoot": [
+          [
+            "Mutation.createDiscussion",
+            "CreateDiscussionPayload.discussion"
+          ]
+        ]
+      },
+      {
+        "coordinate": "DeleteDiscussionPayload.discussion",
+        "pathsToRoot": [
+          [
+            "Mutation.deleteDiscussion",
+            "DeleteDiscussionPayload.discussion"
+          ]
+        ]
+      },
+      {
+        "coordinate": "MarketplaceCategory.url",
+        "pathsToRoot": [
+          [
+            "Query.marketplaceCategories",
+            "MarketplaceCategory.url"
+          ],
+          [
+            "Query.marketplaceCategory",
+            "MarketplaceCategory.url"
+          ],
+          [
+            "Query.node",
+            "MarketplaceCategory.url"
+          ],
+          [
+            "Query.nodes",
+            "MarketplaceCategory.url"
+          ],
+          [
+            "Query.marketplaceListing",
+            "MarketplaceListing.primaryCategory",
+            "MarketplaceCategory.url"
+          ]
+        ]
+      },
+      {
+        "coordinate": "DiscussionCategory.emojiHTML",
+        "pathsToRoot": [
+          [
+            "Query.node",
+            "DiscussionCategory.emojiHTML"
+          ],
+          [
+            "Query.nodes",
+            "DiscussionCategory.emojiHTML"
+          ],
+          [
+            "Query.repository",
+            "Repository.discussionCategory",
+            "DiscussionCategory.emojiHTML"
+          ],
+          [
+            "Mutation.closeDiscussion",
+            "CloseDiscussionPayload.discussion",
+            "Discussion.category",
+            "DiscussionCategory.emojiHTML"
+          ],
+          [
+            "Mutation.createDiscussion",
+            "CreateDiscussionPayload.discussion",
+            "Discussion.category",
+            "DiscussionCategory.emojiHTML"
+          ]
+        ]
+      },
+      {
+        "coordinate": "DiscussionComment.discussion",
+        "pathsToRoot": [
+          [
+            "Query.node",
+            "DiscussionComment.discussion"
+          ],
+          [
+            "Query.nodes",
+            "DiscussionComment.discussion"
+          ],
+          [
+            "Mutation.addDiscussionComment",
+            "AddDiscussionCommentPayload.comment",
+            "DiscussionComment.discussion"
+          ],
+          [
+            "Mutation.deleteDiscussionComment",
+            "DeleteDiscussionCommentPayload.comment",
+            "DiscussionComment.discussion"
+          ],
+          [
+            "Mutation.updateDiscussionComment",
+            "UpdateDiscussionCommentPayload.comment",
+            "DiscussionComment.discussion"
+          ]
+        ]
+      },
+      {
+        "coordinate": "DiscussionPollOption",
+        "pathsToRoot": [
+          [
+            "Query.node"
+          ],
+          [
+            "Query.nodes"
+          ],
+          [
+            "Mutation.addDiscussionPollVote",
+            "AddDiscussionPollVotePayload.pollOption"
+          ],
+          [
+            "Mutation.addComment",
+            "AddCommentPayload.subject"
+          ],
+          [
+            "Mutation.closeDiscussion",
+            "CloseDiscussionPayload.discussion",
+            "Discussion.poll",
+            "DiscussionPoll.options",
+            "DiscussionPollOptionConnection.nodes"
+          ]
+        ]
+      },
+      {
+        "coordinate": "MarkDiscussionCommentAsAnswerPayload.discussion",
+        "pathsToRoot": [
+          [
+            "Mutation.markDiscussionCommentAsAnswer",
+            "MarkDiscussionCommentAsAnswerPayload.discussion"
+          ]
+        ]
+      },
+      {
+        "coordinate": "DiscussionPoll.discussion",
+        "pathsToRoot": [
+          [
+            "Query.node",
+            "DiscussionPoll.discussion"
+          ],
+          [
+            "Query.nodes",
+            "DiscussionPoll.discussion"
+          ],
+          [
+            "Mutation.closeDiscussion",
+            "CloseDiscussionPayload.discussion",
+            "Discussion.poll",
+            "DiscussionPoll.discussion"
+          ],
+          [
+            "Mutation.createDiscussion",
+            "CreateDiscussionPayload.discussion",
+            "Discussion.poll",
+            "DiscussionPoll.discussion"
+          ],
+          [
+            "Mutation.deleteDiscussion",
+            "DeleteDiscussionPayload.discussion",
+            "Discussion.poll",
+            "DiscussionPoll.discussion"
+          ]
+        ]
+      },
+      {
+        "coordinate": "User.repositoryDiscussionComments",
+        "pathsToRoot": [
+          [
+            "Query.user",
+            "User.repositoryDiscussionComments"
+          ],
+          [
+            "Query.viewer",
+            "User.repositoryDiscussionComments"
+          ],
+          [
+            "Mutation.addEnterpriseOrganizationMember",
+            "AddEnterpriseOrganizationMemberPayload.users",
+            "User.repositoryDiscussionComments"
+          ],
+          [
+            "Mutation.createUserList",
+            "CreateUserListPayload.viewer",
+            "User.repositoryDiscussionComments"
+          ],
+          [
+            "Mutation.deleteUserList",
+            "DeleteUserListPayload.user",
+            "User.repositoryDiscussionComments"
+          ]
+        ]
+      },
+      {
+        "coordinate": "CloseDiscussionInput.discussionId",
+        "pathsToRoot": []
+      },
+      {
+        "coordinate": "CloseDiscussionPayload",
+        "pathsToRoot": [
+          [
+            "Mutation.closeDiscussion"
+          ]
+        ]
+      }
+    ]
+  }
+}

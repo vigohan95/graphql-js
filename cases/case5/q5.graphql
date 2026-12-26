@@ -1,0 +1,6 @@
+{
+  __search(query: "discussion category", first: 50) {
+    coordinate
+    pathsToRoot
+  }
+}

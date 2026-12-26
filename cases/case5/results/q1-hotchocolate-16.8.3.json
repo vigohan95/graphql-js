@@ -1,0 +1,757 @@
+{
+  "data": {
+    "__search": [
+      {
+        "coordinate": "PullRequestReview.comments",
+        "pathsToRoot": [
+          [
+            "Mutation.addPullRequestReview",
+            "AddPullRequestReviewPayload.pullRequestReview",
+            "PullRequestReview.comments"
+          ],
+          [
+            "Mutation.deletePullRequestReviewComment",
+            "DeletePullRequestReviewCommentPayload.pullRequestReview",
+            "PullRequestReview.comments"
+          ],
+          [
+            "Mutation.deletePullRequestReview",
+            "DeletePullRequestReviewPayload.pullRequestReview",
+            "PullRequestReview.comments"
+          ],
+          [
+            "Mutation.dismissPullRequestReview",
+            "DismissPullRequestReviewPayload.pullRequestReview",
+            "PullRequestReview.comments"
+          ],
+          [
+            "Mutation.submitPullRequestReview",
+            "SubmitPullRequestReviewPayload.pullRequestReview",
+            "PullRequestReview.comments"
+          ]
+        ]
+      },
+      {
+        "coordinate": "PullRequestTimelineItemsItemType.PULL_REQUEST_REVIEW_THREAD",
+        "pathsToRoot": []
+      },
+      {
+        "coordinate": "PullRequestReviewThread",
+        "pathsToRoot": [
+          [
+            "Query.node"
+          ],
+          [
+            "Query.nodes"
+          ],
+          [
+            "Mutation.addPullRequestReviewThread",
+            "AddPullRequestReviewThreadPayload.thread"
+          ],
+          [
+            "Mutation.resolveReviewThread",
+            "ResolveReviewThreadPayload.thread"
+          ],
+          [
+            "Mutation.unresolveReviewThread",
+            "UnresolveReviewThreadPayload.thread"
+          ]
+        ]
+      },
+      {
+        "coordinate": "SubmitPullRequestReviewPayload.pullRequestReview",
+        "pathsToRoot": [
+          [
+            "Mutation.submitPullRequestReview",
+            "SubmitPullRequestReviewPayload.pullRequestReview"
+          ]
+        ]
+      },
+      {
+        "coordinate": "Mutation.deletePullRequestReview",
+        "pathsToRoot": [
+          [
+            "Mutation.deletePullRequestReview"
+          ]
+        ]
+      },
+      {
+        "coordinate": "UpdatePullRequestReviewPayload.pullRequestReview",
+        "pathsToRoot": [
+          [
+            "Mutation.updatePullRequestReview",
+            "UpdatePullRequestReviewPayload.pullRequestReview"
+          ]
+        ]
+      },
+      {
+        "coordinate": "DismissPullRequestReviewPayload.pullRequestReview",
+        "pathsToRoot": [
+          [
+            "Mutation.dismissPullRequestReview",
+            "DismissPullRequestReviewPayload.pullRequestReview"
+          ]
+        ]
+      },
+      {
+        "coordinate": "DeletePullRequestReviewPayload.pullRequestReview",
+        "pathsToRoot": [
+          [
+            "Mutation.deletePullRequestReview",
+            "DeletePullRequestReviewPayload.pullRequestReview"
+          ]
+        ]
+      },
+      {
+        "coordinate": "SuggestedReviewer",
+        "pathsToRoot": [
+          [
+            "Mutation.archivePullRequest",
+            "ArchivePullRequestPayload.pullRequest",
+            "PullRequest.suggestedReviewers"
+          ],
+          [
+            "Mutation.closePullRequest",
+            "ClosePullRequestPayload.pullRequest",
+            "PullRequest.suggestedReviewers"
+          ],
+          [
+            "Mutation.convertPullRequestToDraft",
+            "ConvertPullRequestToDraftPayload.pullRequest",
+            "PullRequest.suggestedReviewers"
+          ],
+          [
+            "Mutation.createPullRequest",
+            "CreatePullRequestPayload.pullRequest",
+            "PullRequest.suggestedReviewers"
+          ],
+          [
+            "Mutation.disablePullRequestAutoMerge",
+            "DisablePullRequestAutoMergePayload.pullRequest",
+            "PullRequest.suggestedReviewers"
+          ]
+        ]
+      },
+      {
+        "coordinate": "PullRequest.comments",
+        "pathsToRoot": [
+          [
+            "Mutation.archivePullRequest",
+            "ArchivePullRequestPayload.pullRequest",
+            "PullRequest.comments"
+          ],
+          [
+            "Mutation.closePullRequest",
+            "ClosePullRequestPayload.pullRequest",
+            "PullRequest.comments"
+          ],
+          [
+            "Mutation.convertPullRequestToDraft",
+            "ConvertPullRequestToDraftPayload.pullRequest",
+            "PullRequest.comments"
+          ],
+          [
+            "Mutation.createPullRequest",
+            "CreatePullRequestPayload.pullRequest",
+            "PullRequest.comments"
+          ],
+          [
+            "Mutation.disablePullRequestAutoMerge",
+            "DisablePullRequestAutoMergePayload.pullRequest",
+            "PullRequest.comments"
+          ]
+        ]
+      },
+      {
+        "coordinate": "AddPullRequestReviewPayload.pullRequestReview",
+        "pathsToRoot": [
+          [
+            "Mutation.addPullRequestReview",
+            "AddPullRequestReviewPayload.pullRequestReview"
+          ]
+        ]
+      },
+      {
+        "coordinate": "PullRequestReview",
+        "pathsToRoot": [
+          [
+            "Mutation.addPullRequestReview",
+            "AddPullRequestReviewPayload.pullRequestReview"
+          ],
+          [
+            "Mutation.deletePullRequestReviewComment",
+            "DeletePullRequestReviewCommentPayload.pullRequestReview"
+          ],
+          [
+            "Mutation.deletePullRequestReview",
+            "DeletePullRequestReviewPayload.pullRequestReview"
+          ],
+          [
+            "Mutation.dismissPullRequestReview",
+            "DismissPullRequestReviewPayload.pullRequestReview"
+          ],
+          [
+            "Mutation.submitPullRequestReview",
+            "SubmitPullRequestReviewPayload.pullRequestReview"
+          ]
+        ]
+      },
+      {
+        "coordinate": "PullRequestTimelineItemsItemType.PULL_REQUEST_REVIEW",
+        "pathsToRoot": []
+      },
+      {
+        "coordinate": "Mutation.submitPullRequestReview",
+        "pathsToRoot": [
+          [
+            "Mutation.submitPullRequestReview"
+          ]
+        ]
+      },
+      {
+        "coordinate": "Mutation.addPullRequestReview",
+        "pathsToRoot": [
+          [
+            "Mutation.addPullRequestReview"
+          ]
+        ]
+      },
+      {
+        "coordinate": "RepositoryContributionType.PULL_REQUEST_REVIEW",
+        "pathsToRoot": []
+      },
+      {
+        "coordinate": "PullRequestReviewThreadConnection",
+        "pathsToRoot": [
+          [
+            "Mutation.archivePullRequest",
+            "ArchivePullRequestPayload.pullRequest",
+            "PullRequest.reviewThreads"
+          ],
+          [
+            "Mutation.closePullRequest",
+            "ClosePullRequestPayload.pullRequest",
+            "PullRequest.reviewThreads"
+          ],
+          [
+            "Mutation.convertPullRequestToDraft",
+            "ConvertPullRequestToDraftPayload.pullRequest",
+            "PullRequest.reviewThreads"
+          ],
+          [
+            "Mutation.createPullRequest",
+            "CreatePullRequestPayload.pullRequest",
+            "PullRequest.reviewThreads"
+          ],
+          [
+            "Mutation.disablePullRequestAutoMerge",
+            "DisablePullRequestAutoMergePayload.pullRequest",
+            "PullRequest.reviewThreads"
+          ]
+        ]
+      },
+      {
+        "coordinate": "PullRequestReviewComment.pullRequestReview",
+        "pathsToRoot": [
+          [
+            "Query.node",
+            "PullRequestReviewComment.pullRequestReview"
+          ],
+          [
+            "Mutation.addPullRequestReviewComment",
+            "AddPullRequestReviewCommentPayload.comment",
+            "PullRequestReviewComment.pullRequestReview"
+          ],
+          [
+            "Mutation.addPullRequestReviewThreadReply",
+            "AddPullRequestReviewThreadReplyPayload.comment",
+            "PullRequestReviewComment.pullRequestReview"
+          ],
+          [
+            "Mutation.deletePullRequestReviewComment",
+            "DeletePullRequestReviewCommentPayload.pullRequestReviewComment",
+            "PullRequestReviewComment.pullRequestReview"
+          ],
+          [
+            "Mutation.updatePullRequestReviewComment",
+            "UpdatePullRequestReviewCommentPayload.pullRequestReviewComment",
+            "PullRequestReviewComment.pullRequestReview"
+          ]
+        ]
+      },
+      {
+        "coordinate": "Mutation.updatePullRequestReviewComment",
+        "pathsToRoot": [
+          [
+            "Mutation.updatePullRequestReviewComment"
+          ]
+        ]
+      },
+      {
+        "coordinate": "Mutation.deletePullRequestReviewComment",
+        "pathsToRoot": [
+          [
+            "Mutation.deletePullRequestReviewComment"
+          ]
+        ]
+      },
+      {
+        "coordinate": "PullRequestReviewDecision",
+        "pathsToRoot": [
+          [
+            "Mutation.archivePullRequest",
+            "ArchivePullRequestPayload.pullRequest",
+            "PullRequest.reviewDecision"
+          ],
+          [
+            "Mutation.closePullRequest",
+            "ClosePullRequestPayload.pullRequest",
+            "PullRequest.reviewDecision"
+          ],
+          [
+            "Mutation.convertPullRequestToDraft",
+            "ConvertPullRequestToDraftPayload.pullRequest",
+            "PullRequest.reviewDecision"
+          ],
+          [
+            "Mutation.createPullRequest",
+            "CreatePullRequestPayload.pullRequest",
+            "PullRequest.reviewDecision"
+          ],
+          [
+            "Mutation.disablePullRequestAutoMerge",
+            "DisablePullRequestAutoMergePayload.pullRequest",
+            "PullRequest.reviewDecision"
+          ]
+        ]
+      },
+      {
+        "coordinate": "DeletePullRequestReviewCommentPayload.pullRequestReviewComment",
+        "pathsToRoot": [
+          [
+            "Mutation.deletePullRequestReviewComment",
+            "DeletePullRequestReviewCommentPayload.pullRequestReviewComment"
+          ]
+        ]
+      },
+      {
+        "coordinate": "PullRequestThread.comments",
+        "pathsToRoot": [
+          [
+            "Query.node",
+            "PullRequestThread.comments"
+          ],
+          [
+            "Query.nodes",
+            "PullRequestThread.comments"
+          ],
+          [
+            "Mutation.addComment",
+            "AddCommentPayload.subject",
+            "PullRequestThread.comments"
+          ]
+        ]
+      },
+      {
+        "coordinate": "PullRequestReviewThread.comments",
+        "pathsToRoot": [
+          [
+            "Query.node",
+            "PullRequestReviewThread.comments"
+          ],
+          [
+            "Query.nodes",
+            "PullRequestReviewThread.comments"
+          ],
+          [
+            "Mutation.addPullRequestReviewThread",
+            "AddPullRequestReviewThreadPayload.thread",
+            "PullRequestReviewThread.comments"
+          ],
+          [
+            "Mutation.resolveReviewThread",
+            "ResolveReviewThreadPayload.thread",
+            "PullRequestReviewThread.comments"
+          ],
+          [
+            "Mutation.unresolveReviewThread",
+            "UnresolveReviewThreadPayload.thread",
+            "PullRequestReviewThread.comments"
+          ]
+        ]
+      },
+      {
+        "coordinate": "ReviewRequest",
+        "pathsToRoot": [
+          [
+            "Query.node"
+          ],
+          [
+            "Query.nodes"
+          ],
+          [
+            "Mutation.archivePullRequest",
+            "ArchivePullRequestPayload.pullRequest",
+            "PullRequest.viewerLatestReviewRequest"
+          ],
+          [
+            "Mutation.closePullRequest",
+            "ClosePullRequestPayload.pullRequest",
+            "PullRequest.viewerLatestReviewRequest"
+          ],
+          [
+            "Mutation.convertPullRequestToDraft",
+            "ConvertPullRequestToDraftPayload.pullRequest",
+            "PullRequest.viewerLatestReviewRequest"
+          ]
+        ]
+      },
+      {
+        "coordinate": "PullRequestThread",
+        "pathsToRoot": [
+          [
+            "Query.node"
+          ],
+          [
+            "Query.nodes"
+          ],
+          [
+            "Mutation.addComment",
+            "AddCommentPayload.subject"
+          ]
+        ]
+      },
+      {
+        "coordinate": "PullRequestReviewState",
+        "pathsToRoot": [
+          [
+            "Mutation.addPullRequestReview",
+            "AddPullRequestReviewPayload.pullRequestReview",
+            "PullRequestReview.state"
+          ],
+          [
+            "Mutation.deletePullRequestReviewComment",
+            "DeletePullRequestReviewCommentPayload.pullRequestReview",
+            "PullRequestReview.state"
+          ],
+          [
+            "Mutation.deletePullRequestReview",
+            "DeletePullRequestReviewPayload.pullRequestReview",
+            "PullRequestReview.state"
+          ],
+          [
+            "Mutation.dismissPullRequestReview",
+            "DismissPullRequestReviewPayload.pullRequestReview",
+            "PullRequestReview.state"
+          ],
+          [
+            "Mutation.submitPullRequestReview",
+            "SubmitPullRequestReviewPayload.pullRequestReview",
+            "PullRequestReview.state"
+          ]
+        ]
+      },
+      {
+        "coordinate": "PullRequestReviewConnection",
+        "pathsToRoot": [
+          [
+            "Mutation.archivePullRequest",
+            "ArchivePullRequestPayload.pullRequest",
+            "PullRequest.latestOpinionatedReviews"
+          ],
+          [
+            "Mutation.closePullRequest",
+            "ClosePullRequestPayload.pullRequest",
+            "PullRequest.latestOpinionatedReviews"
+          ],
+          [
+            "Mutation.convertPullRequestToDraft",
+            "ConvertPullRequestToDraftPayload.pullRequest",
+            "PullRequest.latestOpinionatedReviews"
+          ],
+          [
+            "Mutation.createPullRequest",
+            "CreatePullRequestPayload.pullRequest",
+            "PullRequest.latestOpinionatedReviews"
+          ],
+          [
+            "Mutation.disablePullRequestAutoMerge",
+            "DisablePullRequestAutoMergePayload.pullRequest",
+            "PullRequest.latestOpinionatedReviews"
+          ]
+        ]
+      },
+      {
+        "coordinate": "SubmitPullRequestReviewInput.pullRequestReviewId",
+        "pathsToRoot": []
+      },
+      {
+        "coordinate": "Mutation.updatePullRequestReview",
+        "pathsToRoot": [
+          [
+            "Mutation.updatePullRequestReview"
+          ]
+        ]
+      },
+      {
+        "coordinate": "SuggestedReviewerActor",
+        "pathsToRoot": [
+          [
+            "Mutation.archivePullRequest",
+            "ArchivePullRequestPayload.pullRequest",
+            "PullRequest.suggestedReviewerActors",
+            "SuggestedReviewerActorConnection.nodes"
+          ],
+          [
+            "Mutation.closePullRequest",
+            "ClosePullRequestPayload.pullRequest",
+            "PullRequest.suggestedReviewerActors",
+            "SuggestedReviewerActorConnection.nodes"
+          ],
+          [
+            "Mutation.convertPullRequestToDraft",
+            "ConvertPullRequestToDraftPayload.pullRequest",
+            "PullRequest.suggestedReviewerActors",
+            "SuggestedReviewerActorConnection.nodes"
+          ],
+          [
+            "Mutation.createPullRequest",
+            "CreatePullRequestPayload.pullRequest",
+            "PullRequest.suggestedReviewerActors",
+            "SuggestedReviewerActorConnection.nodes"
+          ],
+          [
+            "Mutation.disablePullRequestAutoMerge",
+            "DisablePullRequestAutoMergePayload.pullRequest",
+            "PullRequest.suggestedReviewerActors",
+            "SuggestedReviewerActorConnection.nodes"
+          ]
+        ]
+      },
+      {
+        "coordinate": "DeletePullRequestReviewCommentPayload.pullRequestReview",
+        "pathsToRoot": [
+          [
+            "Mutation.deletePullRequestReviewComment",
+            "DeletePullRequestReviewCommentPayload.pullRequestReview"
+          ]
+        ]
+      },
+      {
+        "coordinate": "Mutation.dismissPullRequestReview",
+        "pathsToRoot": [
+          [
+            "Mutation.dismissPullRequestReview"
+          ]
+        ]
+      },
+      {
+        "coordinate": "Mutation.markPullRequestReadyForReview",
+        "pathsToRoot": [
+          [
+            "Mutation.markPullRequestReadyForReview"
+          ]
+        ]
+      },
+      {
+        "coordinate": "CreatedPullRequestReviewContribution.pullRequestReview",
+        "pathsToRoot": [
+          [
+            "Query.user",
+            "User.contributionsCollection",
+            "ContributionsCollection.pullRequestReviewContributions",
+            "CreatedPullRequestReviewContributionConnection.nodes",
+            "CreatedPullRequestReviewContribution.pullRequestReview"
+          ],
+          [
+            "Query.viewer",
+            "User.contributionsCollection",
+            "ContributionsCollection.pullRequestReviewContributions",
+            "CreatedPullRequestReviewContributionConnection.nodes",
+            "CreatedPullRequestReviewContribution.pullRequestReview"
+          ],
+          [
+            "Mutation.addEnterpriseOrganizationMember",
+            "AddEnterpriseOrganizationMemberPayload.users",
+            "User.contributionsCollection",
+            "ContributionsCollection.pullRequestReviewContributions",
+            "CreatedPullRequestReviewContributionConnection.nodes",
+            "CreatedPullRequestReviewContribution.pullRequestReview"
+          ],
+          [
+            "Mutation.createUserList",
+            "CreateUserListPayload.viewer",
+            "User.contributionsCollection",
+            "ContributionsCollection.pullRequestReviewContributions",
+            "CreatedPullRequestReviewContributionConnection.nodes",
+            "CreatedPullRequestReviewContribution.pullRequestReview"
+          ],
+          [
+            "Mutation.deleteUserList",
+            "DeleteUserListPayload.user",
+            "User.contributionsCollection",
+            "ContributionsCollection.pullRequestReviewContributions",
+            "CreatedPullRequestReviewContributionConnection.nodes",
+            "CreatedPullRequestReviewContribution.pullRequestReview"
+          ]
+        ]
+      },
+      {
+        "coordinate": "PullRequestReviewComment",
+        "pathsToRoot": [
+          [
+            "Query.node"
+          ],
+          [
+            "Mutation.addPullRequestReviewComment",
+            "AddPullRequestReviewCommentPayload.comment"
+          ],
+          [
+            "Mutation.addPullRequestReviewThreadReply",
+            "AddPullRequestReviewThreadReplyPayload.comment"
+          ],
+          [
+            "Mutation.deletePullRequestReviewComment",
+            "DeletePullRequestReviewCommentPayload.pullRequestReviewComment"
+          ],
+          [
+            "Mutation.updatePullRequestReviewComment",
+            "UpdatePullRequestReviewCommentPayload.pullRequestReviewComment"
+          ]
+        ]
+      },
+      {
+        "coordinate": "SuggestedReviewerActorConnection",
+        "pathsToRoot": [
+          [
+            "Mutation.archivePullRequest",
+            "ArchivePullRequestPayload.pullRequest",
+            "PullRequest.suggestedReviewerActors"
+          ],
+          [
+            "Mutation.closePullRequest",
+            "ClosePullRequestPayload.pullRequest",
+            "PullRequest.suggestedReviewerActors"
+          ],
+          [
+            "Mutation.convertPullRequestToDraft",
+            "ConvertPullRequestToDraftPayload.pullRequest",
+            "PullRequest.suggestedReviewerActors"
+          ],
+          [
+            "Mutation.createPullRequest",
+            "CreatePullRequestPayload.pullRequest",
+            "PullRequest.suggestedReviewerActors"
+          ],
+          [
+            "Mutation.disablePullRequestAutoMerge",
+            "DisablePullRequestAutoMergePayload.pullRequest",
+            "PullRequest.suggestedReviewerActors"
+          ]
+        ]
+      },
+      {
+        "coordinate": "DraftPullRequestReviewComment",
+        "pathsToRoot": []
+      },
+      {
+        "coordinate": "PullRequestReview.pullRequest",
+        "pathsToRoot": [
+          [
+            "Mutation.addPullRequestReview",
+            "AddPullRequestReviewPayload.pullRequestReview",
+            "PullRequestReview.pullRequest"
+          ],
+          [
+            "Mutation.deletePullRequestReviewComment",
+            "DeletePullRequestReviewCommentPayload.pullRequestReview",
+            "PullRequestReview.pullRequest"
+          ],
+          [
+            "Mutation.deletePullRequestReview",
+            "DeletePullRequestReviewPayload.pullRequestReview",
+            "PullRequestReview.pullRequest"
+          ],
+          [
+            "Mutation.dismissPullRequestReview",
+            "DismissPullRequestReviewPayload.pullRequestReview",
+            "PullRequestReview.pullRequest"
+          ],
+          [
+            "Mutation.submitPullRequestReview",
+            "SubmitPullRequestReviewPayload.pullRequestReview",
+            "PullRequestReview.pullRequest"
+          ]
+        ]
+      },
+      {
+        "coordinate": "UpdatePullRequestReviewInput",
+        "pathsToRoot": []
+      },
+      {
+        "coordinate": "DeletePullRequestReviewInput",
+        "pathsToRoot": []
+      },
+      {
+        "coordinate": "DeletePullRequestReviewPayload",
+        "pathsToRoot": [
+          [
+            "Mutation.deletePullRequestReview"
+          ]
+        ]
+      },
+      {
+        "coordinate": "AddPullRequestReviewInput",
+        "pathsToRoot": []
+      },
+      {
+        "coordinate": "Mutation.addPullRequestReviewThread",
+        "pathsToRoot": [
+          [
+            "Mutation.addPullRequestReviewThread"
+          ]
+        ]
+      },
+      {
+        "coordinate": "PullRequestReviewEvent",
+        "pathsToRoot": []
+      },
+      {
+        "coordinate": "SubmitPullRequestReviewPayload",
+        "pathsToRoot": [
+          [
+            "Mutation.submitPullRequestReview"
+          ]
+        ]
+      },
+      {
+        "coordinate": "AddPullRequestReviewPayload",
+        "pathsToRoot": [
+          [
+            "Mutation.addPullRequestReview"
+          ]
+        ]
+      },
+      {
+        "coordinate": "UpdatePullRequestReviewPayload",
+        "pathsToRoot": [
+          [
+            "Mutation.updatePullRequestReview"
+          ]
+        ]
+      },
+      {
+        "coordinate": "DismissPullRequestReviewPayload",
+        "pathsToRoot": [
+          [
+            "Mutation.dismissPullRequestReview"
+          ]
+        ]
+      },
+      {
+        "coordinate": "SubmitPullRequestReviewInput",
+        "pathsToRoot": []
+      }
+    ]
+  }
+}

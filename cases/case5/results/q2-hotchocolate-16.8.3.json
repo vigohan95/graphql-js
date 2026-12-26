@@ -1,0 +1,770 @@
+{
+  "data": {
+    "__search": [
+      {
+        "coordinate": "IssueTemplate.labels",
+        "pathsToRoot": [
+          [
+            "Query.repository",
+            "Repository.issueTemplates",
+            "IssueTemplate.labels"
+          ],
+          [
+            "Mutation.accessUserNamespaceRepository",
+            "AccessUserNamespaceRepositoryPayload.repository",
+            "Repository.issueTemplates",
+            "IssueTemplate.labels"
+          ],
+          [
+            "Mutation.archiveRepository",
+            "ArchiveRepositoryPayload.repository",
+            "Repository.issueTemplates",
+            "IssueTemplate.labels"
+          ],
+          [
+            "Mutation.cloneTemplateRepository",
+            "CloneTemplateRepositoryPayload.repository",
+            "Repository.issueTemplates",
+            "IssueTemplate.labels"
+          ],
+          [
+            "Mutation.createRepository",
+            "CreateRepositoryPayload.repository",
+            "Repository.issueTemplates",
+            "IssueTemplate.labels"
+          ]
+        ]
+      },
+      {
+        "coordinate": "Repository.labels",
+        "pathsToRoot": [
+          [
+            "Query.repository",
+            "Repository.labels"
+          ],
+          [
+            "Mutation.accessUserNamespaceRepository",
+            "AccessUserNamespaceRepositoryPayload.repository",
+            "Repository.labels"
+          ],
+          [
+            "Mutation.archiveRepository",
+            "ArchiveRepositoryPayload.repository",
+            "Repository.labels"
+          ],
+          [
+            "Mutation.cloneTemplateRepository",
+            "CloneTemplateRepositoryPayload.repository",
+            "Repository.labels"
+          ],
+          [
+            "Mutation.createRepository",
+            "CreateRepositoryPayload.repository",
+            "Repository.labels"
+          ]
+        ]
+      },
+      {
+        "coordinate": "LabelOrderField.ISSUE_COUNT",
+        "pathsToRoot": []
+      },
+      {
+        "coordinate": "ProjectV2FieldType.LABELS",
+        "pathsToRoot": [
+          [
+            "Query.node",
+            "ProjectV2Field.dataType",
+            "ProjectV2FieldType.LABELS"
+          ],
+          [
+            "Query.nodes",
+            "ProjectV2Field.dataType",
+            "ProjectV2FieldType.LABELS"
+          ],
+          [
+            "Mutation.addComment",
+            "AddCommentPayload.subject",
+            "ProjectV2Field.dataType",
+            "ProjectV2FieldType.LABELS"
+          ],
+          [
+            "Mutation.createProjectV2Field",
+            "CreateProjectV2FieldPayload.projectV2Field",
+            "ProjectV2Field.dataType",
+            "ProjectV2FieldType.LABELS"
+          ],
+          [
+            "Mutation.createProjectV2IssueField",
+            "CreateProjectV2IssueFieldPayload.projectV2Field",
+            "ProjectV2Field.dataType",
+            "ProjectV2FieldType.LABELS"
+          ]
+        ]
+      },
+      {
+        "coordinate": "CreateIssueInput.issueTemplate",
+        "pathsToRoot": []
+      },
+      {
+        "coordinate": "ProjectV2ItemFieldLabelValue.labels",
+        "pathsToRoot": [
+          [
+            "Mutation.addProjectV2DraftIssue",
+            "AddProjectV2DraftIssuePayload.projectItem",
+            "ProjectV2Item.fieldValueByName",
+            "ProjectV2ItemFieldLabelValue.labels"
+          ],
+          [
+            "Mutation.addProjectV2ItemById",
+            "AddProjectV2ItemByIdPayload.item",
+            "ProjectV2Item.fieldValueByName",
+            "ProjectV2ItemFieldLabelValue.labels"
+          ],
+          [
+            "Mutation.archiveProjectV2Item",
+            "ArchiveProjectV2ItemPayload.item",
+            "ProjectV2Item.fieldValueByName",
+            "ProjectV2ItemFieldLabelValue.labels"
+          ],
+          [
+            "Mutation.clearProjectV2ItemFieldValue",
+            "ClearProjectV2ItemFieldValuePayload.projectV2Item",
+            "ProjectV2Item.fieldValueByName",
+            "ProjectV2ItemFieldLabelValue.labels"
+          ],
+          [
+            "Mutation.convertProjectV2DraftIssueItemToIssue",
+            "ConvertProjectV2DraftIssueItemToIssuePayload.item",
+            "ProjectV2Item.fieldValueByName",
+            "ProjectV2ItemFieldLabelValue.labels"
+          ]
+        ]
+      },
+      {
+        "coordinate": "Labelable.labels",
+        "pathsToRoot": [
+          [
+            "Mutation.addLabelsToLabelable",
+            "AddLabelsToLabelablePayload.labelable",
+            "Labelable.labels"
+          ],
+          [
+            "Mutation.clearLabelsFromLabelable",
+            "ClearLabelsFromLabelablePayload.labelable",
+            "Labelable.labels"
+          ],
+          [
+            "Mutation.removeLabelsFromLabelable",
+            "RemoveLabelsFromLabelablePayload.labelable",
+            "Labelable.labels"
+          ],
+          [
+            "Query.node",
+            "LabeledEvent.labelable",
+            "Labelable.labels"
+          ],
+          [
+            "Query.nodes",
+            "LabeledEvent.labelable",
+            "Labelable.labels"
+          ]
+        ]
+      },
+      {
+        "coordinate": "Issue.labels",
+        "pathsToRoot": [
+          [
+            "Mutation.addBlockedBy",
+            "AddBlockedByPayload.blockingIssue",
+            "Issue.labels"
+          ],
+          [
+            "Mutation.addSubIssue",
+            "AddSubIssuePayload.issue",
+            "Issue.labels"
+          ],
+          [
+            "Mutation.closeIssue",
+            "CloseIssuePayload.issue",
+            "Issue.labels"
+          ],
+          [
+            "Mutation.createIssueFieldValue",
+            "CreateIssueFieldValuePayload.issue",
+            "Issue.labels"
+          ],
+          [
+            "Mutation.createIssue",
+            "CreateIssuePayload.issue",
+            "Issue.labels"
+          ]
+        ]
+      },
+      {
+        "coordinate": "PullRequest.labels",
+        "pathsToRoot": [
+          [
+            "Mutation.archivePullRequest",
+            "ArchivePullRequestPayload.pullRequest",
+            "PullRequest.labels"
+          ],
+          [
+            "Mutation.closePullRequest",
+            "ClosePullRequestPayload.pullRequest",
+            "PullRequest.labels"
+          ],
+          [
+            "Mutation.convertPullRequestToDraft",
+            "ConvertPullRequestToDraftPayload.pullRequest",
+            "PullRequest.labels"
+          ],
+          [
+            "Mutation.createPullRequest",
+            "CreatePullRequestPayload.pullRequest",
+            "PullRequest.labels"
+          ],
+          [
+            "Mutation.disablePullRequestAutoMerge",
+            "DisablePullRequestAutoMergePayload.pullRequest",
+            "PullRequest.labels"
+          ]
+        ]
+      },
+      {
+        "coordinate": "Discussion.labels",
+        "pathsToRoot": [
+          [
+            "Mutation.closeDiscussion",
+            "CloseDiscussionPayload.discussion",
+            "Discussion.labels"
+          ],
+          [
+            "Mutation.createDiscussion",
+            "CreateDiscussionPayload.discussion",
+            "Discussion.labels"
+          ],
+          [
+            "Mutation.deleteDiscussion",
+            "DeleteDiscussionPayload.discussion",
+            "Discussion.labels"
+          ],
+          [
+            "Mutation.markDiscussionCommentAsAnswer",
+            "MarkDiscussionCommentAsAnswerPayload.discussion",
+            "Discussion.labels"
+          ],
+          [
+            "Mutation.reopenDiscussion",
+            "ReopenDiscussionPayload.discussion",
+            "Discussion.labels"
+          ]
+        ]
+      },
+      {
+        "coordinate": "TransferIssueInput.createLabelsIfMissing",
+        "pathsToRoot": []
+      },
+      {
+        "coordinate": "Mutation.addLabelsToLabelable",
+        "pathsToRoot": [
+          [
+            "Mutation.addLabelsToLabelable"
+          ]
+        ]
+      },
+      {
+        "coordinate": "Mutation.removeLabelsFromLabelable",
+        "pathsToRoot": [
+          [
+            "Mutation.removeLabelsFromLabelable"
+          ]
+        ]
+      },
+      {
+        "coordinate": "UpdateIssueInput.labelIds",
+        "pathsToRoot": []
+      },
+      {
+        "coordinate": "CreateIssueInput.labelIds",
+        "pathsToRoot": []
+      },
+      {
+        "coordinate": "Mutation.clearLabelsFromLabelable",
+        "pathsToRoot": [
+          [
+            "Mutation.clearLabelsFromLabelable"
+          ]
+        ]
+      },
+      {
+        "coordinate": "IssueTemplate",
+        "pathsToRoot": [
+          [
+            "Query.repository",
+            "Repository.issueTemplates"
+          ],
+          [
+            "Mutation.accessUserNamespaceRepository",
+            "AccessUserNamespaceRepositoryPayload.repository",
+            "Repository.issueTemplates"
+          ],
+          [
+            "Mutation.archiveRepository",
+            "ArchiveRepositoryPayload.repository",
+            "Repository.issueTemplates"
+          ],
+          [
+            "Mutation.cloneTemplateRepository",
+            "CloneTemplateRepositoryPayload.repository",
+            "Repository.issueTemplates"
+          ],
+          [
+            "Mutation.createRepository",
+            "CreateRepositoryPayload.repository",
+            "Repository.issueTemplates"
+          ]
+        ]
+      },
+      {
+        "coordinate": "IssueFilters.labels",
+        "pathsToRoot": []
+      },
+      {
+        "coordinate": "ClearLabelsFromLabelableInput",
+        "pathsToRoot": []
+      },
+      {
+        "coordinate": "AddLabelsToLabelablePayload",
+        "pathsToRoot": [
+          [
+            "Mutation.addLabelsToLabelable"
+          ]
+        ]
+      },
+      {
+        "coordinate": "ClearLabelsFromLabelablePayload",
+        "pathsToRoot": [
+          [
+            "Mutation.clearLabelsFromLabelable"
+          ]
+        ]
+      },
+      {
+        "coordinate": "RemoveLabelsFromLabelableInput",
+        "pathsToRoot": []
+      },
+      {
+        "coordinate": "AddLabelsToLabelableInput",
+        "pathsToRoot": []
+      },
+      {
+        "coordinate": "RemoveLabelsFromLabelablePayload",
+        "pathsToRoot": [
+          [
+            "Mutation.removeLabelsFromLabelable"
+          ]
+        ]
+      },
+      {
+        "coordinate": "LabelOrderField.NAME",
+        "pathsToRoot": []
+      },
+      {
+        "coordinate": "Mutation.unpinIssue",
+        "pathsToRoot": [
+          [
+            "Mutation.unpinIssue"
+          ]
+        ]
+      },
+      {
+        "coordinate": "Mutation.pinIssue",
+        "pathsToRoot": [
+          [
+            "Mutation.pinIssue"
+          ]
+        ]
+      },
+      {
+        "coordinate": "DeleteIssuePayload.repository",
+        "pathsToRoot": [
+          [
+            "Mutation.deleteIssue",
+            "DeleteIssuePayload.repository"
+          ]
+        ]
+      },
+      {
+        "coordinate": "Repository.issueTypes",
+        "pathsToRoot": [
+          [
+            "Query.repository",
+            "Repository.issueTypes"
+          ],
+          [
+            "Mutation.accessUserNamespaceRepository",
+            "AccessUserNamespaceRepositoryPayload.repository",
+            "Repository.issueTypes"
+          ],
+          [
+            "Mutation.archiveRepository",
+            "ArchiveRepositoryPayload.repository",
+            "Repository.issueTypes"
+          ],
+          [
+            "Mutation.cloneTemplateRepository",
+            "CloneTemplateRepositoryPayload.repository",
+            "Repository.issueTypes"
+          ],
+          [
+            "Mutation.createRepository",
+            "CreateRepositoryPayload.repository",
+            "Repository.issueTypes"
+          ]
+        ]
+      },
+      {
+        "coordinate": "Mutation.transferIssue",
+        "pathsToRoot": [
+          [
+            "Mutation.transferIssue"
+          ]
+        ]
+      },
+      {
+        "coordinate": "ContributionsCollection.issueContributionsByRepository",
+        "pathsToRoot": [
+          [
+            "Query.user",
+            "User.contributionsCollection",
+            "ContributionsCollection.issueContributionsByRepository"
+          ],
+          [
+            "Query.viewer",
+            "User.contributionsCollection",
+            "ContributionsCollection.issueContributionsByRepository"
+          ],
+          [
+            "Mutation.addEnterpriseOrganizationMember",
+            "AddEnterpriseOrganizationMemberPayload.users",
+            "User.contributionsCollection",
+            "ContributionsCollection.issueContributionsByRepository"
+          ],
+          [
+            "Mutation.createUserList",
+            "CreateUserListPayload.viewer",
+            "User.contributionsCollection",
+            "ContributionsCollection.issueContributionsByRepository"
+          ],
+          [
+            "Mutation.deleteUserList",
+            "DeleteUserListPayload.user",
+            "User.contributionsCollection",
+            "ContributionsCollection.issueContributionsByRepository"
+          ]
+        ]
+      },
+      {
+        "coordinate": "PinnedIssue",
+        "pathsToRoot": [
+          [
+            "Query.node"
+          ],
+          [
+            "Query.nodes"
+          ],
+          [
+            "Mutation.addComment",
+            "AddCommentPayload.subject"
+          ],
+          [
+            "Query.repository",
+            "Repository.pinnedIssues",
+            "PinnedIssueConnection.nodes"
+          ],
+          [
+            "Mutation.accessUserNamespaceRepository",
+            "AccessUserNamespaceRepositoryPayload.repository",
+            "Repository.pinnedIssues",
+            "PinnedIssueConnection.nodes"
+          ]
+        ]
+      },
+      {
+        "coordinate": "PinnedIssue.repository",
+        "pathsToRoot": [
+          [
+            "Query.node",
+            "PinnedIssue.repository"
+          ],
+          [
+            "Query.nodes",
+            "PinnedIssue.repository"
+          ],
+          [
+            "Mutation.addComment",
+            "AddCommentPayload.subject",
+            "PinnedIssue.repository"
+          ],
+          [
+            "Query.repository",
+            "Repository.pinnedIssues",
+            "PinnedIssueConnection.nodes",
+            "PinnedIssue.repository"
+          ],
+          [
+            "Mutation.accessUserNamespaceRepository",
+            "AccessUserNamespaceRepositoryPayload.repository",
+            "Repository.pinnedIssues",
+            "PinnedIssueConnection.nodes",
+            "PinnedIssue.repository"
+          ]
+        ]
+      },
+      {
+        "coordinate": "LabelOrderField.CREATED_AT",
+        "pathsToRoot": []
+      },
+      {
+        "coordinate": "Repository.issue",
+        "pathsToRoot": [
+          [
+            "Query.repository",
+            "Repository.issue"
+          ],
+          [
+            "Mutation.accessUserNamespaceRepository",
+            "AccessUserNamespaceRepositoryPayload.repository",
+            "Repository.issue"
+          ],
+          [
+            "Mutation.archiveRepository",
+            "ArchiveRepositoryPayload.repository",
+            "Repository.issue"
+          ],
+          [
+            "Mutation.cloneTemplateRepository",
+            "CloneTemplateRepositoryPayload.repository",
+            "Repository.issue"
+          ],
+          [
+            "Mutation.createRepository",
+            "CreateRepositoryPayload.repository",
+            "Repository.issue"
+          ]
+        ]
+      },
+      {
+        "coordinate": "RemoveLabelsFromLabelablePayload.labelable",
+        "pathsToRoot": [
+          [
+            "Mutation.removeLabelsFromLabelable",
+            "RemoveLabelsFromLabelablePayload.labelable"
+          ]
+        ]
+      },
+      {
+        "coordinate": "RemoveLabelsFromLabelableInput.labelIds",
+        "pathsToRoot": []
+      },
+      {
+        "coordinate": "Repository.issueTemplates",
+        "pathsToRoot": [
+          [
+            "Query.repository",
+            "Repository.issueTemplates"
+          ],
+          [
+            "Mutation.accessUserNamespaceRepository",
+            "AccessUserNamespaceRepositoryPayload.repository",
+            "Repository.issueTemplates"
+          ],
+          [
+            "Mutation.archiveRepository",
+            "ArchiveRepositoryPayload.repository",
+            "Repository.issueTemplates"
+          ],
+          [
+            "Mutation.cloneTemplateRepository",
+            "CloneTemplateRepositoryPayload.repository",
+            "Repository.issueTemplates"
+          ],
+          [
+            "Mutation.createRepository",
+            "CreateRepositoryPayload.repository",
+            "Repository.issueTemplates"
+          ]
+        ]
+      },
+      {
+        "coordinate": "Repository.issueFields",
+        "pathsToRoot": [
+          [
+            "Query.repository",
+            "Repository.issueFields"
+          ],
+          [
+            "Mutation.accessUserNamespaceRepository",
+            "AccessUserNamespaceRepositoryPayload.repository",
+            "Repository.issueFields"
+          ],
+          [
+            "Mutation.archiveRepository",
+            "ArchiveRepositoryPayload.repository",
+            "Repository.issueFields"
+          ],
+          [
+            "Mutation.cloneTemplateRepository",
+            "CloneTemplateRepositoryPayload.repository",
+            "Repository.issueFields"
+          ],
+          [
+            "Mutation.createRepository",
+            "CreateRepositoryPayload.repository",
+            "Repository.issueFields"
+          ]
+        ]
+      },
+      {
+        "coordinate": "LabelOrder.field",
+        "pathsToRoot": []
+      },
+      {
+        "coordinate": "AddLabelsToLabelableInput.labelIds",
+        "pathsToRoot": []
+      },
+      {
+        "coordinate": "ConvertProjectCardNoteToIssueInput.repositoryId",
+        "pathsToRoot": []
+      },
+      {
+        "coordinate": "ConvertProjectV2DraftIssueItemToIssueInput.repositoryId",
+        "pathsToRoot": []
+      },
+      {
+        "coordinate": "CreateLinkedBranchInput.repositoryId",
+        "pathsToRoot": []
+      },
+      {
+        "coordinate": "IssueContributionsByRepository",
+        "pathsToRoot": [
+          [
+            "Query.user",
+            "User.contributionsCollection",
+            "ContributionsCollection.issueContributionsByRepository"
+          ],
+          [
+            "Query.viewer",
+            "User.contributionsCollection",
+            "ContributionsCollection.issueContributionsByRepository"
+          ],
+          [
+            "Mutation.addEnterpriseOrganizationMember",
+            "AddEnterpriseOrganizationMemberPayload.users",
+            "User.contributionsCollection",
+            "ContributionsCollection.issueContributionsByRepository"
+          ],
+          [
+            "Mutation.createUserList",
+            "CreateUserListPayload.viewer",
+            "User.contributionsCollection",
+            "ContributionsCollection.issueContributionsByRepository"
+          ],
+          [
+            "Mutation.deleteUserList",
+            "DeleteUserListPayload.user",
+            "User.contributionsCollection",
+            "ContributionsCollection.issueContributionsByRepository"
+          ]
+        ]
+      },
+      {
+        "coordinate": "Labelable",
+        "pathsToRoot": [
+          [
+            "Mutation.addLabelsToLabelable",
+            "AddLabelsToLabelablePayload.labelable"
+          ],
+          [
+            "Mutation.clearLabelsFromLabelable",
+            "ClearLabelsFromLabelablePayload.labelable"
+          ],
+          [
+            "Mutation.removeLabelsFromLabelable",
+            "RemoveLabelsFromLabelablePayload.labelable"
+          ],
+          [
+            "Query.node",
+            "LabeledEvent.labelable"
+          ],
+          [
+            "Query.nodes",
+            "LabeledEvent.labelable"
+          ]
+        ]
+      },
+      {
+        "coordinate": "IssueOrPullRequest",
+        "pathsToRoot": [
+          [
+            "Query.repository",
+            "Repository.issueOrPullRequest"
+          ],
+          [
+            "Mutation.unmarkIssueAsDuplicate",
+            "UnmarkIssueAsDuplicatePayload.duplicate"
+          ],
+          [
+            "Query.node",
+            "ClosedEvent.duplicateOf"
+          ],
+          [
+            "Query.nodes",
+            "ClosedEvent.duplicateOf"
+          ],
+          [
+            "Query.resource",
+            "ClosedEvent.duplicateOf"
+          ]
+        ]
+      },
+      {
+        "coordinate": "TransferIssueInput.repositoryId",
+        "pathsToRoot": []
+      },
+      {
+        "coordinate": "Repository.issueOrPullRequest",
+        "pathsToRoot": [
+          [
+            "Query.repository",
+            "Repository.issueOrPullRequest"
+          ],
+          [
+            "Mutation.accessUserNamespaceRepository",
+            "AccessUserNamespaceRepositoryPayload.repository",
+            "Repository.issueOrPullRequest"
+          ],
+          [
+            "Mutation.archiveRepository",
+            "ArchiveRepositoryPayload.repository",
+            "Repository.issueOrPullRequest"
+          ],
+          [
+            "Mutation.cloneTemplateRepository",
+            "CloneTemplateRepositoryPayload.repository",
+            "Repository.issueOrPullRequest"
+          ],
+          [
+            "Mutation.createRepository",
+            "CreateRepositoryPayload.repository",
+            "Repository.issueOrPullRequest"
+          ]
+        ]
+      },
+      {
+        "coordinate": "RemoveLabelsFromLabelableInput.labelableId",
+        "pathsToRoot": []
+      }
+    ]
+  }
+}

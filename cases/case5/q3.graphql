@@ -1,0 +1,6 @@
+{
+  __search(query: "organization team members", first: 50) {
+    coordinate
+    pathsToRoot
+  }
+}

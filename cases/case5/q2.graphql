@@ -1,0 +1,6 @@
+{
+  __search(query: "repository issue labels", first: 50) {
+    coordinate
+    pathsToRoot
+  }
+}

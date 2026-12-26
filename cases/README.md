@@ -2,8 +2,7 @@
 
 Small schemas, run on the graphql-js prototype in this fork and on Hot Chocolate.
 `check.mjs` reads the saved responses and prints PASS or FAIL for each case.
-Four of the five planned cases exist. Root paths on a larger schema are still
-to do.
+All five planned cases exist.
 
 | Case | What runs                                             | graphql-js (bb32daf)   | Hot Chocolate 16.8.3        |
 | ---- | ----------------------------------------------------- | ---------------------- | --------------------------- |
@@ -11,10 +10,17 @@ to do.
 | 2    | the same two fields with introspection disabled       | refused                | refused                     |
 | 3    | the same two fields with semantic introspection off   | not there              | not there                   |
 | 4    | two root fields that share `Post.author`, in `case4/` | 1 path to `User.email` | 2 paths in lr/rl, 5 in wide |
+| 5    | five searches on GitHub's schema, in `case5/`         | not run                | 749 paths, 54 of 77 shared  |
+
+Cases 4 and 5 also carry answers from the prototype at 5fc0bb1, which keeps
+routes through a shared field apart: 2 paths to `User.email` in lr/rl and 3 in
+wide, and in case 5 640 paths, with one for each of the 77 hits both runtimes
+returned.
 
 The checker's output for the committed responses is in `results/check.txt`,
-and for case 4 in `case4/check.txt`. Case 4 has its own schemas and is
-checked folder by folder, see `case4/README.md`.
+for case 4 in `case4/check.txt` and for case 5 in `case5/check.txt`. Cases 4
+and 5 have their own schemas and are checked folder by folder, see
+`case4/README.md` and `case5/README.md`.
 
 ## Case 1: both fields answer
 
@@ -45,8 +51,9 @@ graphql-js returns 7 paths and Hot Chocolate 11. All of them walk.
 | paths to `User.email` | 3                                                 | 5                                         |
 
 The three paths graphql-js returns are the first three Hot Chocolate returns.
-The prototype returns at most three paths per result. It also visits each
-field once, so routes that share a later field can collapse into one. Hot
+The prototype returns at most three paths per result. At bb32daf it also
+visits each field once, so routes that share a later field can collapse into
+one. Case 4 isolates that, and it is fixed by 5fc0bb1. Hot
 Chocolate returned separate routes through `Mutation.publish` and
 `Subscription.published`. Both go through `Post.author`.
 
@@ -100,7 +107,7 @@ node --experimental-strip-types cases/check.mjs .
 `check.mjs` exits 1 if any case fails. `mutate.mjs` breaks the saved
 responses one way at a time (a path that skips a field, a leaked result, two
 runtimes wrong in the same way, case 2 and case 3 responses swapped and so on)
-and confirms the checker fails that case each time, 40 ways so far:
+and confirms the checker fails that case each time, 54 ways so far:
 
 ```sh
 node cases/mutate.mjs cases .
@@ -114,8 +121,15 @@ without application resolvers. The queries only touch introspection fields.
 Where `cases.json` lists `scalars`, the checker also accepts `Int` and `Float`
 for a runtime that has them, after checking that runtime's saved `__type`
 answer in `results/types-*.json` says the same. It predicts `__Field` and
-`__Type` results only. A coordinate for an input field, enum value or argument
-fails with "cannot predict". No case returns one yet. Where the query selects
+`__Type` results only. Where a query selects `definition`, a coordinate for an
+input field, enum value or argument fails with "cannot predict". Case 5
+returns input fields and enum values, no arguments, and selects no
+`definition`. A path may leave through an argument and continue over input
+fields, and the checker walks that too. It does not require a path for
+something only an argument reaches, so a runtime that returns none for an
+input field still passes. Three of the mutations break case 5 responses.
+`mutate.mjs` skips those and says so until `case5/prepare.mjs` has downloaded
+the schema. Where the query selects
 only a field's name and type name, two fields with the same name and type on
 different parents look the same. The refusal checks are tied to the error
 wording of these two versions.

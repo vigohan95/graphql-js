@@ -1,0 +1,786 @@
+{
+  "data": {
+    "__search": [
+      {
+        "coordinate": "PullRequestReviewComment.pullRequestReview",
+        "pathsToRoot": [
+          [
+            "Query.node",
+            "PullRequestReviewComment.pullRequestReview"
+          ],
+          [
+            "Query.nodes",
+            "PullRequestReviewComment.pullRequestReview"
+          ],
+          [
+            "Query.node",
+            "Reaction.reactable",
+            "PullRequestReviewComment.pullRequestReview"
+          ]
+        ]
+      },
+      {
+        "coordinate": "DeletePullRequestReviewCommentPayload.pullRequestReviewComment",
+        "pathsToRoot": [
+          [
+            "Mutation.deletePullRequestReviewComment",
+            "DeletePullRequestReviewCommentPayload.pullRequestReviewComment"
+          ]
+        ]
+      },
+      {
+        "coordinate": "UpdatePullRequestReviewCommentPayload.pullRequestReviewComment",
+        "pathsToRoot": [
+          [
+            "Mutation.updatePullRequestReviewComment",
+            "UpdatePullRequestReviewCommentPayload.pullRequestReviewComment"
+          ]
+        ]
+      },
+      {
+        "coordinate": "PullRequestReviewComment.pullRequest",
+        "pathsToRoot": [
+          [
+            "Query.node",
+            "PullRequestReviewComment.pullRequest"
+          ],
+          [
+            "Query.nodes",
+            "PullRequestReviewComment.pullRequest"
+          ],
+          [
+            "Query.node",
+            "Reaction.reactable",
+            "PullRequestReviewComment.pullRequest"
+          ]
+        ]
+      },
+      {
+        "coordinate": "UpdatePullRequestReviewCommentInput.pullRequestReviewCommentId",
+        "pathsToRoot": [
+          [
+            "Mutation.updatePullRequestReviewComment",
+            "UpdatePullRequestReviewCommentInput.pullRequestReviewCommentId"
+          ]
+        ]
+      },
+      {
+        "coordinate": "DeletePullRequestReviewCommentPayload.pullRequestReview",
+        "pathsToRoot": [
+          [
+            "Mutation.deletePullRequestReviewComment",
+            "DeletePullRequestReviewCommentPayload.pullRequestReview"
+          ]
+        ]
+      },
+      {
+        "coordinate": "PullRequestReviewComment.body",
+        "pathsToRoot": [
+          [
+            "Query.node",
+            "PullRequestReviewComment.body"
+          ],
+          [
+            "Query.nodes",
+            "PullRequestReviewComment.body"
+          ],
+          [
+            "Query.node",
+            "Reaction.reactable",
+            "PullRequestReviewComment.body"
+          ]
+        ]
+      },
+      {
+        "coordinate": "PullRequestReviewComment.id",
+        "pathsToRoot": [
+          [
+            "Query.node",
+            "PullRequestReviewComment.id"
+          ],
+          [
+            "Query.nodes",
+            "PullRequestReviewComment.id"
+          ],
+          [
+            "Query.node",
+            "Reaction.reactable",
+            "PullRequestReviewComment.id"
+          ]
+        ]
+      },
+      {
+        "coordinate": "PullRequestReviewComment.replyTo",
+        "pathsToRoot": [
+          [
+            "Query.node",
+            "PullRequestReviewComment.replyTo"
+          ],
+          [
+            "Query.nodes",
+            "PullRequestReviewComment.replyTo"
+          ],
+          [
+            "Query.node",
+            "Reaction.reactable",
+            "PullRequestReviewComment.replyTo"
+          ]
+        ]
+      },
+      {
+        "coordinate": "PullRequestReviewComment.url",
+        "pathsToRoot": [
+          [
+            "Query.node",
+            "PullRequestReviewComment.url"
+          ],
+          [
+            "Query.nodes",
+            "PullRequestReviewComment.url"
+          ],
+          [
+            "Query.node",
+            "Reaction.reactable",
+            "PullRequestReviewComment.url"
+          ]
+        ]
+      },
+      {
+        "coordinate": "PullRequestReviewComment.author",
+        "pathsToRoot": [
+          [
+            "Query.node",
+            "PullRequestReviewComment.author"
+          ],
+          [
+            "Query.nodes",
+            "PullRequestReviewComment.author"
+          ],
+          [
+            "Query.node",
+            "Reaction.reactable",
+            "PullRequestReviewComment.author"
+          ]
+        ]
+      },
+      {
+        "coordinate": "PullRequestReviewComment.createdAt",
+        "pathsToRoot": [
+          [
+            "Query.node",
+            "PullRequestReviewComment.createdAt"
+          ],
+          [
+            "Query.nodes",
+            "PullRequestReviewComment.createdAt"
+          ],
+          [
+            "Query.node",
+            "Reaction.reactable",
+            "PullRequestReviewComment.createdAt"
+          ]
+        ]
+      },
+      {
+        "coordinate": "PullRequestReviewComment.editor",
+        "pathsToRoot": [
+          [
+            "Query.node",
+            "PullRequestReviewComment.editor"
+          ],
+          [
+            "Query.nodes",
+            "PullRequestReviewComment.editor"
+          ],
+          [
+            "Query.node",
+            "Reaction.reactable",
+            "PullRequestReviewComment.editor"
+          ]
+        ]
+      },
+      {
+        "coordinate": "PullRequestReviewComment.path",
+        "pathsToRoot": [
+          [
+            "Query.node",
+            "PullRequestReviewComment.path"
+          ],
+          [
+            "Query.nodes",
+            "PullRequestReviewComment.path"
+          ],
+          [
+            "Query.node",
+            "Reaction.reactable",
+            "PullRequestReviewComment.path"
+          ]
+        ]
+      },
+      {
+        "coordinate": "PullRequestReviewComment.publishedAt",
+        "pathsToRoot": [
+          [
+            "Query.node",
+            "PullRequestReviewComment.publishedAt"
+          ],
+          [
+            "Query.nodes",
+            "PullRequestReviewComment.publishedAt"
+          ],
+          [
+            "Query.node",
+            "Reaction.reactable",
+            "PullRequestReviewComment.publishedAt"
+          ]
+        ]
+      },
+      {
+        "coordinate": "PullRequestReviewComment.state",
+        "pathsToRoot": [
+          [
+            "Query.node",
+            "PullRequestReviewComment.state"
+          ],
+          [
+            "Query.nodes",
+            "PullRequestReviewComment.state"
+          ],
+          [
+            "Query.node",
+            "Reaction.reactable",
+            "PullRequestReviewComment.state"
+          ]
+        ]
+      },
+      {
+        "coordinate": "PullRequestReviewComment.commit",
+        "pathsToRoot": [
+          [
+            "Query.node",
+            "PullRequestReviewComment.commit"
+          ],
+          [
+            "Query.nodes",
+            "PullRequestReviewComment.commit"
+          ],
+          [
+            "Query.node",
+            "Reaction.reactable",
+            "PullRequestReviewComment.commit"
+          ]
+        ]
+      },
+      {
+        "coordinate": "PullRequestReviewComment.outdated",
+        "pathsToRoot": [
+          [
+            "Query.node",
+            "PullRequestReviewComment.outdated"
+          ],
+          [
+            "Query.nodes",
+            "PullRequestReviewComment.outdated"
+          ],
+          [
+            "Query.node",
+            "Reaction.reactable",
+            "PullRequestReviewComment.outdated"
+          ]
+        ]
+      },
+      {
+        "coordinate": "PullRequestReviewComment.updatedAt",
+        "pathsToRoot": [
+          [
+            "Query.node",
+            "PullRequestReviewComment.updatedAt"
+          ],
+          [
+            "Query.nodes",
+            "PullRequestReviewComment.updatedAt"
+          ],
+          [
+            "Query.node",
+            "Reaction.reactable",
+            "PullRequestReviewComment.updatedAt"
+          ]
+        ]
+      },
+      {
+        "coordinate": "AddPullRequestReviewCommentPayload.comment",
+        "pathsToRoot": [
+          [
+            "Mutation.addPullRequestReviewComment",
+            "AddPullRequestReviewCommentPayload.comment"
+          ]
+        ]
+      },
+      {
+        "coordinate": "AddPullRequestReviewCommentInput.pullRequestReviewId",
+        "pathsToRoot": [
+          [
+            "Mutation.addPullRequestReviewComment",
+            "AddPullRequestReviewCommentInput.pullRequestReviewId"
+          ]
+        ]
+      },
+      {
+        "coordinate": "PullRequestReviewComment.draftedAt",
+        "pathsToRoot": [
+          [
+            "Query.node",
+            "PullRequestReviewComment.draftedAt"
+          ],
+          [
+            "Query.nodes",
+            "PullRequestReviewComment.draftedAt"
+          ],
+          [
+            "Query.node",
+            "Reaction.reactable",
+            "PullRequestReviewComment.draftedAt"
+          ]
+        ]
+      },
+      {
+        "coordinate": "PullRequestReviewComment.position",
+        "pathsToRoot": [
+          [
+            "Query.node",
+            "PullRequestReviewComment.position"
+          ],
+          [
+            "Query.nodes",
+            "PullRequestReviewComment.position"
+          ],
+          [
+            "Query.node",
+            "Reaction.reactable",
+            "PullRequestReviewComment.position"
+          ]
+        ]
+      },
+      {
+        "coordinate": "PullRequestReviewComment.isMinimized",
+        "pathsToRoot": [
+          [
+            "Query.node",
+            "PullRequestReviewComment.isMinimized"
+          ],
+          [
+            "Query.nodes",
+            "PullRequestReviewComment.isMinimized"
+          ],
+          [
+            "Query.node",
+            "Reaction.reactable",
+            "PullRequestReviewComment.isMinimized"
+          ]
+        ]
+      },
+      {
+        "coordinate": "PullRequestReviewComment.line",
+        "pathsToRoot": [
+          [
+            "Query.node",
+            "PullRequestReviewComment.line"
+          ],
+          [
+            "Query.nodes",
+            "PullRequestReviewComment.line"
+          ],
+          [
+            "Query.node",
+            "Reaction.reactable",
+            "PullRequestReviewComment.line"
+          ]
+        ]
+      },
+      {
+        "coordinate": "PullRequestReviewComment.repository",
+        "pathsToRoot": [
+          [
+            "Query.node",
+            "PullRequestReviewComment.repository"
+          ],
+          [
+            "Query.nodes",
+            "PullRequestReviewComment.repository"
+          ],
+          [
+            "Query.node",
+            "Reaction.reactable",
+            "PullRequestReviewComment.repository"
+          ]
+        ]
+      },
+      {
+        "coordinate": "PullRequestReviewComment.bodyText",
+        "pathsToRoot": [
+          [
+            "Query.node",
+            "PullRequestReviewComment.bodyText"
+          ],
+          [
+            "Query.nodes",
+            "PullRequestReviewComment.bodyText"
+          ],
+          [
+            "Query.node",
+            "Reaction.reactable",
+            "PullRequestReviewComment.bodyText"
+          ]
+        ]
+      },
+      {
+        "coordinate": "AddPullRequestReviewCommentPayload.commentEdge",
+        "pathsToRoot": [
+          [
+            "Mutation.addPullRequestReviewComment",
+            "AddPullRequestReviewCommentPayload.commentEdge"
+          ]
+        ]
+      },
+      {
+        "coordinate": "PullRequestReviewComment.resourcePath",
+        "pathsToRoot": [
+          [
+            "Query.node",
+            "PullRequestReviewComment.resourcePath"
+          ],
+          [
+            "Query.nodes",
+            "PullRequestReviewComment.resourcePath"
+          ],
+          [
+            "Query.node",
+            "Reaction.reactable",
+            "PullRequestReviewComment.resourcePath"
+          ]
+        ]
+      },
+      {
+        "coordinate": "PullRequestReview.comments",
+        "pathsToRoot": [
+          [
+            "Query.node",
+            "PullRequestReview.comments"
+          ],
+          [
+            "Query.nodes",
+            "PullRequestReview.comments"
+          ],
+          [
+            "Query.node",
+            "PullRequest.viewerLatestReview",
+            "PullRequestReview.comments"
+          ]
+        ]
+      },
+      {
+        "coordinate": "AddPullRequestReviewCommentInput.pullRequestId",
+        "pathsToRoot": [
+          [
+            "Mutation.addPullRequestReviewComment",
+            "AddPullRequestReviewCommentInput.pullRequestId"
+          ]
+        ]
+      },
+      {
+        "coordinate": "PullRequestReviewComment.authorAssociation",
+        "pathsToRoot": [
+          [
+            "Query.node",
+            "PullRequestReviewComment.authorAssociation"
+          ],
+          [
+            "Query.nodes",
+            "PullRequestReviewComment.authorAssociation"
+          ],
+          [
+            "Query.node",
+            "Reaction.reactable",
+            "PullRequestReviewComment.authorAssociation"
+          ]
+        ]
+      },
+      {
+        "coordinate": "PullRequestReviewComment.diffHunk",
+        "pathsToRoot": [
+          [
+            "Query.node",
+            "PullRequestReviewComment.diffHunk"
+          ],
+          [
+            "Query.nodes",
+            "PullRequestReviewComment.diffHunk"
+          ],
+          [
+            "Query.node",
+            "Reaction.reactable",
+            "PullRequestReviewComment.diffHunk"
+          ]
+        ]
+      },
+      {
+        "coordinate": "PullRequestReviewComment.originalCommit",
+        "pathsToRoot": [
+          [
+            "Query.node",
+            "PullRequestReviewComment.originalCommit"
+          ],
+          [
+            "Query.nodes",
+            "PullRequestReviewComment.originalCommit"
+          ],
+          [
+            "Query.node",
+            "Reaction.reactable",
+            "PullRequestReviewComment.originalCommit"
+          ]
+        ]
+      },
+      {
+        "coordinate": "UpdatePullRequestReviewCommentInput.body",
+        "pathsToRoot": [
+          [
+            "Mutation.updatePullRequestReviewComment",
+            "UpdatePullRequestReviewCommentInput.body"
+          ]
+        ]
+      },
+      {
+        "coordinate": "PullRequestReviewComment.originalPosition",
+        "pathsToRoot": [
+          [
+            "Query.node",
+            "PullRequestReviewComment.originalPosition"
+          ],
+          [
+            "Query.nodes",
+            "PullRequestReviewComment.originalPosition"
+          ],
+          [
+            "Query.node",
+            "Reaction.reactable",
+            "PullRequestReviewComment.originalPosition"
+          ]
+        ]
+      },
+      {
+        "coordinate": "PullRequestReviewComment.startLine",
+        "pathsToRoot": [
+          [
+            "Query.node",
+            "PullRequestReviewComment.startLine"
+          ],
+          [
+            "Query.nodes",
+            "PullRequestReviewComment.startLine"
+          ],
+          [
+            "Query.node",
+            "Reaction.reactable",
+            "PullRequestReviewComment.startLine"
+          ]
+        ]
+      },
+      {
+        "coordinate": "DeletePullRequestReviewCommentInput.id",
+        "pathsToRoot": [
+          [
+            "Mutation.deletePullRequestReviewComment",
+            "DeletePullRequestReviewCommentInput.id"
+          ]
+        ]
+      },
+      {
+        "coordinate": "AddPullRequestReviewCommentInput.inReplyTo",
+        "pathsToRoot": [
+          [
+            "Mutation.addPullRequestReviewComment",
+            "AddPullRequestReviewCommentInput.inReplyTo"
+          ]
+        ]
+      },
+      {
+        "coordinate": "PullRequestReviewComment.bodyHTML",
+        "pathsToRoot": [
+          [
+            "Query.node",
+            "PullRequestReviewComment.bodyHTML"
+          ],
+          [
+            "Query.nodes",
+            "PullRequestReviewComment.bodyHTML"
+          ],
+          [
+            "Query.node",
+            "Reaction.reactable",
+            "PullRequestReviewComment.bodyHTML"
+          ]
+        ]
+      },
+      {
+        "coordinate": "AddPullRequestReviewCommentInput.body",
+        "pathsToRoot": [
+          [
+            "Mutation.addPullRequestReviewComment",
+            "AddPullRequestReviewCommentInput.body"
+          ]
+        ]
+      },
+      {
+        "coordinate": "AddPullRequestReviewCommentInput.path",
+        "pathsToRoot": [
+          [
+            "Mutation.addPullRequestReviewComment",
+            "AddPullRequestReviewCommentInput.path"
+          ]
+        ]
+      },
+      {
+        "coordinate": "AddPullRequestReviewCommentInput.position",
+        "pathsToRoot": [
+          [
+            "Mutation.addPullRequestReviewComment",
+            "AddPullRequestReviewCommentInput.position"
+          ]
+        ]
+      },
+      {
+        "coordinate": "PullRequestReviewComment.databaseId",
+        "pathsToRoot": [
+          [
+            "Query.node",
+            "PullRequestReviewComment.databaseId"
+          ],
+          [
+            "Query.nodes",
+            "PullRequestReviewComment.databaseId"
+          ],
+          [
+            "Query.node",
+            "Reaction.reactable",
+            "PullRequestReviewComment.databaseId"
+          ]
+        ]
+      },
+      {
+        "coordinate": "PullRequestReviewComment.originalLine",
+        "pathsToRoot": [
+          [
+            "Query.node",
+            "PullRequestReviewComment.originalLine"
+          ],
+          [
+            "Query.nodes",
+            "PullRequestReviewComment.originalLine"
+          ],
+          [
+            "Query.node",
+            "Reaction.reactable",
+            "PullRequestReviewComment.originalLine"
+          ]
+        ]
+      },
+      {
+        "coordinate": "PullRequestReviewThread.comments",
+        "pathsToRoot": [
+          [
+            "Query.node",
+            "PullRequestReviewThread.comments"
+          ],
+          [
+            "Query.nodes",
+            "PullRequestReviewThread.comments"
+          ],
+          [
+            "Mutation.addComment",
+            "AddCommentPayload.subject",
+            "PullRequestReviewThread.comments"
+          ]
+        ]
+      },
+      {
+        "coordinate": "PullRequestReviewComment.subjectType",
+        "pathsToRoot": [
+          [
+            "Query.node",
+            "PullRequestReviewComment.subjectType"
+          ],
+          [
+            "Query.nodes",
+            "PullRequestReviewComment.subjectType"
+          ],
+          [
+            "Query.node",
+            "Reaction.reactable",
+            "PullRequestReviewComment.subjectType"
+          ]
+        ]
+      },
+      {
+        "coordinate": "PullRequestReviewComment.lastEditedAt",
+        "pathsToRoot": [
+          [
+            "Query.node",
+            "PullRequestReviewComment.lastEditedAt"
+          ],
+          [
+            "Query.nodes",
+            "PullRequestReviewComment.lastEditedAt"
+          ],
+          [
+            "Query.node",
+            "Reaction.reactable",
+            "PullRequestReviewComment.lastEditedAt"
+          ]
+        ]
+      },
+      {
+        "coordinate": "PullRequestReviewCommentState.PENDING",
+        "pathsToRoot": [
+          [
+            "Query.node",
+            "PullRequestReviewComment.state",
+            "PullRequestReviewCommentState.PENDING"
+          ],
+          [
+            "Query.nodes",
+            "PullRequestReviewComment.state",
+            "PullRequestReviewCommentState.PENDING"
+          ],
+          [
+            "Query.node",
+            "Reaction.reactable",
+            "PullRequestReviewComment.state",
+            "PullRequestReviewCommentState.PENDING"
+          ]
+        ]
+      },
+      {
+        "coordinate": "PullRequestReviewCommentState.SUBMITTED",
+        "pathsToRoot": [
+          [
+            "Query.node",
+            "PullRequestReviewComment.state",
+            "PullRequestReviewCommentState.SUBMITTED"
+          ],
+          [
+            "Query.nodes",
+            "PullRequestReviewComment.state",
+            "PullRequestReviewCommentState.SUBMITTED"
+          ],
+          [
+            "Query.node",
+            "Reaction.reactable",
+            "PullRequestReviewComment.state",
+            "PullRequestReviewCommentState.SUBMITTED"
+          ]
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,720 @@
+{
+  "data": {
+    "__search": [
+      {
+        "coordinate": "Label.repository",
+        "pathsToRoot": [
+          [
+            "Query.node",
+            "Label.repository"
+          ],
+          [
+            "Query.nodes",
+            "Label.repository"
+          ],
+          [
+            "Query.node",
+            "LabeledEvent.label",
+            "Label.repository"
+          ]
+        ]
+      },
+      {
+        "coordinate": "Label.issues",
+        "pathsToRoot": [
+          [
+            "Query.node",
+            "Label.issues"
+          ],
+          [
+            "Query.nodes",
+            "Label.issues"
+          ],
+          [
+            "Query.node",
+            "LabeledEvent.label",
+            "Label.issues"
+          ]
+        ]
+      },
+      {
+        "coordinate": "Label.color",
+        "pathsToRoot": [
+          [
+            "Query.node",
+            "Label.color"
+          ],
+          [
+            "Query.nodes",
+            "Label.color"
+          ],
+          [
+            "Query.node",
+            "LabeledEvent.label",
+            "Label.color"
+          ]
+        ]
+      },
+      {
+        "coordinate": "Label.description",
+        "pathsToRoot": [
+          [
+            "Query.node",
+            "Label.description"
+          ],
+          [
+            "Query.nodes",
+            "Label.description"
+          ],
+          [
+            "Query.node",
+            "LabeledEvent.label",
+            "Label.description"
+          ]
+        ]
+      },
+      {
+        "coordinate": "Label.name",
+        "pathsToRoot": [
+          [
+            "Query.node",
+            "Label.name"
+          ],
+          [
+            "Query.nodes",
+            "Label.name"
+          ],
+          [
+            "Query.node",
+            "LabeledEvent.label",
+            "Label.name"
+          ]
+        ]
+      },
+      {
+        "coordinate": "Label.url",
+        "pathsToRoot": [
+          [
+            "Query.node",
+            "Label.url"
+          ],
+          [
+            "Query.nodes",
+            "Label.url"
+          ],
+          [
+            "Query.node",
+            "LabeledEvent.label",
+            "Label.url"
+          ]
+        ]
+      },
+      {
+        "coordinate": "Label.id",
+        "pathsToRoot": [
+          [
+            "Query.node",
+            "Label.id"
+          ],
+          [
+            "Query.nodes",
+            "Label.id"
+          ],
+          [
+            "Query.node",
+            "LabeledEvent.label",
+            "Label.id"
+          ]
+        ]
+      },
+      {
+        "coordinate": "Label.createdAt",
+        "pathsToRoot": [
+          [
+            "Query.node",
+            "Label.createdAt"
+          ],
+          [
+            "Query.nodes",
+            "Label.createdAt"
+          ],
+          [
+            "Query.node",
+            "LabeledEvent.label",
+            "Label.createdAt"
+          ]
+        ]
+      },
+      {
+        "coordinate": "Label.isDefault",
+        "pathsToRoot": [
+          [
+            "Query.node",
+            "Label.isDefault"
+          ],
+          [
+            "Query.nodes",
+            "Label.isDefault"
+          ],
+          [
+            "Query.node",
+            "LabeledEvent.label",
+            "Label.isDefault"
+          ]
+        ]
+      },
+      {
+        "coordinate": "Label.updatedAt",
+        "pathsToRoot": [
+          [
+            "Query.node",
+            "Label.updatedAt"
+          ],
+          [
+            "Query.nodes",
+            "Label.updatedAt"
+          ],
+          [
+            "Query.node",
+            "LabeledEvent.label",
+            "Label.updatedAt"
+          ]
+        ]
+      },
+      {
+        "coordinate": "Label.resourcePath",
+        "pathsToRoot": [
+          [
+            "Query.node",
+            "Label.resourcePath"
+          ],
+          [
+            "Query.nodes",
+            "Label.resourcePath"
+          ],
+          [
+            "Query.node",
+            "LabeledEvent.label",
+            "Label.resourcePath"
+          ]
+        ]
+      },
+      {
+        "coordinate": "CreateLabelPayload.label",
+        "pathsToRoot": [
+          [
+            "Mutation.createLabel",
+            "CreateLabelPayload.label"
+          ]
+        ]
+      },
+      {
+        "coordinate": "UpdateLabelPayload.label",
+        "pathsToRoot": [
+          [
+            "Mutation.updateLabel",
+            "UpdateLabelPayload.label"
+          ]
+        ]
+      },
+      {
+        "coordinate": "Label.pullRequests",
+        "pathsToRoot": [
+          [
+            "Query.node",
+            "Label.pullRequests"
+          ],
+          [
+            "Query.nodes",
+            "Label.pullRequests"
+          ],
+          [
+            "Query.node",
+            "LabeledEvent.label",
+            "Label.pullRequests"
+          ]
+        ]
+      },
+      {
+        "coordinate": "CreateLabelInput.repositoryId",
+        "pathsToRoot": [
+          [
+            "Mutation.createLabel",
+            "CreateLabelInput.repositoryId"
+          ]
+        ]
+      },
+      {
+        "coordinate": "IssueTemplate.labels",
+        "pathsToRoot": [
+          [
+            "Query.node",
+            "Repository.issueTemplates",
+            "IssueTemplate.labels"
+          ],
+          [
+            "Query.nodes",
+            "Repository.issueTemplates",
+            "IssueTemplate.labels"
+          ],
+          [
+            "Query.repository",
+            "Repository.issueTemplates",
+            "IssueTemplate.labels"
+          ]
+        ]
+      },
+      {
+        "coordinate": "CreateIssueInput.labelIds",
+        "pathsToRoot": [
+          [
+            "Mutation.createIssue",
+            "CreateIssueInput.labelIds"
+          ]
+        ]
+      },
+      {
+        "coordinate": "UpdateIssueInput.labelIds",
+        "pathsToRoot": [
+          [
+            "Mutation.updateIssue",
+            "UpdateIssueInput.labelIds"
+          ]
+        ]
+      },
+      {
+        "coordinate": "IssueFilters.labels",
+        "pathsToRoot": [
+          [
+            "Query.node",
+            "IssueType.issues",
+            "IssueFilters.labels"
+          ],
+          [
+            "Query.node",
+            "Label.issues",
+            "IssueFilters.labels"
+          ],
+          [
+            "Query.node",
+            "Milestone.issues",
+            "IssueFilters.labels"
+          ]
+        ]
+      },
+      {
+        "coordinate": "AddLabelsToLabelableInput.labelIds",
+        "pathsToRoot": [
+          [
+            "Mutation.addLabelsToLabelable",
+            "AddLabelsToLabelableInput.labelIds"
+          ]
+        ]
+      },
+      {
+        "coordinate": "RemoveLabelsFromLabelableInput.labelIds",
+        "pathsToRoot": [
+          [
+            "Mutation.removeLabelsFromLabelable",
+            "RemoveLabelsFromLabelableInput.labelIds"
+          ]
+        ]
+      },
+      {
+        "coordinate": "Issue.labels",
+        "pathsToRoot": [
+          [
+            "Query.node",
+            "Issue.labels"
+          ],
+          [
+            "Query.nodes",
+            "Issue.labels"
+          ],
+          [
+            "Query.resource",
+            "Issue.labels"
+          ]
+        ]
+      },
+      {
+        "coordinate": "Repository.label",
+        "pathsToRoot": [
+          [
+            "Query.node",
+            "Repository.label"
+          ],
+          [
+            "Query.nodes",
+            "Repository.label"
+          ],
+          [
+            "Query.repository",
+            "Repository.label"
+          ]
+        ]
+      },
+      {
+        "coordinate": "LabelOrderField.ISSUE_COUNT",
+        "pathsToRoot": [
+          [
+            "Query.node",
+            "Discussion.labels",
+            "LabelOrder.field",
+            "LabelOrderField.ISSUE_COUNT"
+          ],
+          [
+            "Query.node",
+            "Issue.labels",
+            "LabelOrder.field",
+            "LabelOrderField.ISSUE_COUNT"
+          ],
+          [
+            "Query.node",
+            "PullRequest.labels",
+            "LabelOrder.field",
+            "LabelOrderField.ISSUE_COUNT"
+          ]
+        ]
+      },
+      {
+        "coordinate": "IssueType.issues",
+        "pathsToRoot": [
+          [
+            "Query.node",
+            "IssueType.issues"
+          ],
+          [
+            "Query.nodes",
+            "IssueType.issues"
+          ],
+          [
+            "Query.node",
+            "Issue.issueType",
+            "IssueType.issues"
+          ]
+        ]
+      },
+      {
+        "coordinate": "Repository.issues",
+        "pathsToRoot": [
+          [
+            "Query.node",
+            "Repository.issues"
+          ],
+          [
+            "Query.nodes",
+            "Repository.issues"
+          ],
+          [
+            "Query.repository",
+            "Repository.issues"
+          ]
+        ]
+      },
+      {
+        "coordinate": "Issue.viewerCanLabel",
+        "pathsToRoot": [
+          [
+            "Query.node",
+            "Issue.viewerCanLabel"
+          ],
+          [
+            "Query.nodes",
+            "Issue.viewerCanLabel"
+          ],
+          [
+            "Query.resource",
+            "Issue.viewerCanLabel"
+          ]
+        ]
+      },
+      {
+        "coordinate": "Repository.labels",
+        "pathsToRoot": [
+          [
+            "Query.node",
+            "Repository.labels"
+          ],
+          [
+            "Query.nodes",
+            "Repository.labels"
+          ],
+          [
+            "Query.repository",
+            "Repository.labels"
+          ]
+        ]
+      },
+      {
+        "coordinate": "TransferIssueInput.createLabelsIfMissing",
+        "pathsToRoot": [
+          [
+            "Mutation.transferIssue",
+            "TransferIssueInput.createLabelsIfMissing"
+          ]
+        ]
+      },
+      {
+        "coordinate": "CreateLabelInput.name",
+        "pathsToRoot": [
+          [
+            "Mutation.createLabel",
+            "CreateLabelInput.name"
+          ]
+        ]
+      },
+      {
+        "coordinate": "UpdateLabelInput.name",
+        "pathsToRoot": [
+          [
+            "Mutation.updateLabel",
+            "UpdateLabelInput.name"
+          ]
+        ]
+      },
+      {
+        "coordinate": "DeleteLabelInput.id",
+        "pathsToRoot": [
+          [
+            "Mutation.deleteLabel",
+            "DeleteLabelInput.id"
+          ]
+        ]
+      },
+      {
+        "coordinate": "UpdateLabelInput.id",
+        "pathsToRoot": [
+          [
+            "Mutation.updateLabel",
+            "UpdateLabelInput.id"
+          ]
+        ]
+      },
+      {
+        "coordinate": "CreateLabelInput.description",
+        "pathsToRoot": [
+          [
+            "Mutation.createLabel",
+            "CreateLabelInput.description"
+          ]
+        ]
+      },
+      {
+        "coordinate": "UpdateLabelInput.description",
+        "pathsToRoot": [
+          [
+            "Mutation.updateLabel",
+            "UpdateLabelInput.description"
+          ]
+        ]
+      },
+      {
+        "coordinate": "Label",
+        "pathsToRoot": [
+          [
+            "Query.node"
+          ],
+          [
+            "Query.nodes"
+          ],
+          [
+            "Query.node",
+            "LabeledEvent.label"
+          ]
+        ]
+      },
+      {
+        "coordinate": "ProjectV2ItemFieldLabelValue.labels",
+        "pathsToRoot": [
+          [
+            "Query.node",
+            "ProjectV2Item.fieldValueByName",
+            "ProjectV2ItemFieldLabelValue.labels"
+          ],
+          [
+            "Query.nodes",
+            "ProjectV2Item.fieldValueByName",
+            "ProjectV2ItemFieldLabelValue.labels"
+          ],
+          [
+            "Query.node",
+            "ProjectV2Item.fieldValues",
+            "ProjectV2ItemFieldValueConnection.nodes",
+            "ProjectV2ItemFieldLabelValue.labels"
+          ]
+        ]
+      },
+      {
+        "coordinate": "CreateLabelInput.color",
+        "pathsToRoot": [
+          [
+            "Mutation.createLabel",
+            "CreateLabelInput.color"
+          ]
+        ]
+      },
+      {
+        "coordinate": "UpdateLabelInput.color",
+        "pathsToRoot": [
+          [
+            "Mutation.updateLabel",
+            "UpdateLabelInput.color"
+          ]
+        ]
+      },
+      {
+        "coordinate": "RemoveLabelsFromLabelablePayload.labelable",
+        "pathsToRoot": [
+          [
+            "Mutation.removeLabelsFromLabelable",
+            "RemoveLabelsFromLabelablePayload.labelable"
+          ]
+        ]
+      },
+      {
+        "coordinate": "LabelOrder.field",
+        "pathsToRoot": [
+          [
+            "Query.node",
+            "Discussion.labels",
+            "LabelOrder.field"
+          ],
+          [
+            "Query.node",
+            "Issue.labels",
+            "LabelOrder.field"
+          ],
+          [
+            "Query.node",
+            "PullRequest.labels",
+            "LabelOrder.field"
+          ]
+        ]
+      },
+      {
+        "coordinate": "LabelOrder.direction",
+        "pathsToRoot": [
+          [
+            "Query.node",
+            "Discussion.labels",
+            "LabelOrder.direction"
+          ],
+          [
+            "Query.node",
+            "Issue.labels",
+            "LabelOrder.direction"
+          ],
+          [
+            "Query.node",
+            "PullRequest.labels",
+            "LabelOrder.direction"
+          ]
+        ]
+      },
+      {
+        "coordinate": "CreateIssueInput.issueTemplate",
+        "pathsToRoot": [
+          [
+            "Mutation.createIssue",
+            "CreateIssueInput.issueTemplate"
+          ]
+        ]
+      },
+      {
+        "coordinate": "RemoveLabelsFromLabelableInput.labelableId",
+        "pathsToRoot": [
+          [
+            "Mutation.removeLabelsFromLabelable",
+            "RemoveLabelsFromLabelableInput.labelableId"
+          ]
+        ]
+      },
+      {
+        "coordinate": "PinnedIssue.repository",
+        "pathsToRoot": [
+          [
+            "Query.node",
+            "PinnedIssue.repository"
+          ],
+          [
+            "Query.nodes",
+            "PinnedIssue.repository"
+          ],
+          [
+            "Mutation.addComment",
+            "AddCommentPayload.subject",
+            "PinnedIssue.repository"
+          ]
+        ]
+      },
+      {
+        "coordinate": "AddLabelsToLabelableInput.labelableId",
+        "pathsToRoot": [
+          [
+            "Mutation.addLabelsToLabelable",
+            "AddLabelsToLabelableInput.labelableId"
+          ]
+        ]
+      },
+      {
+        "coordinate": "ClearLabelsFromLabelableInput.labelableId",
+        "pathsToRoot": [
+          [
+            "Mutation.clearLabelsFromLabelable",
+            "ClearLabelsFromLabelableInput.labelableId"
+          ]
+        ]
+      },
+      {
+        "coordinate": "LabelConnection.edges",
+        "pathsToRoot": [
+          [
+            "Query.node",
+            "Discussion.labels",
+            "LabelConnection.edges"
+          ],
+          [
+            "Query.node",
+            "Issue.labels",
+            "LabelConnection.edges"
+          ],
+          [
+            "Query.node",
+            "PullRequest.labels",
+            "LabelConnection.edges"
+          ]
+        ]
+      },
+      {
+        "coordinate": "LabelConnection.nodes",
+        "pathsToRoot": [
+          [
+            "Query.node",
+            "Discussion.labels",
+            "LabelConnection.nodes"
+          ],
+          [
+            "Query.node",
+            "Issue.labels",
+            "LabelConnection.nodes"
+          ],
+          [
+            "Query.node",
+            "PullRequest.labels",
+            "LabelConnection.nodes"
+          ]
+        ]
+      },
+      {
+        "coordinate": "AddLabelsToLabelablePayload.labelable",
+        "pathsToRoot": [
+          [
+            "Mutation.addLabelsToLabelable",
+            "AddLabelsToLabelablePayload.labelable"
+          ]
+        ]
+      }
+    ]
+  }
+}

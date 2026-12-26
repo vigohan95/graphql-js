@@ -1,0 +1,6 @@
+{
+  __search(query: "commit author email", first: 50) {
+    coordinate
+    pathsToRoot
+  }
+}

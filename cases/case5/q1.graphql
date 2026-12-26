@@ -1,0 +1,6 @@
+{
+  __search(query: "pull request review comments", first: 50) {
+    coordinate
+    pathsToRoot
+  }
+}

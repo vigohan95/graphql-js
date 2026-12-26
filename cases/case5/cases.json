@@ -1,0 +1,38 @@
+{
+  "runtimes": ["graphql-js-5fc0bb1", "hotchocolate-16.8.3"],
+  "cases": [
+    {
+      "id": "q1",
+      "doc": "q1.graphql",
+      "flags": [],
+      "expect": "answered"
+    },
+    {
+      "id": "q2",
+      "doc": "q2.graphql",
+      "flags": [],
+      "expect": "answered"
+    },
+    {
+      "id": "q3",
+      "doc": "q3.graphql",
+      "flags": [],
+      "expect": "answered"
+    },
+    {
+      "id": "q4",
+      "doc": "q4.graphql",
+      "flags": [],
+      "expect": "answered",
+      "noPath": {
+        "hotchocolate-16.8.3": ["ProfileOwner.email", "Comment.viewerDidAuthor"]
+      }
+    },
+    {
+      "id": "q5",
+      "doc": "q5.graphql",
+      "flags": [],
+      "expect": "answered"
+    }
+  ]
+}

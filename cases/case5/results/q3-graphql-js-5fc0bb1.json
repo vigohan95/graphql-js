@@ -1,0 +1,929 @@
+{
+  "data": {
+    "__search": [
+      {
+        "coordinate": "TeamAddMemberAuditEntry.organization",
+        "pathsToRoot": [
+          [
+            "Query.node",
+            "TeamAddMemberAuditEntry.organization"
+          ],
+          [
+            "Query.nodes",
+            "TeamAddMemberAuditEntry.organization"
+          ],
+          [
+            "Mutation.addComment",
+            "AddCommentPayload.subject",
+            "TeamAddMemberAuditEntry.organization"
+          ]
+        ]
+      },
+      {
+        "coordinate": "TeamRemoveMemberAuditEntry.organization",
+        "pathsToRoot": [
+          [
+            "Query.node",
+            "TeamRemoveMemberAuditEntry.organization"
+          ],
+          [
+            "Query.nodes",
+            "TeamRemoveMemberAuditEntry.organization"
+          ],
+          [
+            "Mutation.addComment",
+            "AddCommentPayload.subject",
+            "TeamRemoveMemberAuditEntry.organization"
+          ]
+        ]
+      },
+      {
+        "coordinate": "TeamAddMemberAuditEntry.organizationName",
+        "pathsToRoot": [
+          [
+            "Query.node",
+            "TeamAddMemberAuditEntry.organizationName"
+          ],
+          [
+            "Query.nodes",
+            "TeamAddMemberAuditEntry.organizationName"
+          ],
+          [
+            "Mutation.addComment",
+            "AddCommentPayload.subject",
+            "TeamAddMemberAuditEntry.organizationName"
+          ]
+        ]
+      },
+      {
+        "coordinate": "TeamRemoveMemberAuditEntry.organizationName",
+        "pathsToRoot": [
+          [
+            "Query.node",
+            "TeamRemoveMemberAuditEntry.organizationName"
+          ],
+          [
+            "Query.nodes",
+            "TeamRemoveMemberAuditEntry.organizationName"
+          ],
+          [
+            "Mutation.addComment",
+            "AddCommentPayload.subject",
+            "TeamRemoveMemberAuditEntry.organizationName"
+          ]
+        ]
+      },
+      {
+        "coordinate": "TeamAddMemberAuditEntry.organizationUrl",
+        "pathsToRoot": [
+          [
+            "Query.node",
+            "TeamAddMemberAuditEntry.organizationUrl"
+          ],
+          [
+            "Query.nodes",
+            "TeamAddMemberAuditEntry.organizationUrl"
+          ],
+          [
+            "Mutation.addComment",
+            "AddCommentPayload.subject",
+            "TeamAddMemberAuditEntry.organizationUrl"
+          ]
+        ]
+      },
+      {
+        "coordinate": "TeamRemoveMemberAuditEntry.organizationUrl",
+        "pathsToRoot": [
+          [
+            "Query.node",
+            "TeamRemoveMemberAuditEntry.organizationUrl"
+          ],
+          [
+            "Query.nodes",
+            "TeamRemoveMemberAuditEntry.organizationUrl"
+          ],
+          [
+            "Mutation.addComment",
+            "AddCommentPayload.subject",
+            "TeamRemoveMemberAuditEntry.organizationUrl"
+          ]
+        ]
+      },
+      {
+        "coordinate": "Organization.team",
+        "pathsToRoot": [
+          [
+            "Query.node",
+            "Organization.team"
+          ],
+          [
+            "Query.nodes",
+            "Organization.team"
+          ],
+          [
+            "Query.organization",
+            "Organization.team"
+          ]
+        ]
+      },
+      {
+        "coordinate": "TeamAddMemberAuditEntry.organizationResourcePath",
+        "pathsToRoot": [
+          [
+            "Query.node",
+            "TeamAddMemberAuditEntry.organizationResourcePath"
+          ],
+          [
+            "Query.nodes",
+            "TeamAddMemberAuditEntry.organizationResourcePath"
+          ],
+          [
+            "Mutation.addComment",
+            "AddCommentPayload.subject",
+            "TeamAddMemberAuditEntry.organizationResourcePath"
+          ]
+        ]
+      },
+      {
+        "coordinate": "TeamRemoveMemberAuditEntry.organizationResourcePath",
+        "pathsToRoot": [
+          [
+            "Query.node",
+            "TeamRemoveMemberAuditEntry.organizationResourcePath"
+          ],
+          [
+            "Query.nodes",
+            "TeamRemoveMemberAuditEntry.organizationResourcePath"
+          ],
+          [
+            "Mutation.addComment",
+            "AddCommentPayload.subject",
+            "TeamRemoveMemberAuditEntry.organizationResourcePath"
+          ]
+        ]
+      },
+      {
+        "coordinate": "Team.organization",
+        "pathsToRoot": [
+          [
+            "Query.node",
+            "Team.organization"
+          ],
+          [
+            "Query.nodes",
+            "Team.organization"
+          ],
+          [
+            "Query.node",
+            "BypassForcePushAllowance.actor",
+            "Team.organization"
+          ]
+        ]
+      },
+      {
+        "coordinate": "TeamMemberRole.MEMBER",
+        "pathsToRoot": [
+          [
+            "Query.node",
+            "Team.members",
+            "TeamMemberRole.MEMBER"
+          ],
+          [
+            "Query.nodes",
+            "Team.members",
+            "TeamMemberRole.MEMBER"
+          ],
+          [
+            "Query.node",
+            "BypassForcePushAllowance.actor",
+            "Team.members",
+            "TeamMemberRole.MEMBER"
+          ]
+        ]
+      },
+      {
+        "coordinate": "Organization.teamsUrl",
+        "pathsToRoot": [
+          [
+            "Query.node",
+            "Organization.teamsUrl"
+          ],
+          [
+            "Query.nodes",
+            "Organization.teamsUrl"
+          ],
+          [
+            "Query.organization",
+            "Organization.teamsUrl"
+          ]
+        ]
+      },
+      {
+        "coordinate": "TeamAddMemberAuditEntry.team",
+        "pathsToRoot": [
+          [
+            "Query.node",
+            "TeamAddMemberAuditEntry.team"
+          ],
+          [
+            "Query.nodes",
+            "TeamAddMemberAuditEntry.team"
+          ],
+          [
+            "Mutation.addComment",
+            "AddCommentPayload.subject",
+            "TeamAddMemberAuditEntry.team"
+          ]
+        ]
+      },
+      {
+        "coordinate": "TeamRemoveMemberAuditEntry.team",
+        "pathsToRoot": [
+          [
+            "Query.node",
+            "TeamRemoveMemberAuditEntry.team"
+          ],
+          [
+            "Query.nodes",
+            "TeamRemoveMemberAuditEntry.team"
+          ],
+          [
+            "Mutation.addComment",
+            "AddCommentPayload.subject",
+            "TeamRemoveMemberAuditEntry.team"
+          ]
+        ]
+      },
+      {
+        "coordinate": "Team.membersUrl",
+        "pathsToRoot": [
+          [
+            "Query.node",
+            "Team.membersUrl"
+          ],
+          [
+            "Query.nodes",
+            "Team.membersUrl"
+          ],
+          [
+            "Query.node",
+            "BypassForcePushAllowance.actor",
+            "Team.membersUrl"
+          ]
+        ]
+      },
+      {
+        "coordinate": "Organization.teamsResourcePath",
+        "pathsToRoot": [
+          [
+            "Query.node",
+            "Organization.teamsResourcePath"
+          ],
+          [
+            "Query.nodes",
+            "Organization.teamsResourcePath"
+          ],
+          [
+            "Query.organization",
+            "Organization.teamsResourcePath"
+          ]
+        ]
+      },
+      {
+        "coordinate": "TeamAddMemberAuditEntry.teamName",
+        "pathsToRoot": [
+          [
+            "Query.node",
+            "TeamAddMemberAuditEntry.teamName"
+          ],
+          [
+            "Query.nodes",
+            "TeamAddMemberAuditEntry.teamName"
+          ],
+          [
+            "Mutation.addComment",
+            "AddCommentPayload.subject",
+            "TeamAddMemberAuditEntry.teamName"
+          ]
+        ]
+      },
+      {
+        "coordinate": "TeamRemoveMemberAuditEntry.teamName",
+        "pathsToRoot": [
+          [
+            "Query.node",
+            "TeamRemoveMemberAuditEntry.teamName"
+          ],
+          [
+            "Query.nodes",
+            "TeamRemoveMemberAuditEntry.teamName"
+          ],
+          [
+            "Mutation.addComment",
+            "AddCommentPayload.subject",
+            "TeamRemoveMemberAuditEntry.teamName"
+          ]
+        ]
+      },
+      {
+        "coordinate": "TeamAddMemberAuditEntry.teamUrl",
+        "pathsToRoot": [
+          [
+            "Query.node",
+            "TeamAddMemberAuditEntry.teamUrl"
+          ],
+          [
+            "Query.nodes",
+            "TeamAddMemberAuditEntry.teamUrl"
+          ],
+          [
+            "Mutation.addComment",
+            "AddCommentPayload.subject",
+            "TeamAddMemberAuditEntry.teamUrl"
+          ]
+        ]
+      },
+      {
+        "coordinate": "TeamRemoveMemberAuditEntry.teamUrl",
+        "pathsToRoot": [
+          [
+            "Query.node",
+            "TeamRemoveMemberAuditEntry.teamUrl"
+          ],
+          [
+            "Query.nodes",
+            "TeamRemoveMemberAuditEntry.teamUrl"
+          ],
+          [
+            "Mutation.addComment",
+            "AddCommentPayload.subject",
+            "TeamRemoveMemberAuditEntry.teamUrl"
+          ]
+        ]
+      },
+      {
+        "coordinate": "Organization.viewerIsAMember",
+        "pathsToRoot": [
+          [
+            "Query.node",
+            "Organization.viewerIsAMember"
+          ],
+          [
+            "Query.nodes",
+            "Organization.viewerIsAMember"
+          ],
+          [
+            "Query.organization",
+            "Organization.viewerIsAMember"
+          ]
+        ]
+      },
+      {
+        "coordinate": "Team.membersResourcePath",
+        "pathsToRoot": [
+          [
+            "Query.node",
+            "Team.membersResourcePath"
+          ],
+          [
+            "Query.nodes",
+            "Team.membersResourcePath"
+          ],
+          [
+            "Query.node",
+            "BypassForcePushAllowance.actor",
+            "Team.membersResourcePath"
+          ]
+        ]
+      },
+      {
+        "coordinate": "EnterpriseTeam.enterpriseTeamMembers",
+        "pathsToRoot": [
+          [
+            "Query.node",
+            "EnterpriseTeam.enterpriseTeamMembers"
+          ],
+          [
+            "Query.nodes",
+            "EnterpriseTeam.enterpriseTeamMembers"
+          ],
+          [
+            "Query.enterprise",
+            "Enterprise.enterpriseTeam",
+            "EnterpriseTeam.enterpriseTeamMembers"
+          ]
+        ]
+      },
+      {
+        "coordinate": "Organization.viewerCanCreateTeams",
+        "pathsToRoot": [
+          [
+            "Query.node",
+            "Organization.viewerCanCreateTeams"
+          ],
+          [
+            "Query.nodes",
+            "Organization.viewerCanCreateTeams"
+          ],
+          [
+            "Query.organization",
+            "Organization.viewerCanCreateTeams"
+          ]
+        ]
+      },
+      {
+        "coordinate": "Organization.newTeamUrl",
+        "pathsToRoot": [
+          [
+            "Query.node",
+            "Organization.newTeamUrl"
+          ],
+          [
+            "Query.nodes",
+            "Organization.newTeamUrl"
+          ],
+          [
+            "Query.organization",
+            "Organization.newTeamUrl"
+          ]
+        ]
+      },
+      {
+        "coordinate": "Team.memberStatuses",
+        "pathsToRoot": [
+          [
+            "Query.node",
+            "Team.memberStatuses"
+          ],
+          [
+            "Query.nodes",
+            "Team.memberStatuses"
+          ],
+          [
+            "Query.node",
+            "BypassForcePushAllowance.actor",
+            "Team.memberStatuses"
+          ]
+        ]
+      },
+      {
+        "coordinate": "TeamAddMemberAuditEntry.teamResourcePath",
+        "pathsToRoot": [
+          [
+            "Query.node",
+            "TeamAddMemberAuditEntry.teamResourcePath"
+          ],
+          [
+            "Query.nodes",
+            "TeamAddMemberAuditEntry.teamResourcePath"
+          ],
+          [
+            "Mutation.addComment",
+            "AddCommentPayload.subject",
+            "TeamAddMemberAuditEntry.teamResourcePath"
+          ]
+        ]
+      },
+      {
+        "coordinate": "TeamRemoveMemberAuditEntry.teamResourcePath",
+        "pathsToRoot": [
+          [
+            "Query.node",
+            "TeamRemoveMemberAuditEntry.teamResourcePath"
+          ],
+          [
+            "Query.nodes",
+            "TeamRemoveMemberAuditEntry.teamResourcePath"
+          ],
+          [
+            "Mutation.addComment",
+            "AddCommentPayload.subject",
+            "TeamRemoveMemberAuditEntry.teamResourcePath"
+          ]
+        ]
+      },
+      {
+        "coordinate": "Team.members",
+        "pathsToRoot": [
+          [
+            "Query.node",
+            "Team.members"
+          ],
+          [
+            "Query.nodes",
+            "Team.members"
+          ],
+          [
+            "Query.node",
+            "BypassForcePushAllowance.actor",
+            "Team.members"
+          ]
+        ]
+      },
+      {
+        "coordinate": "TeamMemberRole.MAINTAINER",
+        "pathsToRoot": [
+          [
+            "Query.node",
+            "Team.members",
+            "TeamMemberRole.MAINTAINER"
+          ],
+          [
+            "Query.nodes",
+            "Team.members",
+            "TeamMemberRole.MAINTAINER"
+          ],
+          [
+            "Query.node",
+            "BypassForcePushAllowance.actor",
+            "Team.members",
+            "TeamMemberRole.MAINTAINER"
+          ]
+        ]
+      },
+      {
+        "coordinate": "EnterpriseTeam.isViewerMember",
+        "pathsToRoot": [
+          [
+            "Query.node",
+            "EnterpriseTeam.isViewerMember"
+          ],
+          [
+            "Query.nodes",
+            "EnterpriseTeam.isViewerMember"
+          ],
+          [
+            "Query.enterprise",
+            "Enterprise.enterpriseTeam",
+            "EnterpriseTeam.isViewerMember"
+          ]
+        ]
+      },
+      {
+        "coordinate": "TeamMemberOrder.field",
+        "pathsToRoot": [
+          [
+            "Query.node",
+            "Team.members",
+            "TeamMemberOrder.field"
+          ],
+          [
+            "Query.nodes",
+            "Team.members",
+            "TeamMemberOrder.field"
+          ],
+          [
+            "Query.node",
+            "BypassForcePushAllowance.actor",
+            "Team.members",
+            "TeamMemberOrder.field"
+          ]
+        ]
+      },
+      {
+        "coordinate": "Organization.membersWithRole",
+        "pathsToRoot": [
+          [
+            "Query.node",
+            "Organization.membersWithRole"
+          ],
+          [
+            "Query.nodes",
+            "Organization.membersWithRole"
+          ],
+          [
+            "Query.organization",
+            "Organization.membersWithRole"
+          ]
+        ]
+      },
+      {
+        "coordinate": "Team.reviewRequestDelegationMemberCount",
+        "pathsToRoot": [
+          [
+            "Query.node",
+            "Team.reviewRequestDelegationMemberCount"
+          ],
+          [
+            "Query.nodes",
+            "Team.reviewRequestDelegationMemberCount"
+          ],
+          [
+            "Query.node",
+            "BypassForcePushAllowance.actor",
+            "Team.reviewRequestDelegationMemberCount"
+          ]
+        ]
+      },
+      {
+        "coordinate": "Organization.teams",
+        "pathsToRoot": [
+          [
+            "Query.node",
+            "Organization.teams"
+          ],
+          [
+            "Query.nodes",
+            "Organization.teams"
+          ],
+          [
+            "Query.organization",
+            "Organization.teams"
+          ]
+        ]
+      },
+      {
+        "coordinate": "Organization.newTeamResourcePath",
+        "pathsToRoot": [
+          [
+            "Query.node",
+            "Organization.newTeamResourcePath"
+          ],
+          [
+            "Query.nodes",
+            "Organization.newTeamResourcePath"
+          ],
+          [
+            "Query.organization",
+            "Organization.newTeamResourcePath"
+          ]
+        ]
+      },
+      {
+        "coordinate": "TeamAddMemberAuditEntry.id",
+        "pathsToRoot": [
+          [
+            "Query.node",
+            "TeamAddMemberAuditEntry.id"
+          ],
+          [
+            "Query.nodes",
+            "TeamAddMemberAuditEntry.id"
+          ],
+          [
+            "Mutation.addComment",
+            "AddCommentPayload.subject",
+            "TeamAddMemberAuditEntry.id"
+          ]
+        ]
+      },
+      {
+        "coordinate": "TeamRemoveMemberAuditEntry.id",
+        "pathsToRoot": [
+          [
+            "Query.node",
+            "TeamRemoveMemberAuditEntry.id"
+          ],
+          [
+            "Query.nodes",
+            "TeamRemoveMemberAuditEntry.id"
+          ],
+          [
+            "Mutation.addComment",
+            "AddCommentPayload.subject",
+            "TeamRemoveMemberAuditEntry.id"
+          ]
+        ]
+      },
+      {
+        "coordinate": "TeamMemberEdge.memberAccessUrl",
+        "pathsToRoot": [
+          [
+            "Query.node",
+            "Team.members",
+            "TeamMemberConnection.edges",
+            "TeamMemberEdge.memberAccessUrl"
+          ],
+          [
+            "Query.nodes",
+            "Team.members",
+            "TeamMemberConnection.edges",
+            "TeamMemberEdge.memberAccessUrl"
+          ],
+          [
+            "Query.node",
+            "BypassForcePushAllowance.actor",
+            "Team.members",
+            "TeamMemberConnection.edges",
+            "TeamMemberEdge.memberAccessUrl"
+          ]
+        ]
+      },
+      {
+        "coordinate": "Organization.pendingMembers",
+        "pathsToRoot": [
+          [
+            "Query.node",
+            "Organization.pendingMembers"
+          ],
+          [
+            "Query.nodes",
+            "Organization.pendingMembers"
+          ],
+          [
+            "Query.organization",
+            "Organization.pendingMembers"
+          ]
+        ]
+      },
+      {
+        "coordinate": "OrganizationTeamsHovercardContext.relevantTeams",
+        "pathsToRoot": [
+          [
+            "Query.node",
+            "Issue.hovercard",
+            "Hovercard.contexts",
+            "OrganizationTeamsHovercardContext.relevantTeams"
+          ],
+          [
+            "Query.node",
+            "PullRequest.hovercard",
+            "Hovercard.contexts",
+            "OrganizationTeamsHovercardContext.relevantTeams"
+          ],
+          [
+            "Query.node",
+            "User.hovercard",
+            "Hovercard.contexts",
+            "OrganizationTeamsHovercardContext.relevantTeams"
+          ]
+        ]
+      },
+      {
+        "coordinate": "OrganizationMemberRole.MEMBER",
+        "pathsToRoot": [
+          [
+            "Mutation.addEnterpriseOrganizationMember",
+            "AddEnterpriseOrganizationMemberInput.role",
+            "OrganizationMemberRole.MEMBER"
+          ],
+          [
+            "Query.node",
+            "Organization.membersWithRole",
+            "OrganizationMemberConnection.edges",
+            "OrganizationMemberEdge.role",
+            "OrganizationMemberRole.MEMBER"
+          ],
+          [
+            "Query.nodes",
+            "Organization.membersWithRole",
+            "OrganizationMemberConnection.edges",
+            "OrganizationMemberEdge.role",
+            "OrganizationMemberRole.MEMBER"
+          ]
+        ]
+      },
+      {
+        "coordinate": "EnterpriseTeamMemberOrder.field",
+        "pathsToRoot": [
+          [
+            "Query.node",
+            "EnterpriseTeam.enterpriseTeamMembers",
+            "EnterpriseTeamMemberOrder.field"
+          ],
+          [
+            "Query.nodes",
+            "EnterpriseTeam.enterpriseTeamMembers",
+            "EnterpriseTeamMemberOrder.field"
+          ],
+          [
+            "Query.enterprise",
+            "Enterprise.enterpriseTeam",
+            "EnterpriseTeam.enterpriseTeamMembers",
+            "EnterpriseTeamMemberOrder.field"
+          ]
+        ]
+      },
+      {
+        "coordinate": "Organization.memberStatuses",
+        "pathsToRoot": [
+          [
+            "Query.node",
+            "Organization.memberStatuses"
+          ],
+          [
+            "Query.nodes",
+            "Organization.memberStatuses"
+          ],
+          [
+            "Query.organization",
+            "Organization.memberStatuses"
+          ]
+        ]
+      },
+      {
+        "coordinate": "EnterpriseTeam.organizationSelectionType",
+        "pathsToRoot": [
+          [
+            "Query.node",
+            "EnterpriseTeam.organizationSelectionType"
+          ],
+          [
+            "Query.nodes",
+            "EnterpriseTeam.organizationSelectionType"
+          ],
+          [
+            "Query.enterprise",
+            "Enterprise.enterpriseTeam",
+            "EnterpriseTeam.organizationSelectionType"
+          ]
+        ]
+      },
+      {
+        "coordinate": "Organization.membersCanForkPrivateRepositories",
+        "pathsToRoot": [
+          [
+            "Query.node",
+            "Organization.membersCanForkPrivateRepositories"
+          ],
+          [
+            "Query.nodes",
+            "Organization.membersCanForkPrivateRepositories"
+          ],
+          [
+            "Query.organization",
+            "Organization.membersCanForkPrivateRepositories"
+          ]
+        ]
+      },
+      {
+        "coordinate": "TeamMemberEdge.memberAccessResourcePath",
+        "pathsToRoot": [
+          [
+            "Query.node",
+            "Team.members",
+            "TeamMemberConnection.edges",
+            "TeamMemberEdge.memberAccessResourcePath"
+          ],
+          [
+            "Query.nodes",
+            "Team.members",
+            "TeamMemberConnection.edges",
+            "TeamMemberEdge.memberAccessResourcePath"
+          ],
+          [
+            "Query.node",
+            "BypassForcePushAllowance.actor",
+            "Team.members",
+            "TeamMemberConnection.edges",
+            "TeamMemberEdge.memberAccessResourcePath"
+          ]
+        ]
+      },
+      {
+        "coordinate": "TeamMemberEdge.role",
+        "pathsToRoot": [
+          [
+            "Query.node",
+            "Team.members",
+            "TeamMemberConnection.edges",
+            "TeamMemberEdge.role"
+          ],
+          [
+            "Query.nodes",
+            "Team.members",
+            "TeamMemberConnection.edges",
+            "TeamMemberEdge.role"
+          ],
+          [
+            "Query.node",
+            "BypassForcePushAllowance.actor",
+            "Team.members",
+            "TeamMemberConnection.edges",
+            "TeamMemberEdge.role"
+          ]
+        ]
+      },
+      {
+        "coordinate": "TeamMemberOrder.direction",
+        "pathsToRoot": [
+          [
+            "Query.node",
+            "Team.members",
+            "TeamMemberOrder.direction"
+          ],
+          [
+            "Query.nodes",
+            "Team.members",
+            "TeamMemberOrder.direction"
+          ],
+          [
+            "Query.node",
+            "BypassForcePushAllowance.actor",
+            "Team.members",
+            "TeamMemberOrder.direction"
+          ]
+        ]
+      },
+      {
+        "coordinate": "UpdateTeamReviewAssignmentInput.teamMemberCount",
+        "pathsToRoot": [
+          [
+            "Mutation.updateTeamReviewAssignment",
+            "UpdateTeamReviewAssignmentInput.teamMemberCount"
+          ]
+        ]
+      }
+    ]
+  }
+}
