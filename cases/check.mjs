@@ -9,11 +9,20 @@ const repo = process.argv[2];
 const dir = process.argv[3] ?? dirname(fileURLToPath(import.meta.url));
 const {
   buildSchema,
+  doTypesOverlap,
   getNamedType,
   isAbstractType,
+  isCompositeType,
+  isEnumType,
+  isInputObjectType,
   isInterfaceType,
+  isListType,
+  isNonNullType,
   isObjectType,
+  isScalarType,
+  isUnionType,
   parse,
+  resolveSchemaCoordinate,
   valueFromASTUntyped,
 } = await import(pathToFileURL(resolve(repo, 'src/index.ts')).href);
 
@@ -30,52 +39,145 @@ function hasFields(type) {
   return isObjectType(type) || isInterfaceType(type);
 }
 
+// True when a selection on `to` is valid inside a selection on `from`, the test fragment spreads use.
 function leadsTo(from, to) {
   return (
     from === to ||
-    (isAbstractType(from) && schema.isSubType(from, to)) ||
-    // a field declared on an interface can be selected on any object implementing it
-    (isInterfaceType(to) &&
-      hasFields(from) &&
-      from.getInterfaces().includes(to))
+    (isCompositeType(from) &&
+      isCompositeType(to) &&
+      doTypesOverlap(schema, from, to))
   );
 }
 
+function fragmentTargets(type) {
+  const objects = isAbstractType(type) ? schema.getPossibleTypes(type) : [type];
+  return [
+    type,
+    ...objects,
+    ...objects.flatMap((o) => o.getInterfaces?.() ?? []),
+  ];
+}
+
+// Types some field returns, plus every type a fragment could narrow them to. A root type
+// nothing returns is not in here, and neither is a type nothing refers to.
+const returned = new Set();
+const queue = [...roots];
+const entered = new Set(queue);
+for (const type of queue) {
+  for (const field of Object.values(type.getFields())) {
+    const next = getNamedType(field.type);
+    for (const target of isCompositeType(next)
+      ? fragmentTargets(next)
+      : [next]) {
+      returned.add(target);
+      if (hasFields(target) && !entered.has(target)) {
+        entered.add(target);
+        queue.push(target);
+      }
+    }
+  }
+}
+
+function isReachable(element) {
+  return element.kind === 'NamedType'
+    ? returned.has(element.type)
+    : entered.has(element.type);
+}
+
 // Returns undefined when the path can be selected from a root type and ends at the coordinate.
-function walk(path, coordinate) {
-  if (path.length === 0) {
-    return 'empty path';
+function walk(path, element, coordinate) {
+  if (!Array.isArray(path) || path.length === 0) {
+    return 'empty or malformed path';
   }
   let current;
   for (const [i, step] of path.entries()) {
-    const [typeName, fieldName, extra] = step.split('.');
-    const type = schema.getType(typeName);
-    const field = hasFields(type) ? type.getFields()[fieldName] : undefined;
-    if (!field || extra !== undefined) {
+    const found =
+      typeof step === 'string'
+        ? resolveSchemaCoordinate(schema, step)
+        : undefined;
+    if (found?.kind !== 'Field') {
       return `${step} is not a field in the schema`;
     }
-    if (i === 0 && !roots.includes(type)) {
+    if (i === 0 && !roots.includes(found.type)) {
       return `${step} does not start at a root type`;
     }
-    if (i > 0 && !leadsTo(current, type)) {
+    if (i > 0 && !leadsTo(current, found.type)) {
       return `${step} cannot follow ${path[i - 1]}, which returns ${current.name}`;
     }
-    current = getNamedType(field.type);
+    current = getNamedType(found.field.type);
   }
-  const [typeName, member] = coordinate.split('.');
-  const target = schema.getType(typeName);
-  if (member === undefined) {
-    return target && leadsTo(current, target)
+  if (element.kind === 'NamedType') {
+    return leadsTo(current, element.type)
       ? undefined
       : `ends at ${current.name}, not ${coordinate}`;
-  }
-  if (!hasFields(target) || !target.getFields()[member]) {
-    // input fields, enum values and arguments need argument-aware walking; no case returns them yet
-    return `${coordinate} is not an output field, this checker cannot judge it`;
   }
   return path.at(-1) === coordinate
     ? undefined
     : `last step is ${path.at(-1)}, not ${coordinate}`;
+}
+
+function typeKind(type) {
+  if (isNonNullType(type)) {
+    return 'NON_NULL';
+  }
+  if (isListType(type)) {
+    return 'LIST';
+  }
+  const kinds = [
+    [isScalarType, 'SCALAR'],
+    [isObjectType, 'OBJECT'],
+    [isInterfaceType, 'INTERFACE'],
+    [isUnionType, 'UNION'],
+    [isEnumType, 'ENUM'],
+    [isInputObjectType, 'INPUT_OBJECT'],
+  ];
+  return kinds.find(([test]) => test(type))[1];
+}
+
+function projectType(type, selectionSet) {
+  const out = {};
+  for (const node of selectionSet.selections) {
+    const key = node.alias?.value ?? node.name.value;
+    if (node.name.value === 'name') {
+      out[key] = type.name ?? null;
+    } else if (node.name.value === 'kind') {
+      out[key] = typeKind(type);
+    } else {
+      throw new Error(`check.mjs cannot predict __Type.${node.name.value}`);
+    }
+  }
+  return out;
+}
+
+// What the SDL says the selection on a __SchemaDefinition must return for this element.
+function project(element, selectionSet) {
+  const typename = { NamedType: '__Type', Field: '__Field' }[element.kind];
+  if (!typename) {
+    // input fields, enum values and arguments are not in any case yet
+    throw new Error(`check.mjs cannot predict a ${element.kind}`);
+  }
+  const out = {};
+  for (const node of selectionSet.selections) {
+    if (node.kind === 'InlineFragment') {
+      if (node.typeCondition.name.value === typename) {
+        Object.assign(out, project(element, node.selectionSet));
+      }
+      continue;
+    }
+    const key = node.alias?.value ?? node.name.value;
+    if (node.name.value === '__typename') {
+      out[key] = typename;
+    } else if (element.kind === 'NamedType') {
+      Object.assign(out, projectType(element.type, { selections: [node] }));
+    } else if (node.name.value === 'name') {
+      out[key] = element.field.name;
+    } else if (node.name.value === 'type') {
+      out[key] = projectType(element.field.type, node.selectionSet);
+    } else {
+      throw new Error(`check.mjs cannot predict __Field.${node.name.value}`);
+    }
+  }
+  return out;
 }
 
 function metaFields(doc) {
@@ -84,116 +186,199 @@ function metaFields(doc) {
   );
 }
 
-function checkAnswered(doc, responses) {
-  const fails = [];
-  const notes = [];
-  for (const [runtime, response] of Object.entries(responses)) {
-    if (response.errors?.length) {
-      fails.push(
-        `${runtime}: errors is not empty (${response.errors[0].message})`,
-      );
-    }
-    const hits = response.data?.__search ?? [];
-    if (hits.length === 0) {
-      fails.push(`${runtime}: __search returned nothing`);
-    }
-    let paths = 0;
-    for (const hit of hits) {
-      for (const path of hit.pathsToRoot) {
-        paths++;
-        const problem = walk(path, hit.coordinate);
-        if (problem) {
-          fails.push(
-            `${runtime}: ${hit.coordinate} via [${path.join(', ')}]: ${problem}`,
-          );
-        }
-      }
-    }
-    notes.push(
-      `${runtime}: errors empty, ${paths} paths over ${hits.length} hits walk from a root type`,
-    );
-  }
-
-  const lookup = metaFields(doc).find(
-    (node) => node.name.value === '__definitions',
-  );
-  const coordinates = valueFromASTUntyped(lookup.arguments[0].value);
-  const [first, ...rest] = Object.entries(responses);
-  const expected = first[1].data?.__definitions;
-  if (expected?.length !== coordinates.length || expected.includes(null)) {
-    fails.push(
-      `${first[0]}: __definitions did not resolve all of ${coordinates.join(', ')}`,
-    );
-  } else {
-    for (const [i, coordinate] of coordinates.entries()) {
-      const name = expected[i].name ?? expected[i].typeName;
-      if (name !== coordinate.split('.').at(-1)) {
-        fails.push(
-          `${first[0]}: __definitions[${i}] is ${name}, asked for ${coordinate}`,
-        );
-      }
-    }
-  }
-  for (const [runtime, response] of rest) {
-    if (!isDeepStrictEqual(response.data?.__definitions, expected)) {
-      fails.push(`${runtime}: __definitions differs from ${first[0]}`);
-    }
-  }
-  notes.push(
-    `__definitions for ${coordinates.join(', ')} is identical on ${runtimes.length} runtimes`,
-  );
-  return { fails, notes };
+function argument(node, name) {
+  const found = node.arguments.find((arg) => arg.name.value === name);
+  return found && valueFromASTUntyped(found.value);
 }
 
-function checkBlocked(doc, responses, everyField) {
+function subSelection(node, name) {
+  return node.selectionSet.selections.find(
+    (child) => child.name?.value === name,
+  )?.selectionSet;
+}
+
+function checkSearch(node, response, mustReach, fails) {
+  const hits = response.data?.__search;
+  const first = argument(node, 'first');
+  if (!Array.isArray(hits) || hits.length === 0 || hits.length > first) {
+    fails.push(`__search did not return between 1 and ${first} hits`);
+    return 0;
+  }
+  const definition = subSelection(node, 'definition');
+  let paths = 0;
+  for (const hit of hits) {
+    const element = resolveSchemaCoordinate(schema, String(hit?.coordinate));
+    if (!element) {
+      fails.push(`${hit?.coordinate} is not in the schema`);
+      continue;
+    }
+    if (
+      definition &&
+      !isDeepStrictEqual(hit.definition, project(element, definition))
+    ) {
+      fails.push(`${hit.coordinate}: definition does not match the SDL`);
+    }
+    if (!Array.isArray(hit.pathsToRoot)) {
+      fails.push(`${hit.coordinate}: pathsToRoot is not a list`);
+      continue;
+    }
+    // The RFC lets a server leave paths out, but not all of them for something a query can reach.
+    if (hit.pathsToRoot.length === 0 && isReachable(element)) {
+      fails.push(`${hit.coordinate}: reachable, but no path returned`);
+    }
+    const seen = new Set();
+    for (const path of hit.pathsToRoot) {
+      paths++;
+      const problem =
+        walk(path, element, hit.coordinate) ??
+        (seen.has(String(path)) ? 'returned twice' : undefined);
+      seen.add(String(path));
+      if (problem) {
+        fails.push(`${hit.coordinate} via [${path}]: ${problem}`);
+      }
+    }
+  }
+  for (const coordinate of mustReach) {
+    if (!hits.some((hit) => hit?.coordinate === coordinate)) {
+      fails.push(`__search did not return ${coordinate}`);
+    }
+  }
+  return paths;
+}
+
+function checkDefinitions(node, response, fails) {
+  const coordinates = argument(node, 'coordinates');
+  const expected = coordinates.map((coordinate) => {
+    const element = resolveSchemaCoordinate(schema, coordinate);
+    if (!element) {
+      throw new Error(`${coordinate} in the query is not in the schema`);
+    }
+    return project(element, node.selectionSet);
+  });
+  if (!isDeepStrictEqual(response.data?.__definitions, expected)) {
+    fails.push(
+      `__definitions does not match the SDL for ${coordinates.join(', ')}`,
+    );
+  }
+  return coordinates;
+}
+
+function checkAnswered(doc, responses, { mustReach = [] }) {
   const fails = [];
   const notes = [];
   const fields = metaFields(doc);
   for (const [runtime, response] of Object.entries(responses)) {
-    for (const field of fields) {
-      if (response.data?.[field.name.value] != null) {
-        fails.push(`${runtime}: ${field.name.value} still returned data`);
+    const mine = [];
+    if (Object.hasOwn(response, 'errors')) {
+      mine.push('response has errors');
+    }
+    let paths = 0;
+    let coordinates = [];
+    for (const node of fields) {
+      if (node.name.value === '__search') {
+        paths = checkSearch(node, response, mustReach, mine);
+      } else {
+        coordinates = checkDefinitions(node, response, mine);
       }
     }
-    // messages and codes differ per runtime, the reported location does not
-    const blamed = fields
-      .filter((field) =>
-        (response.errors ?? []).some((error) =>
-          error.locations?.some(
-            (at) =>
-              at.line === field.loc.startToken.line &&
-              at.column === field.loc.startToken.column,
-          ),
-        ),
-      )
-      .map((field) => field.name.value);
-    if (blamed.length === 0) {
-      fails.push(`${runtime}: no error points at a meta field`);
-    } else if (everyField && blamed.length < fields.length) {
-      fails.push(`${runtime}: errors point at ${blamed.join(', ')} only`);
+    fails.push(...mine.map((line) => `${runtime}: ${line}`));
+    notes.push(
+      `${runtime}: no errors, ${paths} paths walk from a root type, definitions match the SDL, __definitions correct for ${coordinates.join(', ')}`,
+    );
+  }
+  return { fails, notes };
+}
+
+// How each runtime words the two refusals. Location alone cannot tell them apart.
+const refusals = {
+  'introspection-disabled': {
+    'graphql-js': (error, name) =>
+      error.message ===
+      `GraphQL introspection has been disabled, but the requested query contained the field "${name}".`,
+    hotchocolate: (error, name) =>
+      error.extensions?.code === 'HC0046' && error.extensions.field === name,
+  },
+  'feature-off': {
+    'graphql-js': (error, name) =>
+      error.message.startsWith(`Cannot query field "${name}" on type "Query".`),
+    hotchocolate: (error, name) =>
+      error.message.includes('does not exist') &&
+      error.extensions?.type === 'Query' &&
+      error.extensions.field === name,
+  },
+};
+
+function checkRefused(doc, responses, { expect, everyField }) {
+  const fails = [];
+  const notes = [];
+  const fields = metaFields(doc);
+  for (const [runtime, response] of Object.entries(responses)) {
+    const matches = refusals[expect][runtime.replace(/-[^-]*$/, '')];
+    const errors = response.errors;
+    // a validation error leaves no data key at all; data: null would mean execution started
+    if (Object.hasOwn(response, 'data')) {
+      fails.push(`${runtime}: response has data`);
+    }
+    if (!Array.isArray(errors) || errors.length === 0) {
+      fails.push(`${runtime}: errors is not a non-empty list`);
+      continue;
+    }
+    const refused = [];
+    for (const error of errors) {
+      const field =
+        typeof error?.message === 'string' &&
+        error.path === undefined &&
+        error.locations?.length === 1 &&
+        fields.find(
+          (node) =>
+            error.locations[0].line === node.loc.startToken.line &&
+            error.locations[0].column === node.loc.startToken.column &&
+            matches(error, node.name.value),
+        );
+      if (field) {
+        refused.push(field.name.value);
+      } else {
+        fails.push(
+          `${runtime}: unexpected error for ${expect}: ${JSON.stringify(error)}`,
+        );
+      }
+    }
+    if (new Set(refused).size !== refused.length) {
+      fails.push(`${runtime}: a field is refused twice`);
+    }
+    if (everyField && refused.length < fields.length) {
+      fails.push(`${runtime}: only ${refused.join(', ')} refused`);
     }
     notes.push(
-      `${runtime}: no data, ${response.errors?.length ?? 0} errors, pointing at ${blamed.join(', ') || 'nothing'}`,
+      `${runtime}: no data, ${errors.length} ${expect} errors, for ${refused.join(', ')}`,
     );
   }
   return { fails, notes };
 }
 
 let failed = 0;
-for (const { id, doc, expect, everyField } of cases) {
+for (const spec of cases) {
   const responses = Object.fromEntries(
     runtimes.map((runtime) => [
       runtime,
-      JSON.parse(read(`results/${id}-${runtime}.json`)),
+      JSON.parse(read(`results/${spec.id}-${runtime}.json`)),
     ]),
   );
-  const source = read(doc);
-  const { fails, notes } =
-    expect === 'answered'
-      ? checkAnswered(source, responses)
-      : checkBlocked(source, responses, everyField ?? false);
+  const source = read(spec.doc);
+  let result;
+  try {
+    result =
+      spec.expect === 'answered'
+        ? checkAnswered(source, responses, spec)
+        : checkRefused(source, responses, spec);
+  } catch (error) {
+    result = { fails: [error.message] };
+  }
+  const { fails, notes } = result;
   failed += fails.length > 0 ? 1 : 0;
-  console.log(`${fails.length > 0 ? 'FAIL' : 'PASS'} ${id} (expect ${expect})`);
+  console.log(
+    `${fails.length > 0 ? 'FAIL' : 'PASS'} ${spec.id} (expect ${spec.expect})`,
+  );
   for (const line of fails.length > 0 ? fails : notes) {
     console.log(`  ${line}`);
   }

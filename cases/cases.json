@@ -5,33 +5,34 @@
       "id": "case1",
       "doc": "case1.graphql",
       "flags": [],
-      "expect": "answered"
+      "expect": "answered",
+      "mustReach": ["User.email"]
     },
     {
       "id": "case2-search",
       "doc": "case2-search.graphql",
       "flags": ["--no-introspection"],
-      "expect": "blocked",
+      "expect": "introspection-disabled",
       "everyField": true
     },
     {
       "id": "case2-definitions",
       "doc": "case2-definitions.graphql",
       "flags": ["--no-introspection"],
-      "expect": "blocked",
+      "expect": "introspection-disabled",
       "everyField": true
     },
     {
       "id": "case2-both",
       "doc": "case2-both.graphql",
       "flags": ["--no-introspection"],
-      "expect": "blocked"
+      "expect": "introspection-disabled"
     },
     {
       "id": "case3",
       "doc": "case3.graphql",
       "flags": ["--search-off"],
-      "expect": "blocked",
+      "expect": "feature-off",
       "everyField": true
     }
   ]

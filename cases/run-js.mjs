@@ -8,11 +8,9 @@ const {
   GraphQLSchema,
   NoSchemaIntrospectionCustomRule,
   buildSchema,
-  executeSync,
+  graphqlSync,
   lexicalSchemaSearch,
-  parse,
   specifiedRules,
-  validate,
 } = await import(pathToFileURL(resolve(repo, 'src/index.ts')).href);
 
 const schema = new GraphQLSchema({
@@ -21,12 +19,13 @@ const schema = new GraphQLSchema({
     ? undefined
     : lexicalSchemaSearch,
 });
-const document = parse(readFileSync(doc, 'utf8'));
-// graphql() has no rules argument, and the custom rule is how graphql-js servers turn introspection off
+// the custom rule is how a graphql-js server turns introspection off
 const rules = flags.includes('--no-introspection')
   ? [...specifiedRules, NoSchemaIntrospectionCustomRule]
   : specifiedRules;
-const errors = validate(schema, document, rules);
-const result =
-  errors.length > 0 ? { errors } : executeSync({ schema, document });
+const result = graphqlSync({
+  schema,
+  source: readFileSync(doc, 'utf8'),
+  rules,
+});
 console.log(JSON.stringify(result, null, 2));
