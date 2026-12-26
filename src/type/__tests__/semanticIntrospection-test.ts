@@ -484,6 +484,53 @@ describe('Semantic introspection', () => {
       ]);
     });
 
+    it('ends at a type the path already went through', () => {
+      const relay = buildSchema(`
+        type Query { self: Query node: Node }
+        interface Node { id: ID }
+        type User implements Node { id: ID friends: [User] }
+      `);
+      expect(pathsToRoot(relay, 'Query')).to.deep.equal([['Query.self']]);
+      expect(pathsToRoot(relay, 'User')).to.deep.equal([
+        ['Query.node'],
+        ['Query.node', 'User.friends'],
+      ]);
+      expect(pathsToRoot(relay, 'User.friends')).to.deep.equal([
+        ['Query.node', 'User.friends'],
+      ]);
+    });
+
+    it('does not spend a route on paths that only lead back', () => {
+      const looping = buildSchema(`
+        type Query { y: Y b: B }
+        type Y { a: X b: X c: X v: String }
+        type B { x: X d: D e: D }
+        type X { y: Y }
+        type D { e: E }
+        type E { y: Y }
+      `);
+      expect(pathsToRoot(looping, 'Y.v')).to.deep.equal([
+        ['Query.y', 'Y.v'],
+        ['Query.b', 'B.x', 'X.y', 'Y.v'],
+        ['Query.b', 'B.d', 'D.e', 'E.y', 'Y.v'],
+      ]);
+    });
+
+    it('takes the members of a very large union in order', () => {
+      const names = Array.from({ length: 150000 }, (_, i) => `T${i}`);
+      const wide = buildASTSchema(
+        parse(`
+          type Query { any: Any }
+          union Any = ${names.join(' | ')}
+          ${names.map((name) => `type ${name} { id: ID }`).join(' ')}
+        `),
+        { assumeValid: true },
+      );
+      expect(pathsToRoot(wide, 'T149999.id')).to.deep.equal([
+        ['Query.any', 'T149999.id'],
+      ]);
+    });
+
     it('works without a query type', () => {
       const mutationOnly = buildASTSchema(
         parse('type Mutation { publish: String }'),

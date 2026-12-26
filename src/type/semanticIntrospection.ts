@@ -166,19 +166,25 @@ const MAX_PATHS = 3;
 // count as steps, so input types and enums are reached too. A type condition is
 // not a step: it adds no field to a path.
 //
-// A type's fields are followed for the first `routes` paths that arrive at it,
-// so a field shared by several routes keeps them apart and the walk stays
-// linear in the size of the schema. No path enters a type it already went
-// through, which is what makes cyclic schemas terminate.
+// A path may end at a type it already went through, which `visit` is told, but
+// it is not followed from there, so cyclic schemas terminate. A type's fields
+// are followed for the first `routes` paths that lead somewhere new from it,
+// which keeps apart the routes that share a later field without following
+// every one of them.
 function walkFromRoots(
   schema: GraphQLSchema,
   routes: number,
-  visit: (typeName: string, path: ReadonlyArray<string>) => boolean,
+  visit: (
+    typeName: string,
+    path: ReadonlyArray<string>,
+    again: boolean,
+  ) => boolean,
 ): void {
   interface Arrival {
     typeName: string;
     path: ReadonlyArray<string>;
-    through: ReadonlyArray<string>;
+    // The types this path went through, or undefined when it came back to one.
+    through: ReadonlyArray<string> | undefined;
   }
   const followed = new Map<string, number>();
   let level: Array<Arrival> = [];
@@ -193,55 +199,65 @@ function walkFromRoots(
   }
   while (level.length > 0) {
     const next: Array<Arrival> = [];
-    for (let i = 0; i < level.length; i++) {
-      const { typeName, path, through } = level[i];
-      if (!visit(typeName, path)) {
-        return;
-      }
-      const count = followed.get(typeName) ?? 0;
-      if (count >= routes) {
-        continue;
-      }
-      followed.set(typeName, count + 1);
-      const type = schema.getType(typeName);
-      if (
-        isObjectType(type) ||
-        isInterfaceType(type) ||
-        isInputObjectType(type)
-      ) {
-        for (const field of Object.values(type.getFields())) {
-          const fieldType: GraphQLType = field.type;
-          const targets = [getNamedType(fieldType).name];
-          if (field instanceof GraphQLField) {
-            for (const arg of field.args) {
-              targets.push(getNamedType(arg.type).name);
-            }
+    for (const arrival of level) {
+      // The members of an abstract type are taken right behind it, so they
+      // keep its position among the paths of this length.
+      const pending = [arrival];
+      let current;
+      while ((current = pending.pop())) {
+        const { typeName, path, through } = current;
+        if (!visit(typeName, path, through === undefined)) {
+          return;
+        }
+        const count = followed.get(typeName) ?? 0;
+        if (through === undefined || count >= routes) {
+          continue;
+        }
+        let ledSomewhere = false;
+        const arrive = (
+          target: string,
+          targetPath: ReadonlyArray<string>,
+        ): Arrival => {
+          if (through.includes(target)) {
+            return { typeName: target, path: targetPath, through: undefined };
           }
-          for (const target of new Set(targets)) {
-            if (!through.includes(target)) {
-              next.push({
-                typeName: target,
-                path: [...path, `${typeName}.${field.name}`],
-                through: [...through, target],
-              });
+          ledSomewhere = true;
+          return {
+            typeName: target,
+            path: targetPath,
+            through: [...through, target],
+          };
+        };
+        const type = schema.getType(typeName);
+        if (
+          isObjectType(type) ||
+          isInterfaceType(type) ||
+          isInputObjectType(type)
+        ) {
+          for (const field of Object.values(type.getFields())) {
+            const fieldType: GraphQLType = field.type;
+            const targets = [getNamedType(fieldType).name];
+            if (field instanceof GraphQLField) {
+              for (const arg of field.args) {
+                targets.push(getNamedType(arg.type).name);
+              }
+            }
+            const step = [...path, `${typeName}.${field.name}`];
+            for (const target of new Set(targets)) {
+              next.push(arrive(target, step));
             }
           }
         }
-      }
-      if (isInterfaceType(type) || isUnionType(type)) {
-        // Placed right behind the abstract type so its members keep its
-        // position among the paths of this length.
-        const members: Array<Arrival> = [];
-        for (const possible of schema.getPossibleTypes(type)) {
-          if (!through.includes(possible.name)) {
-            members.push({
-              typeName: possible.name,
-              path,
-              through: [...through, possible.name],
-            });
+        if (isInterfaceType(type) || isUnionType(type)) {
+          const members = schema.getPossibleTypes(type);
+          for (let i = members.length - 1; i >= 0; i--) {
+            pending.push(arrive(members[i].name, path));
           }
         }
-        level.splice(i + 1, 0, ...members);
+        // A path that only leads back into itself does not use up a route.
+        if (ledSomewhere) {
+          followed.set(typeName, count + 1);
+        }
       }
     }
     level = next;
@@ -249,10 +265,11 @@ function walkFromRoots(
 }
 
 /**
- * Returns the shortest paths from a root operation type to a schema
- * coordinate, nearest first and in field order. A path goes through a type at
- * most once, and only the first three paths into a type are followed further,
- * so on a schema with many routes this can return fewer paths than exist.
+ * Returns paths from a root operation type to a schema coordinate, nearest
+ * first and in field order. The first is a shortest one. A path goes through a
+ * type at most once, and only the first three routes out of a type are
+ * followed, so the others can be longer than the shortest that exist and
+ * there can be fewer of them.
  * @param schema - The schema to walk.
  * @param coordinate - The schema coordinate to reach.
  * @returns Up to three paths, each a list of coordinates from the root.
@@ -274,9 +291,14 @@ export function pathsToRoot(
   const member =
     element.kind === 'NamedType' ? [] : [coordinate.replace(/\(.*$/, '')];
   const paths: Array<Array<string>> = [];
-  walkFromRoots(schema, MAX_PATHS, (typeName, path) => {
-    // A root type itself has no field leading to it.
-    if (typeName === owner && path.length + member.length > 0) {
+  walkFromRoots(schema, MAX_PATHS, (typeName, path, again) => {
+    // A root type itself has no field leading to it. Coming back to a type is
+    // a way to reach the type, but a longer way to reach one of its members.
+    if (
+      typeName === owner &&
+      path.length + member.length > 0 &&
+      (member.length === 0 || !again)
+    ) {
       paths.push([...path, ...member]);
     }
     return paths.length < MAX_PATHS;
