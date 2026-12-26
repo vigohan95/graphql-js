@@ -161,32 +161,52 @@ export const DefinitionsMetaFieldDef: GraphQLField<unknown, unknown> =
 
 const MAX_PATHS = 3;
 
+// One step of a walk from a root type. Arrivals link back to where they came
+// from instead of each carrying its path, so a long chain that fans out at the
+// end costs one node per arrival.
+interface Arrival {
+  typeName: string;
+  // The coordinate walked to get here. A type condition has none.
+  step: string | undefined;
+  from: Arrival | undefined;
+  depth: number;
+  // Whether this path already went through the type it now arrives at.
+  again: boolean;
+}
+
+function wentThrough(arrival: Arrival, typeName: string): boolean {
+  for (let at: Arrival | undefined = arrival; at; at = at.from) {
+    if (at.typeName === typeName) {
+      return true;
+    }
+  }
+  return false;
+}
+
+function pathOf(arrival: Arrival): Array<string> {
+  const path = [];
+  for (let at: Arrival | undefined = arrival; at; at = at.from) {
+    if (at.step !== undefined) {
+      path.push(at.step);
+    }
+  }
+  return path.reverse();
+}
+
 // Calls `visit` for every type reachable from the root operation types, nearest
-// first, with the coordinates walked to get there. Arguments and input fields
-// count as steps, so input types and enums are reached too. A type condition is
-// not a step: it adds no field to a path.
+// first. Arguments and input fields count as steps, so input types and enums
+// are reached too. A type condition is not a step: it adds no field to a path.
 //
-// A path may end at a type it already went through, which `visit` is told, but
-// it is not followed from there, so cyclic schemas terminate. A type's fields
-// are followed for the first `routes` paths that arrive at it and no more,
-// whether or not those lead anywhere new: that keeps apart the routes that
-// share a later field, and bounds the paths held at once by the fields in the
-// schema times `routes`.
+// A path may end at a type it already went through, but it is not followed
+// from there, so cyclic schemas terminate. At each type, at most `routes`
+// paths are followed further, whether or not they lead anywhere new: that
+// keeps apart the routes that share a later field, and bounds the arrivals
+// held at once by the fields in the schema times `routes`.
 function walkFromRoots(
   schema: GraphQLSchema,
   routes: number,
-  visit: (
-    typeName: string,
-    path: ReadonlyArray<string>,
-    again: boolean,
-  ) => boolean,
+  visit: (arrival: Arrival) => boolean,
 ): void {
-  interface Arrival {
-    typeName: string;
-    path: ReadonlyArray<string>;
-    // The types this path went through, or undefined when it came back to one.
-    through: ReadonlyArray<string> | undefined;
-  }
   const followed = new Map<string, number>();
   let level: Array<Arrival> = [];
   for (const root of [
@@ -195,7 +215,13 @@ function walkFromRoots(
     schema.getSubscriptionType(),
   ]) {
     if (root) {
-      level.push({ typeName: root.name, path: [], through: [root.name] });
+      level.push({
+        typeName: root.name,
+        step: undefined,
+        from: undefined,
+        depth: 0,
+        again: false,
+      });
     }
   }
   while (level.length > 0) {
@@ -206,23 +232,16 @@ function walkFromRoots(
       const pending = [arrival];
       let current;
       while ((current = pending.pop())) {
-        const { typeName, path, through } = current;
-        if (!visit(typeName, path, through === undefined)) {
+        const from = current;
+        const { typeName, depth } = from;
+        if (!visit(from)) {
           return;
         }
         const count = followed.get(typeName) ?? 0;
-        if (through === undefined || count >= routes) {
+        if (from.again || count >= routes) {
           continue;
         }
         followed.set(typeName, count + 1);
-        const arrive = (
-          target: string,
-          targetPath: ReadonlyArray<string>,
-        ): Arrival => ({
-          typeName: target,
-          path: targetPath,
-          through: through.includes(target) ? undefined : [...through, target],
-        });
         const type = schema.getType(typeName);
         if (
           isObjectType(type) ||
@@ -237,16 +256,27 @@ function walkFromRoots(
                 targets.push(getNamedType(arg.type).name);
               }
             }
-            const step = [...path, `${typeName}.${field.name}`];
             for (const target of new Set(targets)) {
-              next.push(arrive(target, step));
+              next.push({
+                typeName: target,
+                step: `${typeName}.${field.name}`,
+                from,
+                depth: depth + 1,
+                again: wentThrough(from, target),
+              });
             }
           }
         }
         if (isInterfaceType(type) || isUnionType(type)) {
           const members = schema.getPossibleTypes(type);
           for (let i = members.length - 1; i >= 0; i--) {
-            pending.push(arrive(members[i].name, path));
+            pending.push({
+              typeName: members[i].name,
+              step: undefined,
+              from,
+              depth,
+              again: wentThrough(from, members[i].name),
+            });
           }
         }
       }
@@ -258,10 +288,10 @@ function walkFromRoots(
 /**
  * Returns paths from a root operation type to a schema coordinate, nearest
  * first and in field order. They are not guaranteed to be the shortest that
- * exist, and there can be fewer than exist: only the first three paths into a
- * type are followed further, and a path narrows from an interface or union to
- * its members but not from an object to the interfaces and unions it belongs
- * to.
+ * exist, and there can be fewer than exist. At each type, at most three paths
+ * are followed further, skipping paths that have already visited that type. A
+ * path narrows from an interface or union to its members but not from an
+ * object to the interfaces and unions it belongs to.
  * @param schema - The schema to walk.
  * @param coordinate - The schema coordinate to reach.
  * @returns Up to three paths, each a list of coordinates from the root.
@@ -289,14 +319,14 @@ export function pathsToRoot(
     element.field.name.startsWith('__') &&
     element.type === schema.getSubscriptionType();
   const paths: Array<Array<string>> = [];
-  walkFromRoots(schema, MAX_PATHS, (typeName, path, again) => {
+  walkFromRoots(schema, MAX_PATHS, (arrival) => {
     // A root type itself has no field leading to it. Coming back to a type is
     // a way to reach the type, but a longer way to reach one of its members.
     if (
-      typeName === owner &&
-      (member.length === 0 || notFromRoot ? path.length > 0 : !again)
+      arrival.typeName === owner &&
+      (member.length === 0 || notFromRoot ? arrival.depth > 0 : !arrival.again)
     ) {
-      paths.push([...path, ...member]);
+      paths.push([...pathOf(arrival), ...member]);
     }
     return paths.length < MAX_PATHS;
   });
@@ -359,9 +389,9 @@ interface SearchIndex {
 function depthsFromRoots(schema: GraphQLSchema): Map<string, number> {
   const depths = new Map<string, number>();
   // The first arrival is the nearest, so one route per type is enough here.
-  walkFromRoots(schema, 1, (typeName, path) => {
+  walkFromRoots(schema, 1, ({ typeName, depth }) => {
     if (!depths.has(typeName)) {
-      depths.set(typeName, path.length);
+      depths.set(typeName, depth);
     }
     return true;
   });
