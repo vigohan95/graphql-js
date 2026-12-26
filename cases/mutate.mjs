@@ -528,6 +528,50 @@ const mutations = [
     ),
     'case5',
   ],
+  [
+    'search',
+    'a path comes back while cases.json still lists the hit as pathless',
+    one(
+      'search',
+      JS_FIXED,
+      (r) =>
+        (r.data.__search[0].pathsToRoot = [
+          ['Query.viewer', 'ProfileOwner.email'],
+        ]),
+    ),
+    'case6',
+  ],
+  [
+    'search',
+    'the pathless hit is replaced by another one',
+    one(
+      'search',
+      HC,
+      (r) =>
+        (r.data.__search[0] = {
+          coordinate: 'User.email',
+          pathsToRoot: [['Query.viewer', 'User.email']],
+        }),
+    ),
+    'case6',
+  ],
+  [
+    'search',
+    'once a path is required, one that ends at the object field instead',
+    (edit, dir) => {
+      const file = join(dir, 'cases.json');
+      const spec = JSON.parse(readFileSync(file, 'utf8'));
+      delete spec.cases[0].noPath[JS_FIXED];
+      writeFileSync(file, JSON.stringify(spec));
+      edit(
+        'search',
+        JS_FIXED,
+        (r) =>
+          (r.data.__search[0].pathsToRoot = [['Query.viewer', 'User.email']]),
+      );
+    },
+    'case6',
+  ],
 ];
 
 function swap(dir, to, from, runtime) {
@@ -541,8 +585,11 @@ let missed = 0;
 let skipped = 0;
 // a fourth entry runs that mutation in a sub-folder with its own schema, such as case4/lr
 for (const [id, label, mutate, sub = '.'] of mutations) {
-  // case 5 downloads its schema, so its mutations wait for case5/prepare.mjs
-  if (sub === 'case5' && !existsSync(join(cases, sub, 'schema.graphql'))) {
+  // cases 5 and 6 download their schema, so their mutations wait for case5/prepare.mjs
+  if (
+    ['case5', 'case6'].includes(sub) &&
+    !existsSync(join(cases, sub, 'schema.graphql'))
+  ) {
     skipped++;
     console.log(`skipped: ${id}, ${label} (no ${sub}/schema.graphql)`);
     continue;

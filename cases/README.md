@@ -2,7 +2,7 @@
 
 Small schemas, run on the graphql-js prototype in this fork and on Hot Chocolate.
 `check.mjs` reads the saved responses and prints PASS or FAIL for each case.
-All five planned cases exist.
+The five planned cases exist. Case 6 came out of case 5.
 
 | Case | What runs                                             | graphql-js (bb32daf)   | Hot Chocolate 16.8.3        |
 | ---- | ----------------------------------------------------- | ---------------------- | --------------------------- |
@@ -11,6 +11,7 @@ All five planned cases exist.
 | 3    | the same two fields with semantic introspection off   | not there              | not there                   |
 | 4    | two root fields that share `Post.author`, in `case4/` | 1 path to `User.email` | 2 paths in lr/rl, 5 in wide |
 | 5    | five searches on GitHub's schema, in `case5/`         | not run                | 749 paths, 54 of 77 shared  |
+| 6    | one search for an interface field, in `case6/`        | not run                | hit returned, no path       |
 
 Cases 4 and 5 also carry answers from the prototype at 7111974, which keeps
 routes through a shared field apart: 2 paths to `User.email` in lr/rl and 3 in
@@ -21,6 +22,10 @@ The checker's output for the committed responses is in `results/check.txt`,
 for case 4 in `case4/check.txt` and for case 5 in `case5/check.txt`. Cases 4
 and 5 have their own schemas and are checked folder by folder, see
 `case4/README.md` and `case5/README.md`.
+
+Case 6 is a gap both runtimes have. The prototype at 7111974 and Hot Chocolate
+return `ProfileOwner.email` as the top hit with no path, though a query can
+select it through `User`. `case6/README.md` says what the fix has to return.
 
 ## Case 1: both fields answer
 
@@ -109,7 +114,7 @@ node --experimental-strip-types cases/check.mjs .
 `check.mjs` exits 1 if any case fails. `mutate.mjs` breaks the saved
 responses one way at a time (a path that skips a field, a leaked result, two
 runtimes wrong in the same way, case 2 and case 3 responses swapped and so on)
-and confirms the checker fails that case each time, 56 ways so far:
+and confirms the checker fails that case each time, 59 ways so far:
 
 ```sh
 node cases/mutate.mjs cases .
@@ -129,9 +134,9 @@ returns input fields and enum values, no arguments, and selects no
 `definition`. A path may leave through an argument and continue over input
 fields, and the checker walks that too. It does not require a path for
 something only an argument reaches, so a runtime that returns none for an
-input field still passes. Four of the mutations break case 5 responses.
-`mutate.mjs` skips those and says so until `case5/prepare.mjs` has downloaded
-the schema. Where the query selects
-only a field's name and type name, two fields with the same name and type on
-different parents look the same. The refusal checks are tied to the error
+input field still passes. Four of the mutations break case 5 responses and
+three break case 6. `mutate.mjs` skips those and says so until
+`case5/prepare.mjs` has written the schema into both folders. Where the query
+selects only a field's name and type name, two fields with the same name and
+type on different parents look the same. The refusal checks are tied to the error
 wording of these two versions.
