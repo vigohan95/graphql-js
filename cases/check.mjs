@@ -325,8 +325,9 @@ function checkSearch(node, response, mustReach, fails, known, noPath) {
       fails.push(`${hit.coordinate}: pathsToRoot is not a list`);
       continue;
     }
-    // The RFC lets a server leave paths out, but not all of them for something a query can reach.
-    // Where a runtime does that anyway, cases.json has to name the hit, so it shows up as a finding.
+    // The RFC lets a server leave paths out and sets no minimum. This checker asks for at least one
+    // where a query can reach the hit. A runtime that returns none has to be named in cases.json,
+    // so it shows up as a finding.
     const pathless = hit.pathsToRoot.length === 0 && isReachable(element);
     if (pathless && !noPath.includes(hit.coordinate)) {
       fails.push(`${hit.coordinate}: reachable, but no path returned`);

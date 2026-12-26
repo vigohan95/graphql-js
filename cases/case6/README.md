@@ -43,25 +43,29 @@ An agent that searched for this field gets a coordinate and nothing that says
 how to select it.
 
 `cases.json` lists `ProfileOwner.email` under `noPath` for both runtimes, so
-`check.mjs` passes today (`check.txt`) and fails as soon as either response
-changes. `queries.mjs` validates `query.graphql` and would build a query from
-each returned path. Today there is none to build (`queries.txt`).
+`check.mjs` passes today (`check.txt`) and fails when either runtime returns
+another hit or a path for this one. `queries.mjs` validates `query.graphql`
+and would build a query from each returned path. Today there is none to build
+(`queries.txt`).
 
 ## Done when
 
 This is the open item on the `semantic-introspection` branch. The fix counts
 when, with the prototype's answer regenerated:
 
-1. `pathsToRoot` for `ProfileOwner.email` has at least one path that enters
-   through an implementing type and ends at `ProfileOwner.email`, for example
-   `["Query.viewer", "ProfileOwner.email"]`.
+1. `pathsToRoot` for `ProfileOwner.email` has at least one path that starts
+   at a query field, reaches a field returning an object that implements
+   `ProfileOwner`, and ends at `ProfileOwner.email`, for example
+   `["Query.viewer", "ProfileOwner.email"]`. `queries.mjs` counts those, and
+   the count has to be above 0. A lone path through `Query.node` or through a
+   mutation payload walks and validates, but it is not this fix.
 2. The `graphql-js` entry is removed from `noPath` in `cases.json`,
    `ProfileOwner.email` is added under `mustReach`, and `check.mjs` still
    passes. It walks every path from a root type.
 3. `queries.mjs` prints `0 validation errors` for the query it builds from
    each of those paths.
-4. Cases 1 to 5 still pass with byte-identical prototype answers, or the
-   README says which paths changed and why.
+4. Cases 1 to 5 still pass. If a prototype answer there changes, the README
+   says which paths changed and why.
 
 A path ending at `User.email` does not count. That is a different coordinate,
 and the checker rejects it. `mutate.mjs` has that one and two more for this

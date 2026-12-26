@@ -8,6 +8,8 @@ const {
   buildSchema,
   getNamedType,
   isCompositeType,
+  isInterfaceType,
+  isObjectType,
   isRequiredArgument,
   parse,
   resolveSchemaCoordinate,
@@ -31,7 +33,12 @@ function queryFor(path) {
     }
     const { type, field } = found;
     if (at === undefined) {
-      open = type === schema.getMutationType() ? 'mutation' : 'query';
+      open = 'query';
+      if (type === schema.getMutationType()) {
+        open = 'mutation';
+      } else if (type === schema.getSubscriptionType()) {
+        open = 'subscription';
+      }
     } else if (at !== type) {
       open += ` { ... on ${type.name}`;
       close = ' }' + close;
@@ -51,6 +58,25 @@ function queryFor(path) {
   return [head, ...rest].join(' ') + leaf + close;
 }
 
+// The path case 6 is waiting for: from a query field to a field that returns an object, then
+// to a field of an interface that object implements. A path through a mutation, or one that only
+// reaches the interface through another abstract type, validates too but is not this fix.
+function entersThroughImplementer(path) {
+  if (path.length < 2) {
+    return false;
+  }
+  const [first, before, last] = [path[0], path.at(-2), path.at(-1)].map(
+    (step) => resolveSchemaCoordinate(schema, step),
+  );
+  const object = getNamedType(before.field?.type);
+  return (
+    first.type === schema.getQueryType() &&
+    isInterfaceType(last.type) &&
+    isObjectType(object) &&
+    object.getInterfaces().includes(last.type)
+  );
+}
+
 console.log(
   `query.graphql: ${errorsIn(readFileSync('query.graphql', 'utf8'))} validation errors`,
 );
@@ -64,6 +90,10 @@ for (const runtime of runtimes) {
       if (pathsToRoot.length === 0) {
         console.log(`${runtime}: ${coordinate} has no path, no query to build`);
       }
+      const direct = pathsToRoot.filter(entersThroughImplementer).length;
+      console.log(
+        `${runtime}: ${coordinate}: ${direct} paths from a query field through an implementing object`,
+      );
       for (const path of pathsToRoot) {
         const query = queryFor(path);
         console.log(
