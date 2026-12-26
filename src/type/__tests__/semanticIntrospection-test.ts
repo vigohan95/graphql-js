@@ -393,9 +393,9 @@ describe('Semantic introspection', () => {
     it('lists the fields leading to a type', () => {
       expect(pathsToRoot(schema, 'Query')).to.deep.equal([]);
       expect(pathsToRoot(schema, 'Post')).to.deep.equal([
-        ['Mutation.publish'],
-        ['Subscription.published'],
         ['Query.search'],
+        ['Query.node'],
+        ['Mutation.publish'],
       ]);
     });
 
@@ -418,7 +418,11 @@ describe('Semantic introspection', () => {
       ]);
       expect(pathsToRoot(schema, 'Role.ADMIN')).to.deep.equal([
         ['Query.userByEmail', 'User.role', 'Role.ADMIN'],
-        ['Query.search', 'SearchFilter.role', 'Role.ADMIN'],
+        ['Query.me', 'User.role', 'Role.ADMIN'],
+        ['Query.search', 'User.role', 'Role.ADMIN'],
+      ]);
+      expect(pathsToRoot(schema, 'SearchFilter.role')).to.deep.equal([
+        ['Query.search', 'SearchFilter.role'],
       ]);
     });
 
@@ -433,6 +437,51 @@ describe('Semantic introspection', () => {
       ]) {
         expect(pathsToRoot(schema, coordinate)).to.deep.equal([]);
       }
+    });
+
+    it('keeps the routes apart when they share a later field', () => {
+      const shared = (roots: string): GraphQLSchema =>
+        buildSchema(`
+          type Query { ${roots} }
+          type Post { title: String author: User }
+          type User { name: String email: String }
+        `);
+      expect(
+        pathsToRoot(shared('left: Post right: Post'), 'User.email'),
+      ).to.deep.equal([
+        ['Query.left', 'Post.author', 'User.email'],
+        ['Query.right', 'Post.author', 'User.email'],
+      ]);
+      expect(
+        pathsToRoot(shared('right: Post left: Post'), 'User.email'),
+      ).to.deep.equal([
+        ['Query.right', 'Post.author', 'User.email'],
+        ['Query.left', 'Post.author', 'User.email'],
+      ]);
+      expect(
+        pathsToRoot(
+          shared('left: Post right: Post top: Post latest: Post'),
+          'User.email',
+        ),
+      ).to.deep.equal([
+        ['Query.left', 'Post.author', 'User.email'],
+        ['Query.right', 'Post.author', 'User.email'],
+        ['Query.top', 'Post.author', 'User.email'],
+      ]);
+    });
+
+    it('never goes through a type twice on one path', () => {
+      const cyclic = buildSchema(`
+        type Query { me: User }
+        type User { friends: [User] posts: [Post] email: String }
+        type Post { author: User title: String }
+      `);
+      expect(pathsToRoot(cyclic, 'User.email')).to.deep.equal([
+        ['Query.me', 'User.email'],
+      ]);
+      expect(pathsToRoot(cyclic, 'Post.title')).to.deep.equal([
+        ['Query.me', 'User.posts', 'Post.title'],
+      ]);
     });
 
     it('works without a query type', () => {
