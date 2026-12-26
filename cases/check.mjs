@@ -87,12 +87,19 @@ function leadsTo(from, to) {
   );
 }
 
+const unions = Object.values(schema.getTypeMap()).filter(isUnionType);
+
+// A fragment can also widen from an object to an interface or union it belongs to. That reaches
+// the abstract type, not its other members.
 function fragmentTargets(type) {
   const objects = isAbstractType(type) ? schema.getPossibleTypes(type) : [type];
   return [
     type,
     ...objects,
     ...objects.flatMap((o) => o.getInterfaces?.() ?? []),
+    ...unions.filter((union) =>
+      objects.some((o) => union.getTypes().includes(o)),
+    ),
   ];
 }
 
@@ -116,9 +123,21 @@ for (const type of queue) {
   }
 }
 
+// Validation refuses an introspection field in the root selection of a subscription.
+function isSubscriptionMeta(element) {
+  return (
+    element.kind === 'Field' &&
+    element.type === schema.getSubscriptionType() &&
+    element.field.name.startsWith('__')
+  );
+}
+
 function isReachable(element) {
-  // a type or one of its enum values is reached when a field returns the type
-  return element.kind === 'NamedType' || element.kind === 'EnumValue'
+  // a type or one of its enum values is reached when a field returns the type, and so is an
+  // introspection field of the subscription type, which cannot be selected at the root
+  return element.kind === 'NamedType' ||
+    element.kind === 'EnumValue' ||
+    isSubscriptionMeta(element)
     ? returned.has(element.type)
     : entered.has(element.type);
 }
@@ -143,11 +162,7 @@ function walk(path, element, coordinate) {
       if (i === 0 && !roots.includes(found.type)) {
         return `${step} does not start at a root type`;
       }
-      // validation refuses introspection fields in a subscription's root selection
-      if (
-        found.type === schema.getSubscriptionType() &&
-        found.field.name.startsWith('__')
-      ) {
+      if (i === 0 && isSubscriptionMeta(found)) {
         return `${step} cannot be selected on the subscription root`;
       }
       if (i > 0 && !selected) {

@@ -15,7 +15,7 @@ const [cases, repo] = process.argv.slice(2).map((p) => resolve(p));
 const JS = 'graphql-js-bb32daf';
 const HC = 'hotchocolate-16.8.3';
 // the prototype after it stopped merging routes that share a field, saved for case 4 only
-const JS_FIXED = 'graphql-js-5fc0bb1';
+const JS_FIXED = 'graphql-js-4bd6446';
 const email = (r) => r.data.__search.find((h) => h.coordinate === 'User.email');
 const both = (change) => (edit) => {
   edit('case1', JS, change);
@@ -486,6 +486,48 @@ const mutations = [
     }),
     'case5',
   ],
+  [
+    'case1',
+    'introspection field of the subscription type with no path, though a field returns the type',
+    (edit, dir) => {
+      const file = join(dir, 'schema.graphql');
+      writeFileSync(
+        file,
+        readFileSync(file, 'utf8').replace(
+          'published: Post',
+          'published: Post\n  again: Subscription',
+        ),
+      );
+      edit(
+        'case1',
+        JS,
+        (r) =>
+          (r.data.__search[2] = {
+            coordinate: 'Subscription.__typename',
+            pathsToRoot: [],
+            definition: {
+              __typename: '__Field',
+              name: '__typename',
+              type: { name: null },
+            },
+          }),
+      );
+    },
+  ],
+  [
+    'q5',
+    'union with a member that fields return comes back with no path',
+    one(
+      'q5',
+      HC,
+      (r) =>
+        (r.data.__search[r.data.__search.length - 1] = {
+          coordinate: 'OrganizationOrUser',
+          pathsToRoot: [],
+        }),
+    ),
+    'case5',
+  ],
 ];
 
 function swap(dir, to, from, runtime) {
@@ -500,7 +542,7 @@ let skipped = 0;
 // a fourth entry runs that mutation in a sub-folder with its own schema, such as case4/lr
 for (const [id, label, mutate, sub = '.'] of mutations) {
   // case 5 downloads its schema, so its mutations wait for case5/prepare.mjs
-  if (!existsSync(join(cases, sub, 'schema.graphql'))) {
+  if (sub === 'case5' && !existsSync(join(cases, sub, 'schema.graphql'))) {
     skipped++;
     console.log(`skipped: ${id}, ${label} (no ${sub}/schema.graphql)`);
     continue;

@@ -13,7 +13,7 @@ field returns `Post`, and `Post.author` leads to `User.email`.
 `search.graphql` runs on each. `check.mjs` passes all three on each runtime
 (`check.txt`). `paths.mjs` lists what came back (`results.txt`).
 
-|                               | graphql-js (bb32daf) | graphql-js (5fc0bb1) | Hot Chocolate 16.8.3 |
+|                               | graphql-js (bb32daf) | graphql-js (4bd6446) | Hot Chocolate 16.8.3 |
 | ----------------------------- | -------------------- | -------------------- | -------------------- |
 | paths to `Post.author`, lr/rl | 2                    | 2                    | 2                    |
 | paths to `User.email`, lr/rl  | 1                    | 2                    | 2                    |
@@ -34,12 +34,12 @@ the second route to `User.email`. This happens before the three-path limit is
 reached. The RFC describes separate entries for different paths and allows
 implementations to return fewer than all possible paths.
 
-4724f0b and 5fc0bb1 on the `semantic-introspection` branch fix that. A type's
-fields are now followed for the first three paths that lead somewhere new from
-it, and a path is not followed past a type it already went through. The
-answers at 5fc0bb1 are saved next to the old ones. It returns both routes to
-`User.email` in `lr` and `rl`, in the same order as Hot Chocolate, and the
-first three of Hot Chocolate's five in `wide`.
+4724f0b and 4bd6446 on the `semantic-introspection` branch fix that. A type's
+fields are now followed for the first three paths that arrive at it, and a
+path is not followed past a type it already went through. The answers at
+4bd6446 are saved next to the old ones. It returns both routes to `User.email`
+in `lr` and `rl`, in the same order as Hot Chocolate, and the first three of
+Hot Chocolate's five in `wide`.
 
 `cases.json` pins the paths to `User.email` for each runtime in each folder,
 and the checker fails when a response has other paths or the same ones in
@@ -56,14 +56,14 @@ with `__type`. `cases.json` lists which of the two each runtime has, and
 scalars as hits. Hot Chocolate has both. graphql-js at bb32daf has `Float` and
 returns null for `Int`, so `query ($n: Int!)` fails there with `Unknown type
 "Int"`. That is fixed on the `semantic-introspection` branch in 2dc4319, and the
-5fc0bb1 answers saved here have both.
+4bd6446 answers saved here have both.
 
 ## Run it
 
 From `cases/case4`, `sh run.sh js` and `sh run.sh hc`, then
 `node paths.mjs > results.txt`. For the fixed prototype, check out the
-`semantic-introspection` branch at 5fc0bb1 somewhere else and run
-`sh run.sh js <that checkout> 5fc0bb1`. From the repo root:
+`semantic-introspection` branch at 4bd6446 somewhere else and run
+`sh run.sh js <that checkout> 4bd6446`. From the repo root:
 
 ```sh
 node --experimental-strip-types cases/check.mjs . cases/case4/lr
