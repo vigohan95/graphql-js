@@ -1,0 +1,4 @@
+PASS search (expect answered)
+  graphql-js-7111974: no errors, 0 paths walk from a root type, no path to ProfileOwner.email as cases.json says
+  hotchocolate-16.8.3: no errors, 0 paths walk from a root type, no path to ProfileOwner.email as cases.json says
+1/1 cases pass

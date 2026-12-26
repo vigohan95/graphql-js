@@ -1,0 +1,3 @@
+query.graphql: 0 validation errors
+graphql-js-7111974: ProfileOwner.email has no path, no query to build
+hotchocolate-16.8.3: ProfileOwner.email has no path, no query to build

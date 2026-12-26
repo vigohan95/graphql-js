@@ -1,0 +1,15 @@
+{
+  "runtimes": ["graphql-js-7111974", "hotchocolate-16.8.3"],
+  "cases": [
+    {
+      "id": "search",
+      "doc": "search.graphql",
+      "flags": [],
+      "expect": "answered",
+      "noPath": {
+        "graphql-js-7111974": ["ProfileOwner.email"],
+        "hotchocolate-16.8.3": ["ProfileOwner.email"]
+      }
+    }
+  ]
+}

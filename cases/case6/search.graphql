@@ -1,0 +1,6 @@
+{
+  __search(query: "profile owner email", first: 1) {
+    coordinate
+    pathsToRoot
+  }
+}
