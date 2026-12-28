@@ -1,0 +1,6 @@
+{
+  __search(query: "title", first: 50) {
+    coordinate
+    pathsToRoot
+  }
+}

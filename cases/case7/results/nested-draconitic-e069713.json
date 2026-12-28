@@ -1,0 +1,17 @@
+{
+  "data": {
+    "__search": [
+      {
+        "coordinate": "IssueMetaInput.labelIds",
+        "pathsToRoot": [
+          [
+            "Mutation.createIssue",
+            "Mutation.createIssue(input:)",
+            "CreateIssueInput.meta",
+            "IssueMetaInput.labelIds"
+          ]
+        ]
+      }
+    ]
+  }
+}

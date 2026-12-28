@@ -1,0 +1,50 @@
+{
+  "data": {
+    "__search": [
+      {
+        "coordinate": "Issue.id",
+        "pathsToRoot": [
+          [
+            "Query.issue",
+            "Issue.id"
+          ],
+          [
+            "Mutation.createIssue",
+            "Issue.id"
+          ]
+        ]
+      },
+      {
+        "coordinate": "Query.issue(id:)",
+        "pathsToRoot": [
+          [
+            "Query.issue",
+            "Query.issue(id:)"
+          ]
+        ]
+      },
+      {
+        "coordinate": "ID",
+        "pathsToRoot": [
+          [
+            "Query.issue",
+            "Query.issue(id:)",
+            "ID"
+          ],
+          [
+            "Query.issue",
+            "Issue.id",
+            "ID"
+          ],
+          [
+            "Mutation.createIssue",
+            "Mutation.createIssue(input:)",
+            "CreateIssueInput.meta",
+            "IssueMetaInput.labelIds",
+            "ID"
+          ]
+        ]
+      }
+    ]
+  }
+}

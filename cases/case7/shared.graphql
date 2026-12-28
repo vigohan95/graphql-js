@@ -1,0 +1,20 @@
+type Query {
+  issue(id: ID!): Issue
+}
+
+type Mutation {
+  moveIssue(from: IssueRef!, to: IssueRef!): Issue
+}
+
+type Issue {
+  id: ID!
+}
+
+input IssueRef {
+  number: Int!
+  repo: RepoRef!
+}
+
+input RepoRef {
+  owner: String!
+}

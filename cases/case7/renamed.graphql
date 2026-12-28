@@ -1,0 +1,15 @@
+type Query {
+  issue(id: ID!): Issue
+}
+
+type Mutation {
+  updateIssue(id: ID!, changes: IssuePatch!): Issue
+}
+
+type Issue {
+  id: ID!
+}
+
+input IssuePatch {
+  title: String
+}

@@ -1,0 +1,32 @@
+{
+  "data": {
+    "__search": [
+      {
+        "coordinate": "IssueRef.number",
+        "pathsToRoot": [
+          [
+            "Mutation.moveIssue",
+            "Mutation.moveIssue(from:)",
+            "IssueRef.number"
+          ],
+          [
+            "Mutation.moveIssue",
+            "Mutation.moveIssue(to:)",
+            "IssueRef.number"
+          ]
+        ]
+      },
+      {
+        "coordinate": "RepoRef.owner",
+        "pathsToRoot": [
+          [
+            "Mutation.moveIssue",
+            "Mutation.moveIssue(from:)",
+            "IssueRef.repo",
+            "RepoRef.owner"
+          ]
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "data": {
+    "__search": [
+      {
+        "coordinate": "IssueRef.number",
+        "pathsToRoot": []
+      },
+      {
+        "coordinate": "RepoRef.owner",
+        "pathsToRoot": []
+      }
+    ]
+  }
+}

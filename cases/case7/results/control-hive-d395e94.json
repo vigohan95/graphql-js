@@ -1,0 +1,32 @@
+{
+  "data": {
+    "__search": [
+      {
+        "coordinate": "Issue.id",
+        "pathsToRoot": [
+          [
+            "Query.issue",
+            "Issue.id"
+          ],
+          [
+            "Mutation.createIssue",
+            "Issue.id"
+          ]
+        ]
+      },
+      {
+        "coordinate": "ID",
+        "pathsToRoot": [
+          [
+            "Query.issue",
+            "Issue.id"
+          ],
+          [
+            "Mutation.createIssue",
+            "Issue.id"
+          ]
+        ]
+      }
+    ]
+  }
+}

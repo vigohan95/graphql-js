@@ -1,0 +1,15 @@
+{
+  "data": {
+    "__search": [
+      {
+        "coordinate": "IssuePatch.title",
+        "pathsToRoot": [
+          [
+            "Mutation.updateIssue",
+            "IssuePatch.title"
+          ]
+        ]
+      }
+    ]
+  }
+}

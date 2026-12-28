@@ -1,0 +1,6 @@
+{
+  __search(query: "label ids", first: 50) {
+    coordinate
+    pathsToRoot
+  }
+}

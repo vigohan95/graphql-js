@@ -1,0 +1,6 @@
+{
+  __search(query: "number owner", first: 50) {
+    coordinate
+    pathsToRoot
+  }
+}
